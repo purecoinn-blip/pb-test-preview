@@ -1,0 +1,62 @@
+/* v19 type system (approved): headings, labels, track list, buttons, links. Remove this file's link to roll back. */
+@font-face{font-family:"PBP Garamond";src:url(../fonts/EBGaramond-var.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"PBP Garamond";src:url(../fonts/EBGaramond-Italic-var.woff2) format("woff2");font-style:italic;font-weight:400 800;font-display:swap}
+@font-face{font-family:"PBP Grenze";src:url(../fonts/GrenzeGotisch-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"PBP SC";src:url(../fonts/IMFellEnglishSC.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"PBP Hand";src:url(../fonts/PBHand.woff2) format("woff2");font-display:swap}
+:root{--pbp-bone:#ece3d3;--pbp-ash:#b9b0a2;--pbp-gold:#c2a874;--pbp-blood:#b3191f;--pbp-blood-d:#6e0b10;--pbp-ink:#0d0607;--pbp-s1:.5rem;--pbp-s2:1rem;--pbp-s3:1.5rem;--pbp-s4:2.5rem;--pbp-s5:4rem}
+
+/* 1. Section headings: one size, one face, blood-red initial, thorn rule beneath */
+html body :is(.section-title,.ar-h2,.sy-h2,.next-title){font-family:"PBP Grenze",serif!important;font-weight:600!important;font-size:clamp(2.1rem,3.3vw,3rem)!important;line-height:1.08!important;letter-spacing:.01em!important;color:var(--pbp-bone)!important;text-shadow:0 2px 0 #000,0 0 22px rgba(179,25,31,.35)!important;text-wrap:balance;position:relative;padding-bottom:.55em!important;margin-bottom:.35em!important}
+html body :is(.section-title,.ar-h2,.sy-h2)::first-letter{color:var(--pbp-blood)!important}
+html body :is(.section-title,.ar-h2,.sy-h2)::after{content:"";position:absolute;left:50%;bottom:0;width:min(300px,70%);height:11px;transform:translateX(-50%);background:radial-gradient(circle at 50% 50%,var(--pbp-blood) 0 4px,transparent 4.5px),linear-gradient(90deg,transparent,rgba(179,25,31,.85) 30%,rgba(179,25,31,.85) 44%,transparent 46%,transparent 54%,rgba(179,25,31,.85) 56%,rgba(179,25,31,.85) 70%,transparent) center/100% 2px no-repeat}
+
+/* 2. Kickers / labels: small caps in aged gold, hairlines either side */
+html body :is(.section-kicker,.ar-kicker,.sy-kicker){font-family:"PBP SC",serif!important;font-size:.78rem!important;letter-spacing:.32em!important;text-transform:uppercase!important;color:var(--pbp-gold)!important;display:flex!important;align-items:center;justify-content:center;gap:.9em;opacity:1!important}
+html body :is(.section-kicker,.ar-kicker,.sy-kicker)::before,html body :is(.section-kicker,.ar-kicker,.sy-kicker)::after{content:"";flex:0 0 4.5em;height:1px;background:linear-gradient(90deg,transparent,rgba(194,168,116,.9))}
+html body :is(.section-kicker,.ar-kicker,.sy-kicker)::after{transform:scaleX(-1)}
+html body .ar-hero .ar-kicker,html body .sy-hero .sy-kicker{justify-content:flex-start}
+
+/* 3. Body text: one reading face, calm measure, steady rhythm */
+html body :is(.section-intro,.ar-sub,.sy-lore){font-family:"PBP Garamond",serif!important;font-size:1.13rem!important;line-height:1.72!important;color:var(--pbp-bone)!important;max-width:62ch;text-wrap:pretty}
+html body .sy-lore{color:#2a1a10!important;font-size:1.04rem!important;line-height:1.65!important}
+html body :is(.ar-sub,.section-intro){color:var(--pbp-ash)!important;font-style:italic!important;margin-inline:auto}
+
+/* 4. Margin notes and her lines: one hand, a blood hairline, a wax dot */
+html body .sy-b{font-family:"PBP Hand",cursive!important;font-size:1.32rem!important;line-height:1.32!important;color:#2b130c!important;border-top:1px solid rgba(110,11,16,.45);padding-top:.7em!important}
+
+/* 5. Buttons: one seal-plate style, 46px tall, two weights */
+html body :is(.btn,.sy-btn,.ar-sound){font-family:"PBP SC",serif!important;font-size:.8rem!important;letter-spacing:.24em!important;text-transform:uppercase!important;min-height:46px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:.7em;padding:0 1.6em!important;border-radius:2px!important;color:var(--pbp-bone)!important;background:linear-gradient(180deg,#24090b,#110405)!important;border:1px solid rgba(179,25,31,.75)!important;box-shadow:inset 0 0 0 3px #110405,inset 0 0 0 4px rgba(236,227,211,.16),0 8px 18px rgba(0,0,0,.55)!important;text-shadow:0 1px 0 #000!important;clip-path:none!important}
+html body :is(.btn-solid,.sy-btn:not(.alt)){background:linear-gradient(180deg,#9a1218,#5a0a0d)!important;border-color:#c2333a!important;box-shadow:inset 0 0 0 3px rgba(40,4,6,.55),inset 0 0 0 4px rgba(255,220,210,.22),0 10px 22px rgba(90,6,10,.45)!important}
+html body :is(.btn,.sy-btn)::before{content:"";width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0575c,#7a0d12 70%);box-shadow:0 0 6px rgba(179,25,31,.8)}
+
+/* 6. Links inside text: thin blood underline, never default blue or fat */
+html body :is(p,.sy-lore) a:not([class]){color:inherit!important;text-decoration:underline!important;text-decoration-color:rgba(179,25,31,.85)!important;text-decoration-thickness:1px!important;text-underline-offset:.24em!important}
+
+/* 7. Framing: corner brackets around text blocks */
+html body :is(.ar-head,.sy-head,.section-head,.next-inner){position:relative}
+html body :is(.ar-head,.sy-head)::before{content:"";position:absolute;inset:-14px -22px;pointer-events:none;background:
+ linear-gradient(var(--pbp-gold),var(--pbp-gold)) left top/18px 1px no-repeat,linear-gradient(var(--pbp-gold),var(--pbp-gold)) left top/1px 18px no-repeat,
+ linear-gradient(var(--pbp-gold),var(--pbp-gold)) right top/18px 1px no-repeat,linear-gradient(var(--pbp-gold),var(--pbp-gold)) right top/1px 18px no-repeat,
+ linear-gradient(var(--pbp-gold),var(--pbp-gold)) left bottom/18px 1px no-repeat,linear-gradient(var(--pbp-gold),var(--pbp-gold)) left bottom/1px 18px no-repeat,
+ linear-gradient(var(--pbp-gold),var(--pbp-gold)) right bottom/18px 1px no-repeat,linear-gradient(var(--pbp-gold),var(--pbp-gold)) right bottom/1px 18px no-repeat;opacity:.55}
+
+/* 8. Spacing rhythm on an 8px grid */
+html body :is(.ar-head,.sy-head){margin-bottom:var(--pbp-s4)!important;padding-block:var(--pbp-s2)!important}
+html body :is(.section-title,.ar-h2,.sy-h2)+:is(p){margin-top:var(--pbp-s2)!important}
+
+/* 9. Album track list: gothic titles, blood numerals, gilt leader line, aligned durations */
+html body .tracklist{max-width:760px!important;margin-inline:auto!important}
+html body .tracklist li{margin:0!important;padding:0!important}
+html body .tracklist li a.track-link{text-decoration:none!important;grid-template-columns:3rem 1fr auto auto!important;align-items:baseline!important;padding:.85rem .6rem!important;border-bottom:1px solid rgba(194,168,116,.12)!important;font-variant-numeric:tabular-nums}
+html body .tracklist li a.track-link span.num{font-family:"PBP SC",serif!important;font-size:.95rem!important;color:var(--pbp-blood)!important;letter-spacing:.12em}
+html body .tracklist li a.track-link span.track-title{display:flex!important;align-items:baseline;gap:.9em;font-family:"PBP Grenze",serif!important;font-weight:600!important;font-size:1.5rem!important;color:var(--pbp-bone)!important;letter-spacing:.01em}
+html body .tracklist li a.track-link span.track-title::after{content:"";flex:1;min-width:2rem;border-bottom:1px dotted rgba(194,168,116,.7);transform:translateY(-.32em)}
+html body .tracklist li a.track-link span.dur{font-family:"PBP SC",serif!important;font-size:1rem!important;color:var(--pbp-gold)!important;letter-spacing:.08em}
+html body .track-link:hover .track-title{color:#fff!important;text-shadow:0 0 14px rgba(179,25,31,.7)}
+
+/* v20 adjustments: hero kickers keep their original single line; brackets stay on screen on phones */
+html body :is(.sy-hero,.ar-hero) :is(.sy-kicker,.ar-kicker){display:block!important;letter-spacing:.28em!important}
+html body :is(.sy-hero,.ar-hero) :is(.sy-kicker,.ar-kicker)::before,html body :is(.sy-hero,.ar-hero) :is(.sy-kicker,.ar-kicker)::after{content:none!important;display:none!important}
+@media (max-width:700px){html body :is(.ar-head,.sy-head)::before{inset:-10px 2px}html body :is(.ar-head,.sy-head){margin-bottom:1.5rem!important}}
+
