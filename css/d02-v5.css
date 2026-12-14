@@ -1,0 +1,401 @@
+/* draft-02 · front page v5 — scary grimoire text. Red kept exactly as v4 (moon, accents, red title).
+   Home only. Decorative pieces aria-hidden; text stays real text, contrast ≥4.5. */
+@font-face{font-family:"V5 Scrawl";src:url(../fonts/La_Belle_Aurore.woff2) format("woff2");font-display:swap}
+:root{--bone5:#ddd5c6;--ash5:#aaa397;--rub5:#e0464c}
+/* ---------- headline: carved/burnt blackletter, uneven ink edge, ghost written twice ---------- */
+.hero h1.v5-h1{position:relative;font-family:"Unifraktur","Unifraktur Cook",serif!important;letter-spacing:.018em!important;
+ -webkit-mask:url(../images/d02/v5-distress.png) 0 0/520px auto repeat;mask:url(../images/d02/v5-distress.png) 0 0/520px auto repeat;
+ filter:drop-shadow(0 0 .6px rgba(125,16,20,.9)) drop-shadow(0 2px 0 rgba(0,0,0,.95)) drop-shadow(0 0 12px rgba(0,0,0,.7))}
+.hero h1.v5-h1::after{content:attr(data-ghost);position:absolute;inset:0;z-index:-1;color:rgba(125,16,20,.34);-webkit-text-fill-color:rgba(125,16,20,.34);
+ transform:translate(3px,-3px) rotate(-.6deg);filter:blur(.5px);pointer-events:none;animation:v5shake 7.3s steps(1) infinite;white-space:pre-wrap}
+@keyframes v5shake{0%{transform:translate(3px,-3px) rotate(-.6deg)}23%{transform:translate(4px,-2px) rotate(-.5deg)}41%{transform:translate(2px,-3.5px) rotate(-.7deg)}67%{transform:translate(3.5px,-2.5px) rotate(-.55deg)}88%{transform:translate(2.5px,-3px) rotate(-.65deg)}}
+.hero h1 .drip{--w:3px;filter:saturate(.8)}
+/* inscription line + labels: engraved small caps */
+.hero-file,.divider-label,.kicker,.fu-k,.door-num,.d2-obj .k,.rl-k{font-family:"Fell SC",serif!important;text-shadow:0 -1px 0 rgba(0,0,0,.95),0 1px 0 rgba(255,245,230,.07)!important}
+.hero-file{color:#c4bcae!important;letter-spacing:.34em!important}
+.hero-file span+span::before{background:url(../images/d02/v5-rule.svg) center/100% 100%!important;width:12px!important;height:1px!important;top:50%!important;bottom:auto!important;left:-6px!important;transform:rotate(-62deg)!important;opacity:.9}
+/* intro line: no cross mark, clear of the dress */
+.hero-whisper::before{content:none!important}
+.hero-whisper{font:.8rem/1.5 "Fell SC",serif!important;letter-spacing:.2em!important;max-width:28em}
+.hero-copy{max-width:min(35rem,92vw)!important}
+/* body: rough old grimoire face, bone ink with spread */
+.hero-copy .lead,#main .section-intro,.door-text,.d2-obj .w,.next-text,.d2-gy-note,.whisper{font-family:"Fell Pica","Garamond",serif!important;color:var(--bone5)!important;
+ text-shadow:0 0 .7px rgba(221,213,198,.55),0 1px 1px rgba(0,0,0,.9)!important;font-feature-settings:"liga","dlig"}
+.hero-copy .lead{font-size:1.18rem!important;line-height:1.82!important;max-width:33em!important;word-spacing:.02em}
+.hero-copy .lead::first-letter{font-family:"Unifraktur Cook","Unifraktur",serif!important;font-size:3.3em!important;color:#b3191f!important;text-shadow:0 0 1px #5a0a0d,0 2px 0 #000!important}
+.v5-rub{color:var(--rub5);font-style:italic;text-shadow:0 0 .6px rgba(179,25,31,.7),0 1px 1px #000}
+.v5-ul{background:url(../images/d02/v5-rule.svg) 0 100%/100% 6px no-repeat;padding-bottom:3px;filter:none;
+ background-image:linear-gradient(transparent,transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C40 3 70 7 110 4 S170 6 199 3' fill='none' stroke='%23a3161c' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M6 7 C60 5 120 8 190 5' fill='none' stroke='%237d1014' stroke-width='.8' opacity='.7'/%3E%3C/svg%3E")}
+/* pull-quote: inked with a blood rule, ritual italic */
+.hero-terms{font:italic 1.02rem/1.7 "Fell Pica","Fell",serif!important;color:#c9c1b3!important;border-left:0!important;padding-left:1.4em!important;position:relative}
+.hero-terms::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:6px;background:url(../images/d02/blood-smear-v.webp) center/100% 100% no-repeat;opacity:.95}
+/* paragraph mark: tiny ring with an east triangle (circle geometry, safe set) */
+.v5-pm{display:inline-block;width:.8em;height:.8em;margin:0 .45em -.05em 0;border:1.2px solid #b3191f;border-radius:50%;position:relative;vertical-align:baseline}
+.v5-pm::after{content:"";position:absolute;right:-.42em;top:50%;border:.2em solid transparent;border-left:.3em solid #b3191f;transform:translateY(-50%)}
+#main .section-intro::first-letter{color:inherit!important;font-size:inherit!important;font-family:inherit!important}
+/* ---------- section headings: hand-inked ritual instructions ---------- */
+#main .v5-h2{font-family:"Unifraktur Cook","Unifraktur",serif!important;font-weight:700;letter-spacing:.02em!important;color:#e6dfd1!important;display:flex!important;align-items:center;justify-content:center;gap:.45em;flex-wrap:wrap;
+ text-shadow:0 0 .8px rgba(230,223,209,.6),0 2px 0 #000,0 0 18px rgba(0,0,0,.9)!important;margin-bottom:10px!important}
+#main .v5-h2::first-letter{color:inherit}
+.v5-num{font:400 .42em/1 "Fell SC",serif;letter-spacing:.2em;color:var(--rub5);text-shadow:0 0 .6px #7d1014,0 1px 0 #000;align-self:center;margin-right:.1em}
+.v5-mark{display:inline-block;width:.62em;height:.62em;border-radius:50%;border:1px solid rgba(226,220,207,.42);position:relative;flex:none;opacity:.9}
+.v5-mark::before{content:"";position:absolute;inset:22%;border-radius:50%;border:1px solid rgba(179,25,31,.8)}
+.v5-mark::after{content:"";position:absolute;left:50%;top:-30%;bottom:-30%;width:1px;background:rgba(226,220,207,.35);box-shadow:0 0 0 0 transparent;transform:translateX(-50%)}
+.v5-rule{display:block;width:min(340px,70vw);height:14px;margin:0 auto 34px;background:url(../images/d02/v5-rule.svg) center/100% 100% no-repeat;opacity:.9;pointer-events:none}
+#main .v5-h2 + .d4-hdrip,#main .v5-h2 .d4-hdrip{top:calc(100% - 6px)}
+/* ---------- margin whispers (her voice) ---------- */
+.v5-host{position:relative}
+.v5-w{position:absolute;top:.2em;width:180px;font:400 17px/1.25 "V5 Scrawl","D2 Cedar",cursive;color:#b9b1a4;letter-spacing:-.01em;pointer-events:none;
+ text-shadow:0 1px 1px #000;transform:rotate(-4deg);opacity:.95}
+.v5-w.l{right:calc(100% + 34px);text-align:right}
+.v5-w.r{left:calc(100% + 34px);transform:rotate(3deg)}
+.v5-w::before{content:"";display:block;width:26px;height:1px;background:rgba(179,25,31,.7);margin:0 0 6px auto;transform:rotate(-8deg)}
+.v5-w.r::before{margin:0 auto 6px 0}
+.home-pair .up-h .v5-w,.next-step .next-title .v5-w{font-size:17px!important;font-family:"V5 Scrawl",cursive!important;letter-spacing:-.01em!important;text-transform:none}
+@media (max-width:1100px){
+ .v5-w{position:static;display:block;width:auto;max-width:16em;margin:14px 0 0 auto;text-align:right!important;transform:rotate(-2deg)!important}
+ .v5-w.l,.v5-w.r{right:auto;left:auto}
+ .up-h .v5-w,.next-title .v5-w{margin:10px auto 0;text-align:center!important}
+ .up-h + .v5-rule,.next-title + .v5-rule{margin-top:26px}
+}
+/* ---------- menu: engraved small caps on the altar strip; current = nail + blood smear ---------- */
+.site-header .nav>a .nv-t{text-shadow:0 -1px 0 rgba(0,0,0,.95),0 1px 0 rgba(255,245,230,.09)!important;color:#d6cfc1!important}
+.site-header .nav>a[aria-current] .nv-t{text-decoration:none!important;color:#f1ebdf!important}
+.site-header .nav>a[aria-current]{background:url(../images/d02/blood-smear.webp) 50% 70%/140% 70% no-repeat!important}
+.v5-nail{position:absolute;left:50%;top:3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9a948a,#2b2927 55%,#000);box-shadow:0 1px 2px #000,0 3px 3px -1px rgba(90,10,13,.8)}
+.site-header::before{content:"";position:absolute;left:0;right:0;bottom:-26px;height:28px;pointer-events:none;background:url(../images/ritual/wax-drips-strip.webp) 0 0/auto 100% repeat-x;filter:brightness(.35) saturate(.4);opacity:.9}
+/* ---------- buttons: commands on torn parchment / scratched into stone ---------- */
+#main .btn{font-family:"Fell SC",serif!important;letter-spacing:.2em!important;min-height:52px}
+#main .btn-solid{background:url(../images/d02/v5-strip-clean.webp) center/100% 100% no-repeat!important;color:#1b0f0b!important;text-shadow:0 1px 0 rgba(255,240,220,.25)!important;padding:1rem 2rem!important}
+#main .btn-solid::after{background:url(../images/d02/blood-thumb-b.webp) 92% 40%/26px auto no-repeat!important;opacity:.85}
+#main .btn-solid::before{display:none}
+#main .btn:not(.btn-solid){background:url(../images/d02/v5-stone.webp) center/100% 100% no-repeat!important;color:#e3dccf!important;text-shadow:0 -1px 0 #000,0 1px 0 rgba(255,255,255,.08)!important;padding:1rem 1.8rem!important}
+#main .btn:not(.btn-solid)::before{inset:auto 12% 10px 12%!important;background:url(../images/d02/v5-rule.svg) center/100% 100%!important;height:6px!important;transform:none!important}
+#main .btn:hover{filter:brightness(1.08)}
+/* ---------- cards ---------- */
+.door-title{font-family:"Unifraktur Cook","Unifraktur",serif!important;font-weight:700;color:#e6dfd1!important;letter-spacing:.02em}
+.door{box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 0 0 0 2px rgba(120,116,110,.18),inset 0 0 50px rgba(0,0,0,.85),0 24px 40px -18px #000!important}
+/* coming rites: darker vellum, bone text */
+.rl-doc{background:#16110e url(../images/ritual/parchment.jpg) center/cover!important;background-blend-mode:multiply!important;filter:none!important}
+.rl-doc::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(20,14,11,.72),rgba(8,5,4,.92));z-index:0;pointer-events:none}
+.rl-doc>*{position:relative;z-index:1}
+.rl-doc .rl-title{color:#e6dfd1!important;font-family:"Unifraktur Cook",serif!important;font-weight:700}
+.rl-doc .rl-k,.rl-doc .rl-when,.rl-doc time,.rl-doc p,.rl-doc .rl-opened,.rl-doc small,.rl-doc b{color:#cfc7b8!important}
+.rl-doc .btn{color:#e3dccf!important}
+/* footer */
+.site-footer .name{font-family:"Unifraktur Cook",serif!important;font-weight:700;letter-spacing:.03em}
+.site-footer p,.site-footer .fu-t{font-family:"Fell Pica","Fell",serif;color:#c8c0b2}
+.site-footer .fu-t{font-family:"Fell SC",serif!important;letter-spacing:.2em;text-shadow:0 -1px 0 #000,0 1px 0 rgba(255,255,255,.07)}
+.site-footer::before{content:"";}
+/* dividers: scratched lines + iron nails */
+.divider-line{background:url(../images/d02/v5-rule.svg) center/100% 100% no-repeat!important;height:10px!important;opacity:.85}
+@media (prefers-reduced-motion:reduce){.hero h1.v5-h1::after{animation:none}}
+@media (max-width:700px){.hero h1.v5-h1::after{transform:translate(2px,-2px) rotate(-.5deg)}.v5-num{font-size:.48em}.hero-copy .lead{font-size:1.08rem!important;line-height:1.75!important}}
+/* pass 2 */
+.hero h1.v5-h1{filter:none!important;text-shadow:0 0 .6px rgba(125,16,20,.9),0 2px 0 rgba(0,0,0,.95)!important}
+.hero-file{letter-spacing:.24em!important;white-space:nowrap;font-size:.68rem!important}
+.hero-whisper{max-width:none}
+#main .btn:not(.btn-solid){filter:brightness(1.35) contrast(1.05)}
+.btn-row{gap:18px!important;align-items:center}
+@media (max-width:700px){.hero-file{white-space:normal}}
+/* her: background watcher (gaze, locked face) + held figure for full-page shots */
+.d4-altar .gz{background:url(../images/d02/gaze-bg.webp) center/contain no-repeat;opacity:.13;mix-blend-mode:screen;filter:blur(.6px) contrast(1.1)}
+.d4-altar .v5-fig{position:absolute;opacity:.42;filter:blur(.5px) drop-shadow(0 0 30px rgba(120,120,130,.2));mix-blend-mode:normal}
+.d4-altar .v5-staticnote{position:absolute!important;opacity:.82!important;z-index:1}
+.v5-gazehero{position:absolute;left:4%;top:16%;width:min(420px,60vw);aspect-ratio:1;background:url(../images/d02/gaze-bg.webp) center/contain no-repeat;opacity:.12;mix-blend-mode:screen;z-index:1;pointer-events:none}
+@media (max-width:700px){.v5-gazehero{left:auto;right:-6%;top:4%;opacity:.14}}
+/* graveyard: no cross or angel stones — those become snapped, broken-topped stones */
+.gr-snap .gr-stone{clip-path:polygon(0 14%,12% 9%,22% 15%,31% 4%,44% 12%,52% 0,63% 10%,74% 6%,86% 15%,100% 8%,100% 100%,0 100%)!important}
+.d4-altar .v5-fog{border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(150,148,150,.22),rgba(90,90,96,.1) 40%,transparent 70%);filter:blur(6px)}
+.d4-altar .v5-fig{opacity:.75}
+.d4-altar .gz{opacity:.2}
+/* pass 3: distress as a clipped overlay (a mask isolated the title and darkened the moon behind it) */
+.hero h1.v5-h1{-webkit-mask:none!important;mask:none!important}
+.hero h1.v5-h1::before{content:attr(data-ghost);position:absolute;inset:0;z-index:2;pointer-events:none;white-space:pre-wrap;color:transparent;-webkit-text-fill-color:transparent;
+ background:url(../images/d02/v5-pits.png) 0 0/520px auto repeat;-webkit-background-clip:text;background-clip:text}
+/* pass 4: distress per letter (carved/pitted edge), ghost from the visible line only */
+.hero h1.v5-h1::before{content:none!important}
+.hero h1.v5-h1 .ch{-webkit-mask:url(../images/d02/v5-distress.png) 0 0/360px auto repeat;mask:url(../images/d02/v5-distress.png) 0 0/360px auto repeat}
+.hero h1.v5-h1 .ch:nth-child(3n+1){-webkit-mask-position:-120px -60px;mask-position:-120px -60px}
+.hero h1.v5-h1 .ch:nth-child(3n+2){-webkit-mask-position:-250px -170px;mask-position:-250px -170px}
+.hero h1.v5-h1 .ch:nth-child(5n){-webkit-mask-position:-40px -230px;mask-position:-40px -230px}
+/* pass 5: the ghost is a misaligned second pass of each letter (candle-shaky), not a pseudo copy */
+.hero h1.v5-h1::after{content:none!important}
+.hero h1.v5-h1 .ch{text-shadow:3px -3px .6px rgba(125,16,20,.38),0 2px 0 rgba(0,0,0,.9)!important;animation:v5shake2 7.3s steps(1) infinite}
+@keyframes v5shake2{0%{text-shadow:3px -3px .6px rgba(125,16,20,.38),0 2px 0 rgba(0,0,0,.9)}31%{text-shadow:4px -2px .6px rgba(125,16,20,.36),0 2px 0 rgba(0,0,0,.9)}58%{text-shadow:2px -3.5px .7px rgba(125,16,20,.4),0 2px 0 rgba(0,0,0,.9)}83%{text-shadow:3.5px -2.5px .6px rgba(125,16,20,.37),0 2px 0 rgba(0,0,0,.9)}}
+@media (prefers-reduced-motion:reduce){.hero h1.v5-h1 .ch{animation:none}}
+/* pass 6: the altar's multiply veil was sized to the whole page and blacked out everything below the first screen */
+.d4-altar::after{content:none!important}
+.d4-altar{filter:brightness(.62) contrast(1.15) saturate(.6)!important}
+.d4-altar .gz{opacity:.3!important;filter:blur(.4px) brightness(1.6)}
+.d4-altar .v5-fig{filter:brightness(1.5) blur(.3px)}
+.d4-altar .wax{display:none!important}
+#main .btn-solid::after{display:none!important}
+#main .btn-solid{background:url(../images/d02/blood-thumb-b.webp) 94% 30%/24px auto no-repeat,url(../images/d02/v5-strip-clean.webp) center/100% 100% no-repeat!important}
+#main .btn-solid{padding-right:2.9em!important;padding-left:2.1em!important}
+#main .btn-solid{background:url(../images/d02/blood-thumb-b.webp) 3% 85%/20px auto no-repeat,url(../images/d02/v5-strip-clean.webp) center/100% 100% no-repeat!important;padding-right:3.3em!important}
+.hero .v5-gazehero{left:7%;top:10%;width:min(460px,70vw);opacity:.26;z-index:0;filter:brightness(1.5)}
+@media (max-width:700px){.hero .v5-gazehero{left:auto;right:-14%;top:46%;opacity:.24}}
+/* pass 7: soot scrims — darken the moon / blood pools / watcher only right under reading text (keeps 4.5:1 at the 98th percentile) */
+.hero-copy,.section-intro{isolation:isolate}
+.hero-copy::before{content:'';position:absolute;inset:-2% -7% -2% -7%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 48%,rgba(5,2,3,.74),rgba(5,2,3,.55) 60%,transparent 100%);filter:blur(12px)}
+.section-intro{position:relative}
+.section-intro::after{content:'';position:absolute;inset:-14px -40px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(5,2,3,.8),rgba(5,2,3,.5) 65%,transparent 100%);filter:blur(8px)}
+.hero-copy .lead .v5-rub{color:#ff5e5c!important}
+/* v5 fix: "option: watcher in hero" on phones — screen blend hid her face on the dark lower hero; normal blend, fully on-screen, right of the title */
+@media (max-width:700px){.hero .v5-gazehero{left:auto;right:0;top:38%;width:300px;opacity:.55;mix-blend-mode:normal;filter:brightness(1.3) contrast(1.2)}}
+/* v6 critical pass: cut gold — corner filigree on doors / next-step panel recoloured to dried blood (home only) */
+.door::after,.next-inner::after{background-image:url(../images/d02/corner-blood-tl.svg),url(../images/d02/corner-blood-tr.svg),url(../images/d02/corner-blood-bl.svg),url(../images/d02/corner-blood-br.svg)!important}
+/* v6 critical pass: "Coming rites" cards — from flat black slabs to soot-stained parchment nailed to the altar wall, candle-lit from above */
+.release.upcoming .rl-doc{background:#4a3528 url(../images/ritual/parchment.jpg) center/cover!important;background-blend-mode:multiply!important;
+  box-shadow:0 0 0 1px rgba(120,40,34,.35),0 34px 70px -22px #000,0 40px 90px -30px rgba(90,10,12,.35),0 2px 0 rgba(255,210,170,.05)!important}
+.release.upcoming .rl-doc::before{background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(255,150,80,.13),transparent 70%),radial-gradient(ellipse 78% 72% at 50% 46%,rgba(14,9,7,.80) 0%,rgba(14,9,7,.74) 62%,rgba(10,6,5,.30) 86%,rgba(8,4,4,.10) 100%)!important}
+.release.upcoming .rl-doc::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:url(../images/d02/blood-drip.webp) 50% -6px/70% auto no-repeat,radial-gradient(ellipse 60% 18% at 50% 100%,rgba(70,6,8,.35),transparent 75%);opacity:.55}
+.release.upcoming{position:relative}
+
+/* ---------- v6 critical pass: altar-room layer between sections (candles, candle light, chalk on the floor, blood on the floorboards) ---------- */
+.v6-room{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:hidden}
+.v6-room i{position:absolute;display:block;background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+.v6-room .v6-cd{background-image:url(../images/d02/candles-cut.webp);filter:brightness(.82) saturate(.9) drop-shadow(0 18px 22px rgba(0,0,0,.85))}
+.v6-room .v6-glow{background:radial-gradient(ellipse 50% 50% at 50% 62%,rgba(255,156,78,.20),rgba(190,70,26,.08) 38%,rgba(90,20,10,.03) 60%,transparent 74%);mix-blend-mode:screen}
+.v6-room .v6-floor{background:radial-gradient(ellipse at 50% 50%,rgba(255,140,70,.10),rgba(120,40,16,.04) 45%,transparent 72%);mix-blend-mode:screen}
+.v6-room .v6-chalkf{background-image:url(../images/d02/circle-chalk.svg);opacity:.36;filter:brightness(1.45) contrast(1.1)}
+
+/* ---------- v6 critical pass: graveyard — graves lit by their own grave candles (warm wax, candle pools), blood run down a few stones, soot at the foot, stones of different ages ---------- */
+.graveyard .grave .gr-stone::before{content:"";position:absolute;inset:0;clip-path:inherit;pointer-events:none;background-repeat:no-repeat}
+.graveyard li:nth-child(7n+2) .gr-stone::before{background-image:url(../images/d02/blood-drip.webp);background-size:150% auto;background-position:30% -2px;opacity:.8}
+.graveyard li:nth-child(11n+5) .gr-stone::before{background-image:url(../images/d02/blood-drip.webp);background-size:190% auto;background-position:75% -4px;opacity:.75}
+.graveyard .gr-candle{background:linear-gradient(90deg,#8f7a5c,#d8c6a4 38%,#efe2c6 52%,#9c8666)!important}
+.graveyard .gr-candle i{background:radial-gradient(circle at 50% 72%,#fff4d2,#ffc46a 38%,#e8762a 66%,transparent 74%)!important;box-shadow:0 0 10px 3px rgba(255,150,60,.55),0 0 26px 8px rgba(220,90,30,.22)!important}
+.graveyard .grave::after{background:radial-gradient(ellipse at 50% 60%,rgba(255,160,80,.26),rgba(170,60,24,.10) 48%,transparent 72%)!important}
+.graveyard li:nth-child(3n+1) .gr-stone{filter:grayscale(.7) brightness(.58) sepia(.25)!important}
+.graveyard li:nth-child(4n+3) .gr-stone{filter:grayscale(.6) brightness(.86)!important}
+.graveyard li:nth-child(6n) .gr-stone{filter:grayscale(.6) brightness(.66) sepia(.45) hue-rotate(-12deg)!important}
+
+/* ---------- v6 critical pass: doors — bone-chalk ouroboros on door I, faint candle warmth on the door panels ---------- */
+.doors .door-sym-ouro .dz-base{filter:brightness(.95) contrast(1.05)!important;opacity:.88}
+.doors .door-sym-ouro .dz-glow{filter:blur(6px) brightness(1.2) sepia(.3)!important}
+
+/* ---------- v6 critical pass: "Next · Enter the albums" panel — from a flat black box to a scorched altar panel: old stone grain, candle light pooled low, blood runs from the top edge ---------- */
+.next-inner{position:relative}
+.next-inner::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    url(../images/d02/blood-drip.webp) 50% -4px/58% auto no-repeat,
+    radial-gradient(ellipse 62% 46% at 50% 78%,rgba(255,140,70,.13),rgba(160,40,18,.05) 55%,transparent 80%),
+    radial-gradient(ellipse 70% 60% at 50% 50%,transparent 30%,rgba(0,0,0,.7) 100%),
+    linear-gradient(180deg,rgba(30,8,8,.55),rgba(6,3,3,.2) 40%,rgba(4,2,2,.6)),
+    url(../images/ritual/occult-bg.jpg) center/900px;
+  background-blend-mode:normal,screen,normal,multiply,normal;opacity:.95}
+.next-inner>*{position:relative;z-index:1}
+
+/* ---------- v6 critical pass: footer — the grey stone slab with a hard top seam becomes the dark floor of the room: warm, deep, fading in from the dark above, blood seeping along the lip ---------- */
+body[data-page="home"] .site-footer{border-top:0!important;
+  background:
+    linear-gradient(180deg,rgba(3,2,2,1) 0,rgba(3,2,2,.82) 70px,rgba(6,3,3,.55) 240px,rgba(8,3,3,.72) 100%),
+    radial-gradient(ellipse 34% 30% at 12% 8%,rgba(255,140,70,.10),transparent 70%),
+    radial-gradient(ellipse 34% 30% at 88% 8%,rgba(255,140,70,.09),transparent 70%),
+    url(../images/ritual/stone-dark.jpg) center/700px!important;
+  box-shadow:inset 0 1px 0 rgba(120,20,22,.45),inset 0 2px 0 rgba(0,0,0,.9)!important}
+/* v6: the grey "lit lip" strip across the top of the footer read as a placeholder bar — replace with a dark altar-edge seam, faintly blood-stained, fading out at the sides */
+body[data-page="home"] .site-footer::after{background:linear-gradient(90deg,transparent,rgba(90,14,16,.55) 18%,rgba(120,20,22,.7) 50%,rgba(90,14,16,.55) 82%,transparent)!important;height:3px!important;opacity:.8!important;box-shadow:0 1px 0 rgba(0,0,0,.9),0 6px 22px rgba(0,0,0,.8)}
+
+/* ---------- v6 critical pass: doors — old plank/stone grain in the door face, candle light pooling at the foot of each door, a blood run from the top lip ---------- */
+.doors .door{background:
+    url(../images/d02/blood-drip.webp) 50% -10px/120% auto no-repeat,
+    radial-gradient(ellipse 90% 34% at 50% 100%,rgba(255,140,70,.10),rgba(150,40,16,.04) 55%,transparent 80%),
+    radial-gradient(ellipse at 50% 34%,rgba(90,14,10,.38),transparent 62%),
+    linear-gradient(180deg,rgba(11,7,7,.80),rgba(4,2,3,.90)),
+    url(../images/ritual/occult-bg.jpg) center/700px!important}
+/* v6: "option: watcher in hero" at 390 — bring her face above the hero's bottom-darkening layer so it is faint but truly visible (option shot only; the layer is injected only by the shot tool) */
+@media (max-width:700px){.hero .v5-gazehero{z-index:6!important;opacity:.78!important;filter:brightness(2.2) contrast(1.25) sepia(.2)!important}}
+/* v6 contrast: footer small print measured 4.37:1 at 1440 — lift to >=5.5:1 */
+.site-footer .copyright-note,.site-footer .copyright{color:#c4c0b6!important}
+/* v6 contrast: the red "Suno" label in the rites cards measured 1.7:1 — brighter blood red, ~6:1 */
+.release.upcoming .rl-when span{color:#f0685f!important}
+
+/* ---------- v7 craft fixes ---------- */
+/* 1. vertical seam ~x 910: the drifting smoke layer .fx-s2 (translate up to -1300px) slid its right edge into the viewport.
+   Make both smoke layers far wider/taller than any drift so their edges never enter the screen. */
+.seance-fx .fx-smoke{left:-1600px!important;right:-1600px!important;top:-1600px!important;bottom:-1600px!important;width:auto!important;height:auto!important}
+/* 4. margin whispers: always sentence case (at <=1100 the rites whisper is moved into .wrap, which is uppercase) */
+.v5-w,.v5-w *{text-transform:none!important;font-variant:normal!important;font-variant-caps:normal!important}
+/* 2. snapped stones: organic weathered/broken tops (raster alpha masks) instead of the CSS sawtooth polygon */
+.gr-snap .gr-stone{clip-path:none!important;-webkit-mask:url(../images/d02/v7-stone-broken-0.png) center/100% 100% no-repeat;mask:url(../images/d02/v7-stone-broken-0.png) center/100% 100% no-repeat}
+.graveyard li:nth-child(4n+2).gr-snap .gr-stone,.graveyard li:nth-child(4n+2) .gr-snap .gr-stone{-webkit-mask-image:url(../images/d02/v7-stone-broken-1.png);mask-image:url(../images/d02/v7-stone-broken-1.png)}
+.graveyard li:nth-child(4n+3) .gr-snap .gr-stone{-webkit-mask-image:url(../images/d02/v7-stone-broken-2.png);mask-image:url(../images/d02/v7-stone-broken-2.png)}
+.graveyard li:nth-child(4n) .gr-snap .gr-stone{-webkit-mask-image:url(../images/d02/v7-stone-broken-3.png);mask-image:url(../images/d02/v7-stone-broken-3.png)}
+.gr-snap .gr-stone{filter:drop-shadow(0 -1px 0 rgba(190,180,165,.10))}
+/* 6. Coming rites: all three cards equal height */
+.home-pair .release.upcoming .up-list{align-items:stretch!important}
+.home-pair .release.upcoming .up-list>.rl-doc{height:100%!important;display:flex;flex-direction:column}
+/* v7b: push the whole button group (rl-open + rl-actions) down together, so the two parchment buttons stay stacked on every card */
+.home-pair .release.upcoming .up-list>.rl-doc>.rl-open{margin-top:auto!important}
+.home-pair .release.upcoming .up-list>.rl-doc>.rl-actions{margin-top:0!important}
+/* 5. shot-only left-behind note: --nimg was resolved relative to css/ (404) -> give the static note its v3 parchment directly */
+.d4-altar .v5-staticnote.d2-note.v2{background:url(../images/d02/note-v3-3.webp) center/100% 100% no-repeat!important}
+/* 6b. horizontal seam at the top of the graveyard: the section painted a flat #040405 slab over the altar stone. Let the stone continue, fading in under the gate. */
+body[data-page="home"] .graveyard{background:transparent!important}
+/* gate: the hard top edge of the gate plate -> feather it into the altar stone */
+body[data-page="home"] .graveyard .d2-gate{background:linear-gradient(180deg,rgba(4,4,5,0) 0%,rgba(4,4,5,0) 62%,#040405 100%),url(../images/d02/gate-v13.webp) center 40%/cover!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+/* v7b: reserve two lines for the release title and the date line, so text and buttons line up across all three cards */
+.home-pair .release.upcoming .up-list>.rl-doc>.rl-title{min-height:2.1em}
+.home-pair .release.upcoming .up-list>.rl-doc>.rl-when{min-height:3.2em}
+@media (max-width:700px){.home-pair .release.upcoming .up-list>.rl-doc>.rl-when{min-height:0}}
+/* v7b: the blood edge/thumbprint decorations on release cards were forced into flow by .rl-doc>*{position:relative}; put them back out of flow so they stop eating the cards' free space */
+.home-pair .release.upcoming .rl-doc>.d4{position:absolute!important}
+
+/* =====================================================================================================
+   v8 — brighter blood-red stone, polished finish
+   (1) lift the room: oxblood/charcoal stone visible, warm candle + crimson pools  (2) crimson/blood palette all the way down
+   (3) crisp surfaces: rim-lit cards, rich altar centrepiece.  Dark + moody, never bright. Gold stays cut.
+   ===================================================================================================== */
+:root{--v8-blood:#7d1014;--v8-red:#b3191f;--v8-hot:#e2232f;--v8-ox:#2a080a;--v8-ox2:#3d0b0e}
+
+/* --- 1. altar stone: from crushed black to visible dark oxblood-charcoal stone, with a crimson wash that breathes every ~1000px down the page --- */
+.d4-altar{filter:brightness(1.02) contrast(1.1) saturate(.9) sepia(.22) hue-rotate(-8deg)!important}
+.d4-altar::after{content:""!important;position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 62% 460px at 50% 50%,rgba(168,22,28,.42),rgba(100,12,16,.22) 52%,transparent 82%) 0 0/100% 980px repeat-y,
+    radial-gradient(ellipse 14% 55% at 0 50%,rgba(150,20,26,.30),transparent 100%) 0 0/100% 980px repeat-y,
+    radial-gradient(ellipse 14% 55% at 100% 50%,rgba(150,20,26,.30),transparent 100%) 0 0/100% 980px repeat-y;
+  mix-blend-mode:screen}
+.d4-altar .lt{background:radial-gradient(circle,rgba(255,176,96,.24),rgba(190,60,24,.11) 42%,transparent 72%)!important}
+.d4-altar .gz{opacity:.34!important}
+.v6-room .v6-glow{background:radial-gradient(ellipse 52% 52% at 50% 60%,rgba(255,150,76,.34),rgba(200,40,30,.20) 36%,rgba(125,16,20,.12) 58%,transparent 76%)!important}
+.v6-room .v6-floor{background:radial-gradient(ellipse at 50% 50%,rgba(210,44,34,.22),rgba(125,16,20,.10) 45%,transparent 72%)!important}
+.v6-room .v6-cd{filter:brightness(1.05) saturate(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.8))!important}
+.v6-room .v6-chalkf{opacity:.42!important}
+
+/* --- 2. headings: bone letters lit from underneath by blood; red numerals; a blood-lit rule under every section title --- */
+#main .v5-h2,#main .section-title,#main .up-h,#main .next-title{text-shadow:0 0 28px rgba(226,35,47,.50),0 0 8px rgba(125,16,20,.7),0 2px 0 #000!important}
+#main .v5-h2{position:relative}
+#main .v5-h2::after{content:"";position:absolute;left:50%;bottom:-16px;width:min(460px,78%);height:26px;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(226,35,47,.55),rgba(125,16,20,.22) 55%,transparent 80%);filter:blur(3px)}
+.door-num,.d2-obj .k,.rl-k,.kicker{color:#f2565c!important}
+#main .section-intro{text-shadow:0 1px 2px #000,0 0 18px rgba(0,0,0,.6)!important}
+
+/* --- 3. three doors: oxblood faces with a visible crimson rim and a candle/crimson pool behind each door --- */
+.doors .door{background:
+    url(../images/d02/blood-drip.webp) 50% -10px/120% auto no-repeat,
+    radial-gradient(ellipse 90% 38% at 50% 100%,rgba(255,150,76,.26),rgba(190,44,26,.12) 55%,transparent 80%),
+    radial-gradient(ellipse at 50% 34%,rgba(168,22,28,.62),rgba(90,12,14,.25) 55%,transparent 76%),
+    linear-gradient(180deg,rgba(40,10,12,.56),rgba(14,5,6,.70)),
+    url(../images/ritual/occult-bg.jpg) center/700px!important}
+.door{box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 0 0 0 2px rgba(179,25,31,.55),inset 0 0 46px rgba(110,12,16,.55),0 0 54px -6px rgba(168,22,28,.48),0 24px 40px -18px #000!important}
+.door-text{color:#e2dccf!important}
+.doors{position:relative}
+.doors::before{content:"";position:absolute;left:50%;top:38%;width:min(1100px,96vw);height:62%;transform:translateX(-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(200,40,34,.30),rgba(125,16,20,.14) 50%,transparent 76%)}
+.doors>*{position:relative;z-index:1}
+
+/* --- 4. sealed hooks: the objects sit in warm crimson-amber candle pools on dark stone plinths --- */
+.d2-obj{isolation:isolate}
+.d2-obj::after{content:"";position:absolute;left:50%;top:44%;width:150%;height:92%;transform:translate(-50%,-50%);z-index:-2;pointer-events:none;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,140,70,.26),rgba(190,40,28,.16) 42%,rgba(110,14,18,.08) 62%,transparent 78%)}
+.d2-obj img{filter:grayscale(.15) brightness(1.12) contrast(1.08) drop-shadow(-14px 18px 14px rgba(0,0,0,.9))!important}
+.d2-obj .w{color:#e2dccf!important}
+
+/* --- 5. coming rites: oxblood-lit parchment cards with a crimson rim, lifted off the stone --- */
+.release.upcoming .rl-doc{box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 2px rgba(179,25,31,.5),0 0 46px -4px rgba(168,22,28,.5),0 30px 50px -20px #000,inset 0 0 70px rgba(120,14,18,.45)!important}
+.release.upcoming .rl-doc{background-color:#5c3a2c!important}
+.rl-live{box-shadow:0 0 18px rgba(226,35,47,.35)}
+.home-pair .release.upcoming .up-list>.rl-doc>.rl-open>.rl-opened{min-height:4.9em}
+@media (min-width:701px){.home-pair .release.upcoming .up-list>.rl-doc>.rl-open>.rl-opened{min-height:0}}
+
+/* --- 6. graveyard: stones lighter and carrying a crimson rim light; candle pools warmer and redder --- */
+.graveyard li:nth-child(3n+1) .gr-stone{filter:grayscale(.45) brightness(.86) sepia(.3) drop-shadow(0 0 9px rgba(168,22,28,.42))!important}
+.graveyard li:nth-child(4n+3) .gr-stone{filter:grayscale(.4) brightness(1.08) sepia(.18) drop-shadow(0 0 9px rgba(168,22,28,.42))!important}
+.graveyard li:nth-child(6n) .gr-stone{filter:grayscale(.45) brightness(.92) sepia(.45) hue-rotate(-12deg) drop-shadow(0 0 9px rgba(168,22,28,.42))!important}
+.graveyard .gr-stone{filter:grayscale(.45) brightness(.98) sepia(.22) drop-shadow(0 0 9px rgba(168,22,28,.42))}
+.graveyard .grave::after{background:radial-gradient(ellipse at 50% 62%,rgba(255,150,76,.40),rgba(200,40,28,.20) 48%,transparent 74%)!important}
+.graveyard{position:relative}
+.graveyard::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 60% 22% at 50% 12%,rgba(168,22,28,.30),transparent 78%),radial-gradient(ellipse 70% 30% at 50% 100%,rgba(168,22,28,.26),transparent 80%)}
+
+/* --- 7. "Next · Enter the albums": a crimson-lit stone altar centrepiece, not a black box --- */
+.next-inner{border:1px solid rgba(179,25,31,.7)!important;border-radius:3px;
+  box-shadow:0 0 0 1px #000,0 0 0 3px rgba(60,10,12,.9),0 0 70px 4px rgba(168,22,28,.50),0 30px 60px -20px #000,inset 0 0 80px rgba(150,18,24,.38)!important}
+.next-inner::before{background:
+    url(../images/d02/blood-drip.webp) 50% -4px/58% auto no-repeat,
+    radial-gradient(ellipse 64% 50% at 50% 82%,rgba(255,150,76,.30),rgba(200,40,28,.16) 55%,transparent 82%),
+    radial-gradient(ellipse 80% 70% at 50% 40%,rgba(179,25,31,.42),rgba(90,12,14,.2) 58%,transparent 88%),
+    linear-gradient(180deg,rgba(60,12,14,.50),rgba(26,6,8,.45) 50%,rgba(40,8,10,.6)),
+    url(../images/ritual/stone-dark.jpg) center/640px!important;
+  background-blend-mode:normal,screen,screen,multiply,normal!important;opacity:1!important}
+
+/* --- 8. footer C: warm dark-oxblood floor, crimson candle light at both corners --- */
+body[data-page="home"] .site-footer,body.sealed .site-footer{
+  background:
+    linear-gradient(180deg,rgba(26,5,7,.78) 0,rgba(26,5,7,.50) 90px,rgba(34,7,9,.34) 260px,rgba(40,8,10,.56) 100%),
+    radial-gradient(ellipse 40% 34% at 12% 8%,rgba(255,150,76,.22),rgba(200,40,28,.10) 50%,transparent 74%),
+    radial-gradient(ellipse 40% 34% at 88% 8%,rgba(255,150,76,.20),rgba(200,40,28,.10) 50%,transparent 74%),
+    radial-gradient(ellipse 60% 50% at 50% 70%,rgba(150,18,24,.22),transparent 80%),
+    url(../images/ritual/stone-dark.jpg) center/700px!important}
+.site-footer .name{text-shadow:0 0 22px rgba(226,35,47,.45),0 2px 0 #000!important}
+
+/* --- 9. the note left in the gap: clear of the candle at 390 --- */
+
+/* =====================================================================================================
+   v8b — strict symbol audit: no crosses, hidden crosses, plus signs, crossed blades, gold or stars anywhere.
+   - skull-with-crossed-scythe-and-sword corner pieces (read as X + gold)  -> removed; dried-blood corner brackets instead
+   - gold occult-corner (asterisk + triangles) and the tiny rotated path ornament -> removed
+   - search icon "+" inside the lens -> removed (plain lens)
+   - chalk / blood rings: cardinal tick marks (a cross in a circle), fake-Latin text and rune ring -> rebuilt as dots, diamonds, notches off the axes, broken loop with a narrow bottom notch
+   - door III crest: skull with crossed sword + scythe -> clean engraved skull, no blades, no ring of thorns
+   ===================================================================================================== */
+.fx-corner{display:none!important}
+.occ-frame .oc{background-image:url(../images/d02/corner-blood-tl.svg)!important;width:clamp(64px,7vw,104px)!important;opacity:.62!important;filter:none!important}
+.occ-frame .oc-sigil{display:none!important}
+.rp-orn{display:none!important}
+.st-icon .st-cross{display:none!important}
+/* heading side-marks were reticles (a circle with a line through it = crosshair): now a ring with a blood dot, no lines */
+.v5-mark::after{display:none!important}
+.v5-mark::before{inset:30%!important;background:rgba(179,25,31,.85);border:0!important}
+/* v8b: margin relics (skull + crossed daggers, skull corners) and the procedural star-polygon sigils are gone; the hero-floor ring and graveyard ground ring are the new cross-free rings */
+.relics{display:none!important}
+svg.sigil,.fx-veil svg{display:none!important}
+.fig-sigil i{background:url(../images/d02/circle-blood.svg) center/92% no-repeat!important}
+.d4-altar .chalk{opacity:.2}
+/* v8: lifted stone made the margin whispers measure 3.1:1 — brighter bone ink on a dark soot patch (>=5.5:1) */
+.v5-w{color:#f2ebdd!important;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(10,4,4,.78),rgba(10,4,4,.5) 62%,transparent 100%);padding:.35em .5em}
+/* candle clusters: soft-edged so the cut-out never shows a hard rectangle on the lighter stone */
+.v6-room .v6-cd{-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 54%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 54%,#000 58%,transparent 100%)}
+
+/* v8c: English only, no fake Latin / invented runes; no shen-bar ring; hero fades into the stone instead of a black slab; candle photos blend into stone (no rectangles) */
+.d2-through,.d2-latin,.d2-foot,.d2-thb-line,.d2-gate .rev,.fs-lb::after{display:none!important}
+.divider-label:not(.divider-label-r){display:none!important}
+.hero-dread{background:radial-gradient(ellipse 78% 80% at 50% 44%,transparent 0,rgba(0,0,0,.10) 52%,rgba(0,0,0,.42) 86%,rgba(0,0,0,.6) 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0,transparent 20%,transparent 62%,rgba(30,6,8,.55) 86%,rgba(30,6,8,0) 100%)!important}
+.candles,.candles-l,.candles-r{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 54%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 54%,#000 52%,transparent 100%)}
+/* v8c: the footer crest was the skull with crossed sword + scythe — now the clean skull, no blades */
+body .site-footer::before,.orn .orn-emb,.dr-emblem i{background-image:url(../images/d02/skull-clean-640.webp)!important}
+body .site-footer::before{mix-blend-mode:screen;opacity:.7!important;filter:sepia(.25) saturate(.9) drop-shadow(0 0 14px rgba(150,20,26,.45))!important}
+
+/* ===== v9: lean toward majors-v25 — tarnished brass etching, watching eyes, reaching hands, moth, thorn eye, ram, thorn bands. No crosses anywhere. ===== */
+.v9-layer{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:hidden}
+.v9{position:absolute;display:block;background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+.v9.col{opacity:.78}.v9.col.in{opacity:.34}
+.v9.col.r{transform:scaleX(-1)}
+.v9.hand{opacity:.62}
+.v9.eyes{opacity:.46}
+.v9.moth{opacity:.72;filter:drop-shadow(0 0 18px rgba(150,26,30,.45))}
+.v9.teye{opacity:.78;filter:drop-shadow(0 0 22px rgba(190,30,36,.5))}
+.v9.teye.halo{opacity:.30;filter:none}
+.v9.ram{opacity:.5}
+.v9.band{opacity:.82}
+.v9.star{opacity:.5}
+body{--brass:183,154,94}
+.v9-fr{position:absolute;inset:7px;z-index:3;pointer-events:none;display:block;border:1px solid rgba(var(--brass),.48);border-radius:2px;
+  box-shadow:inset 0 0 0 3px rgba(8,3,3,.36),inset 0 0 0 4px rgba(var(--brass),.18),inset 0 0 28px rgba(0,0,0,.42),0 0 0 1px rgba(0,0,0,.4);
+  background:url(../images/d02/v9-diamond.svg) left 1px top 1px/12px 12px no-repeat,url(../images/d02/v9-diamond.svg) right 1px top 1px/12px 12px no-repeat,url(../images/d02/v9-diamond.svg) left 1px bottom 1px/12px 12px no-repeat,url(../images/d02/v9-diamond.svg) right 1px bottom 1px/12px 12px no-repeat;opacity:.9}
+.sr-pane>.v9-fr{inset:12px}
+/* breathing room: a soft soot patch behind intros and the lead so the etching never sits under letters */
+.section-intro,.hero-copy .lead{line-height:1.75}
+.section-intro{background:radial-gradient(ellipse 62% 100% at 50% 50%,rgba(6,1,2,.55),rgba(6,1,2,.25) 55%,transparent 78%)}
+@media (max-width:700px){.v9-fr{inset:5px}.v9.eyes{opacity:.4}}
+.v9.col{opacity:.95}.v9.col.in{opacity:.45}.v9.hand{opacity:.8}.v9.eyes{opacity:.6}.v9.star{opacity:.68}.v9.ram{opacity:.62}.v9.band{opacity:.95}
+@media (max-width:700px){.v9.eyes{opacity:.5}.v9.hand{opacity:.7}}
+.v9.hand,.v9.eyes,.v9.ram{filter:brightness(1.55) contrast(1.1)}
+.v9.moth{filter:brightness(1.35) drop-shadow(0 0 18px rgba(150,26,30,.45))}
+.v9.teye{filter:brightness(1.4) drop-shadow(0 0 22px rgba(190,30,36,.5))}

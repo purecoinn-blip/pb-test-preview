@@ -1,0 +1,198 @@
+/* ===== draft-02 · "the wrong side" (local pictures only) =====
+   Occult dead magic only: a grimoire you were not meant to open. No cyber, no hacker, no terminal, no neon, no electric light.
+   Light = one dying candle / fire (warm, smoky) and cold dead moonlight. Seals drawn in chalk, blood, ash, or burnt in. */
+:root{
+  --d-black:#050506; --d-blood:#8e1016; --d-blood-ink:#d8323a; --d-bone:#e2dccf; --d-ash:#9a958c; --d-rot:#5f6b4a;
+  --gold:#8c877e; --gold-hi:#cfc8bb; --gold-dim:#5d5953; --muted:#aaa59c; --bone:#e6e0d4; --bone-dim:#c4bdb0;
+  --d-fl:.86; --idle:0; --shx:0px; --shy:6px;
+  /* her stations: edit these to move the distant figure (SIDE = edge, MIDDLE = far off in the centre) */
+  --watch-side-x:right; --watch-side-off:-34px; --watch-mid-x:50%;
+}
+html,body{overflow-x:clip}
+/* body stays transparent: the fixed layers below #swap must show through */
+::selection{background:#5c0a0e;color:#fff}
+/* dead air: warmth drained; only the flame keeps any */
+.fx-base{filter:saturate(.4) brightness(.88)}
+.fx-candles{filter:saturate(.55) sepia(.15);opacity:calc(.22 + var(--d-fl) * .38)!important}
+.fx-burn{filter:grayscale(.55) brightness(.8);opacity:.45!important}
+.fx-corner,.fx-edge,.fx-frieze,.occ-frame .oc,.rp-orn,.foot-thorn,.site-header::before,.site-header::after,.divider::after,.orn,.ms-frame i{filter:grayscale(1) brightness(.74) contrast(1.08)!important}
+.fx-corner{opacity:.3!important}
+.fx-symbol{opacity:.045!important;filter:none!important}
+.fx-candle{filter:saturate(.5)}
+.title-fraktur,.title-fraktur.ink{background:linear-gradient(180deg,#efeae0 0%,#cfc8bb 55%,#8b8379 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+/* shadows fall the wrong way: toward the candle you hold, not away from it */
+.title-fraktur,.section-title,.page-title,h1,h2{text-shadow:var(--shx) var(--shy) 14px rgba(0,0,0,.92),calc(var(--shx)*2) calc(var(--shy)*2) 30px rgba(0,0,0,.6)!important}
+.title-fraktur{filter:drop-shadow(var(--shx) var(--shy) 10px rgba(0,0,0,.9))}
+.kicker,.section-kicker{color:#a6a198!important}
+.btn{border-color:rgba(207,200,187,.42)!important;color:#ece7dc!important;background:rgba(8,8,10,.78)!important}
+.btn-solid{background:linear-gradient(180deg,#6e0b10,#3e0608)!important;border-color:#9b1219!important;color:#fff!important}
+.btn:hover,.btn:focus-visible{border-color:#d8323a!important}
+
+/* ---------- one frame on every page ---------- */
+.site-header{background:linear-gradient(180deg,rgba(4,4,5,.96),rgba(4,4,5,.7) 70%,rgba(4,4,5,0))!important}
+.nav a{color:#cfc9bd}.nav a[aria-current="page"],.nav a:hover{color:#fff}
+.d2-thb-band{display:block;height:13px;width:auto;margin:.35rem auto 0;opacity:.4;max-width:min(80vw,420px)}
+.site-footer{border-top:1px solid rgba(207,200,187,.1);background:linear-gradient(180deg,rgba(5,5,6,.35),rgba(5,5,6,.92)),url(../images/ritual/stone-dark.jpg) center/700px}
+.d2-foot{display:grid;justify-items:center;gap:.7rem;margin:0 auto 1.2rem;padding-top:1.4rem}
+.d2-foot .d2-shen{width:86px;height:97px;position:relative;opacity:.75}
+.d2-foot .d2-shen::before{content:"";position:absolute;inset:0;background:url(../images/d02/shen-ash.svg) center/contain no-repeat}
+.d2-foot .d2-shen::after{content:"";position:absolute;left:20%;right:20%;top:16%;height:55%;background:url(../images/d02/logo-ash.webp) center/contain no-repeat;opacity:.7}
+.d2-foot img{height:14px;width:auto;opacity:.45}
+.d2-foot .d2-latin{font:600 .72rem/1.3 var(--f-sc);letter-spacing:.34em;color:#a29d94;text-transform:uppercase}
+
+/* ---------- grimoire ---------- */
+/* you stand INSIDE the circle: a ring larger than the screen; its script reads from the inside */
+.d2-inside{position:fixed;left:50%;top:52%;width:max(165vmax,1500px);aspect-ratio:1;translate:-50% -50%;z-index:0;pointer-events:none;
+  background:url(../images/d02/circle-chalk.svg) center/contain no-repeat;opacity:.06;rotate:calc(var(--scrollr,0) * 1deg)}
+.d2-inside.blood{background-image:url(../images/d02/circle-blood.svg);opacity:.05;width:max(120vmax,1100px);rotate:calc(var(--scrollr,0) * -1.4deg)}
+/* the mirrored watermark: Latin seen from behind the page */
+.d2-through{position:absolute;inset:auto 0 auto 0;z-index:0;pointer-events:none;text-align:center;transform:scaleX(-1);
+  font:400 clamp(3rem,9vw,9rem)/1 var(--f-title);color:rgba(226,220,207,.045);letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+/* marginalia: a hand that was here before you */
+.d2-margin{display:block;max-width:15rem;font:italic 1rem/1.35 var(--f-read,Georgia);color:#b3ada3;opacity:.9;rotate:-3deg}
+.d2-margin::before{content:"";display:inline-block;width:1.4rem;height:1px;margin-right:.5rem;vertical-align:.3em;background:#7a1218}
+@media (min-width:1200px){.d2-margin.aside{position:absolute;max-width:11rem}.d2-margin.aside.l{left:calc(50% - 640px)}.d2-margin.aside.r{right:calc(50% - 640px);text-align:right;rotate:3deg}}
+@media (max-width:1199px){.d2-margin.aside{margin:1.4rem auto 0;text-align:center}}
+/* seals that are already broken – as if you broke them */
+.d2-broken{position:relative;display:block;width:var(--bs,120px);aspect-ratio:1;margin:0 auto}
+.d2-broken::before,.d2-broken::after{content:"";position:absolute;inset:0;background:var(--seal,url(../images/d02/seal-saturn-blood.svg)) center/contain no-repeat}
+.d2-broken::before{clip-path:polygon(0 0,58% 0,44% 38%,60% 61%,41% 100%,0 100%);translate:-5px 2px;rotate:-4deg}
+.d2-broken::after{clip-path:polygon(58% 0,100% 0,100% 100%,41% 100%,60% 61%,44% 38%);translate:6px -1px;rotate:5deg}
+/* burnt edges curling inward on panels */
+.d2-curl{position:relative}
+.d2-curl::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 18px 6px rgba(0,0,0,.85),inset 0 0 46px 14px rgba(40,14,6,.45),inset 0 0 2px 9px rgba(20,8,4,.35);
+  -webkit-mask:url(../images/letter/edge-mask.png) center/100% 100%;mask:url(../images/letter/edge-mask.png) center/100% 100%}
+
+/* ---------- front page ---------- */
+.hero-file span{border-color:rgba(207,200,187,.28)!important;background:rgba(6,5,5,.55)!important;color:#bdb7ac!important}
+.hero-stamp{border:0!important;outline:0!important;padding:0!important;rotate:0deg!important;color:#c83038!important;text-shadow:0 0 1px #3a0306!important;letter-spacing:.32em!important;font-size:.76rem!important}
+.hero-copy .d2-inhero{position:absolute;left:50%;top:44%;width:min(118vw,1040px);aspect-ratio:1;translate:-50% -50%;z-index:-1;pointer-events:none;
+  background:url(../images/d02/circle-blood.svg) center/contain no-repeat;opacity:.3;rotate:calc(var(--scrollr,0) * .8deg)}
+/* sealed hooks: three bound objects, opened only in the room of hooks */
+.d2-hooks{position:relative;padding:3.5rem 0 4.5rem}
+.d2-hooks .wrap{position:relative}
+.d2-hooks-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin:2.2rem 0 0;padding:0;list-style:none}
+.d2-obj{position:relative;display:grid;justify-items:center;gap:.5rem;text-decoration:none;color:#e6e0d4;padding:0 0 1rem}
+.d2-obj img{width:100%;max-width:330px;aspect-ratio:1;object-fit:cover;filter:brightness(calc(.6 + var(--d-fl) * .3));
+  -webkit-mask:radial-gradient(ellipse 52% 50% at 50% 50%,#000 58%,transparent 72%);mask:radial-gradient(ellipse 52% 50% at 50% 50%,#000 58%,transparent 72%);transition:filter .8s}
+.d2-obj:hover img,.d2-obj:focus-visible img{filter:brightness(1)}
+.d2-obj .t{font:1.45rem/1.1 var(--f-title);color:#ece6da}
+.d2-obj .k{font:.72rem/1.2 var(--f-sc);letter-spacing:.3em;text-transform:uppercase;color:#a8a299}
+.d2-obj .w{font:italic .98rem/1.3 var(--f-read,Georgia);color:#b8b2a8}
+/* the gate, seen from inside the graveyard: the living world leaks in through the bars */
+.graveyard{background:#040405!important}
+.graveyard .gy-sky{opacity:.35;filter:grayscale(.8)}
+.d2-gate{position:relative;height:clamp(300px,42vw,560px);margin:0 0 -6rem;z-index:0;
+  background:linear-gradient(180deg,#040405 0%,rgba(4,4,5,0) 18%,rgba(4,4,5,0) 62%,#040405 100%),url(../images/d02/gate-v13.webp) center 40%/cover}
+.d2-gate .lock{position:absolute;left:50%;top:44%;width:clamp(56px,6vw,86px);aspect-ratio:68/120;translate:-50% -50%;background:url(../images/d02/cartouche-ash.svg) center/contain no-repeat;opacity:.55}
+.d2-gate .rev{position:absolute;left:0;right:0;top:12%;text-align:center;transform:scaleX(-1);font:600 clamp(.62rem,1.1vw,.9rem)/1 var(--f-sc);letter-spacing:.42em;color:rgba(207,200,187,.4)}
+.graveyard .wrap{position:relative;z-index:1}
+.grave .gr-stone{filter:grayscale(.7) brightness(.9)}
+.d2-gy-note{text-align:center;margin:.2rem auto 0;font:italic 1rem/1.4 var(--f-read,Georgia);color:#b8b2a8}
+
+/* ---------- presence ---------- */
+.d2-vig{position:fixed;inset:0;z-index:9;pointer-events:none;background:radial-gradient(ellipse calc(130% - var(--idle) * 45%) calc(120% - var(--idle) * 40%) at 50% 48%,transparent 46%,rgba(0,0,0,calc(var(--idle) * .5)) 78%,rgba(0,0,0,calc(.1 + var(--idle) * .6)) 100%)}
+.d2-face{position:fixed;z-index:6;pointer-events:none;width:var(--fw,min(32vw,330px));aspect-ratio:560/700;opacity:0;
+  background:var(--img) center/contain no-repeat;mix-blend-mode:screen;filter:grayscale(.3) blur(var(--fb,.5px));
+  -webkit-mask:radial-gradient(ellipse 50% 52% at 50% 48%,#000 38%,transparent 74%);mask:radial-gradient(ellipse 50% 52% at 50% 48%,#000 38%,transparent 74%)}
+.d2-face::after{content:"";position:absolute;inset:-10%;background:radial-gradient(ellipse at 50% 60%,rgba(205,120,145,.12),transparent 62%)}
+/* the distant one: a fixed layer BEHIND the content (#swap is z 1), seen only through the dark between sections */
+.d2-watch{position:fixed;z-index:6;pointer-events:none;top:0;height:var(--wh,min(30vh,260px));aspect-ratio:270/360;opacity:0;
+  background:url(../images/d02/distant.webp) center bottom/contain no-repeat;filter:blur(var(--wb,.6px)) brightness(var(--wbr,1));
+  translate:0 var(--wy,40vh);will-change:translate,opacity}
+.d2-watch::after{content:"";position:absolute;inset:-20% -45%;background:radial-gradient(ellipse at 50% 30%,rgba(190,120,140,.10),transparent 60%)}
+.d2-watch.side{right:var(--watch-side-off)}
+.d2-watch.side.left{right:auto;left:var(--watch-side-off)}
+.d2-watch.mid{left:var(--watch-mid-x);margin-left:calc(var(--wh,min(30vh,260px)) * -.375)}
+.d2-dust{position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen}
+.d2-idle-line{position:fixed;left:50%;bottom:calc(var(--rp-h,0px) + 1.6rem);transform:translateX(-50%);z-index:9;text-shadow:0 0 12px #000,0 0 3px #000;pointer-events:none;font:italic 1rem/1 var(--f-read,Georgia);color:#a8a39a;opacity:0;transition:opacity 4s ease;letter-spacing:.05em;white-space:nowrap}
+.d2-idle-line.on{opacity:.55}
+
+/* ---------- 390 ---------- */
+@media (max-width:900px){.d2-hooks-row{grid-template-columns:1fr;gap:.6rem}.d2-obj img{max-width:260px}.d2-gate{margin-bottom:-3rem}}
+@media (max-width:700px){
+  body{--rp-h:76px}
+  main{padding-bottom:calc(var(--rp-h) + 1.2rem + env(safe-area-inset-bottom))}
+  .site-footer{padding-bottom:calc(var(--rp-h) + 2.4rem + env(safe-area-inset-bottom))!important}
+  .ud-actions{margin-bottom:calc(var(--rp-h) + .4rem)}
+  .ma-mark{display:none!important}
+  .d2-watch{--wh:22vh}
+}
+/* ---------- reduced motion: a still house ---------- */
+@media (prefers-reduced-motion:reduce){
+  .d2-inside,.d2-inside.blood,.hero-copy .d2-inhero{rotate:0deg!important}
+  .d2-idle-line{transition:none}
+}
+.glitch{animation:none!important}html.flick main{filter:none!important}
+
+/* her notes: torn scrap she sometimes leaves where she stood */
+.d2-note{position:absolute;z-index:6;width:min(240px,46vw);aspect-ratio:520/300;pointer-events:none;opacity:0;
+  background:url(../images/d02/note-scrap.webp) center/contain no-repeat;filter:brightness(calc(.7 + var(--d-fl)*.25));
+  transform:rotate(var(--nr,-4deg));transition:opacity 2.8s ease}
+.d2-note.on{opacity:.78}
+.d2-note .d2-nl{position:absolute;left:12%;right:22%;top:22%;font:500 clamp(.78rem,1.6vw,.95rem)/1.35 "D2 Cedar",cursive,serif;
+  color:#1a100c;text-shadow:0 1px 0 rgba(255,248,235,.25);letter-spacing:.01em;transform:rotate(-1.5deg)}
+.d2-note .d2-nh{position:absolute;left:14%;bottom:22%;width:14px;height:12px;
+  background:radial-gradient(ellipse at 30% 30%,#2a0a0c 40%,transparent 70%) left/7px 7px no-repeat,
+             radial-gradient(ellipse at 70% 30%,#2a0a0c 40%,transparent 70%) right/7px 7px no-repeat,
+             radial-gradient(ellipse at 50% 70%,#2a0a0c 45%,transparent 75%) center bottom/10px 8px no-repeat;opacity:.75}
+.d2-note .d2-nth{position:absolute;right:18%;top:58%;height:11px;opacity:.55}
+@media (prefers-reduced-motion:reduce){.d2-note{transition:none}}
+@font-face{font-family:"D2 Cedar";src:url(../fonts/Cedarville_Cursive.woff2) format("woff2");font-display:swap}
+.d2-note .d2-nh{background:none;width:16px;height:14px}
+.d2-nth path{fill:#2a0b0d}
+/* r2 fixes after first front-page render */
+.fs-glow,.fs-flare,.fig-sigil::after{display:none!important}
+.fs-core{filter:grayscale(1) brightness(.8) sepia(.5) hue-rotate(-25deg) saturate(2.2) brightness(.55)!important;animation:none!important;opacity:.7}
+.fs-carve{opacity:.9}
+[class*="relic-"],.seal-divider,.pe-seal,.orn-emb,.wc-skull,.site-footer::before,.divider-line,.fx-ecto{filter:grayscale(1) brightness(.72) contrast(1.05)!important}
+.rl-doc{filter:saturate(.3) brightness(.86) contrast(1.04)}
+.rl-doc img{filter:saturate(1.6)}
+@media (min-width:1100px){
+  .home-pair{display:block!important;max-width:1240px}
+  .home-pair .release .up-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:start}
+  .home-pair .release{margin-bottom:3rem}
+}
+.d2-header-thb{display:none}
+.doors,.hero,.graveyard{overflow-x:clip}
+@media (max-width:700px){.gy-row{padding-left:14px!important;padding-right:14px!important}}
+/* fog behind her, so the dark shape reads against it (cold ash, never glowing) */
+.d2-watch::before{content:"";position:absolute;left:-55%;right:-55%;top:-12%;bottom:-6%;z-index:-1;
+  background:radial-gradient(ellipse 46% 52% at 50% 46%,rgba(160,156,152,.55),rgba(120,112,116,.2) 45%,transparent 72%)}
+/* archive folios: the band's seal pressed faintly into the first leaf; the facing leaf shows Latin from behind the page */
+.fs-la,.fs-lb{position:relative}
+.fs-la::after{content:"";position:absolute;inset:20% 24%;background:url(../images/d02/logo-ash.webp) center/contain no-repeat;opacity:.08;mix-blend-mode:multiply;pointer-events:none;filter:grayscale(1) contrast(1.2)}
+.fs-lb::after{content:"LEGE ET TACE";position:absolute;left:0;right:0;bottom:9%;text-align:center;transform:scaleX(-1);font:600 .8rem/1 var(--f-sc);letter-spacing:.5em;color:rgba(30,20,16,.12);pointer-events:none}
+/* under the door: you are on the dead side; the light leaks in from the living world, and something stands in it */
+.ud-glow{overflow:hidden}
+.d2-feet{position:absolute;width:clamp(54px,11%,120px);pointer-events:none;opacity:0;translate:-120% 0;mix-blend-mode:multiply}
+.d2-feet::before,.d2-feet::after{content:"";position:absolute;top:0;width:38%;height:100%;background:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.7) 40%,rgba(0,0,0,0));filter:blur(3px);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.d2-feet::before{left:6%}.d2-feet::after{right:6%}
+.fs-spine{filter:drop-shadow(calc(var(--idle) * -6px) 0 5px rgba(0,0,0,.75))}
+.pl-stamp{border:0!important;outline:0!important;rotate:0deg!important;transform:none!important;color:#b9b3a8!important}
+.d2-thb-line{display:block;height:16px!important;width:auto!important;max-width:min(90%,520px)!important;margin:.7rem auto 0;opacity:.38}
+/* seals drawn, not glowing */
+.pr-sigil,.foot-sigil,.oc-sigil{filter:none!important;animation:none!important}
+.pr-sigil,.foot-sigil{opacity:.75}
+.mr-frame{filter:grayscale(1) brightness(.78) contrast(1.1)!important}
+.bkp-warn{color:#ef6a5c!important}
+/* front page v4: sigils hidden in the bottom of the house (cracks / vines+stitching / wax+scratches). Behind the text, never over it. */
+body[data-page="home"] .site-footer{overflow:visible}
+.site-footer>*:not(.d2-fs){position:relative;z-index:1}
+.d2-fs{position:absolute;left:0;right:0;bottom:0;top:calc(-1 * var(--ns-h,505px));z-index:0;pointer-events:none;overflow:hidden}
+.d2-fs svg{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:.62;filter:contrast(.95) blur(.25px);transition:opacity 3.5s ease,filter 3.5s ease}
+.d2-fs.near svg{opacity:.9;filter:contrast(1.25) blur(0)}
+.d2-fs::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 220px at var(--fx,50%) var(--fy,80%),rgba(255,196,140,.07),transparent 70%);mix-blend-mode:soft-light}
+@media (prefers-reduced-motion:reduce){.d2-fs svg{transition:none}.d2-fs::after{display:none}}
+/* her notes v5: plain handwriting on torn parchment; lip print (soot + cold black wax, cracked, scorched in) on three notes only */
+.d2-note.kissed{background-image:url(../images/d02/note-scrap-plain.webp)}
+.d2-note .d2-nl{right:14%}
+.d2-note.kissed .d2-nl{right:34%;top:19%}
+.d2-note .d2-kiss{position:absolute;right:1%;bottom:2%;width:50%;aspect-ratio:520/400;background:url(../images/d02/lip-mark.webp) center/contain no-repeat;transform:rotate(-11deg) translate(4%,6%);opacity:.96}
+/* notes v2: each note is one raster (torn/burnt parchment, iron-gall hand, soot-wax lip print baked in); the line stays as real text for screen readers */
+.d2-note.v2,.d2-note.v2.kissed{background:var(--nimg) center/100% 100% no-repeat!important;aspect-ratio:1040/600;width:min(270px,58vw);
+ filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 10px 14px rgba(0,0,0,.65)) brightness(.92)}
+.d2-note.v2 .d2-nl{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.d2-note.v2 .d2-kiss,.d2-note.v2 .d2-nh,.d2-note.v2 .d2-nth{display:none!important}
+.d2-note.v2::before,.d2-note.v2::after{content:none!important}

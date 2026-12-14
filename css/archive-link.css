@@ -1,0 +1,10 @@
+/* passage between the gallery (the drawers) and the black archive room */
+.room-passage{margin:1.6rem 0 0}
+.room-passage a{display:inline-flex;align-items:center;gap:.9em;padding:.8em 1.3em .75em;color:#f2dca4;text-decoration:none;font:400 .86rem/1.2 "Fell SC",serif;letter-spacing:.24em;text-transform:uppercase;
+  background:linear-gradient(180deg,rgba(26,6,8,.82),rgba(6,3,4,.92));border:1px solid rgba(179,25,31,.7);box-shadow:0 0 0 3px rgba(5,3,4,.9),0 0 0 4px rgba(201,185,156,.28),0 10px 24px rgba(0,0,0,.7);transition:border-color .3s,color .3s,box-shadow .3s}
+.room-passage a::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,#c9b99c)}
+.room-passage a::after{content:"";width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d0393a,#5d0a0d);box-shadow:0 0 8px rgba(179,25,31,.6)}
+.room-passage a:hover{color:#fff;border-color:#d0393a;box-shadow:0 0 0 3px rgba(5,3,4,.9),0 0 0 4px rgba(208,57,58,.55),0 10px 24px rgba(0,0,0,.7)}
+.room-passage a:focus-visible{outline:2px dashed #e9dcc3;outline-offset:6px}
+@media (max-width:760px){.room-passage a{letter-spacing:.16em;font-size:.8rem;padding:.8em 1em}}
+@media (prefers-reduced-motion:reduce){.room-passage a{transition:none}}

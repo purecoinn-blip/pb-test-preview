@@ -1,0 +1,170 @@
+/* The Marks — plate catalogue (draft). Own styles only: nothing here changes another page. */
+@font-face{font-family:"La Belle Aurore";src:url(../fonts/La_Belle_Aurore.woff2) format("woff2");font-display:swap}
+:root{
+  --sy-void:#040306; --sy-bone:#e9dcc3; --sy-bone-dim:#cdbea2; --sy-gilt:#e3c47e; --sy-gilt-deep:#a8823f;
+  --sy-blood:#b3191f; --sy-blood-hi:#d0393a; --sy-parch-ink:#24130b; --sy-rose:#eaa9bb; --sy-her:#5a0a1f;
+  --sy-u:clamp(56px,8vw,112px);
+}
+body[data-page="symbols"]{background:var(--sy-void)}
+body[data-page="symbols"] .site-footer{background:transparent}
+body[data-page="symbols"] .site-footer::before,body[data-page="symbols"] .foot-sigil,body[data-page="symbols"] .foot-thorn{display:none!important}
+.sy *{box-sizing:border-box}
+.sy{position:relative;color:var(--sy-bone);overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse 80% 30% at 50% 0,rgba(14,18,30,.55),transparent 70%),var(--sy-void)}
+.sy-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sy a:focus-visible{outline:2px dashed var(--sy-bone);outline-offset:3px}
+
+/* ---------- Hero: the pink dress under scratched glass ---------- */
+.sy-hero{position:relative;min-height:max(100svh,720px);display:grid;align-items:center;justify-items:start;padding:clamp(96px,14vh,150px) clamp(24px,7.5vw,128px) clamp(60px,9vh,110px);background:#020203}
+.sy-art{position:absolute;inset:0;overflow:hidden;z-index:0}
+.sy-art img{position:absolute;left:50%;top:0;height:100%;min-width:100%;width:auto;transform:translateX(-50%);object-fit:cover;object-position:50% 40%}
+.sy-art::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+   radial-gradient(ellipse 62% 70% at 52% 46%,transparent 0,rgba(2,2,4,.15) 52%,rgba(1,1,2,.9) 100%),
+   linear-gradient(180deg,rgba(2,2,4,.85) 0,rgba(2,2,4,0) 20%,rgba(2,2,4,0) 70%,rgba(3,2,3,.92) 94%,var(--sy-void) 100%),
+   linear-gradient(90deg,rgba(2,2,4,.78) 0,rgba(2,2,4,.35) 28%,rgba(2,2,4,0) 42%)}
+.sy-glow{position:absolute;left:50%;top:44%;width:min(46vh,34vw);height:min(46vh,34vw);transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,150,170,.18) 0,rgba(210,90,120,.08) 38%,transparent 68%);animation:sy-flick 3.7s infinite steps(1)}
+.sy-glow.g2{left:70%;top:73%;width:min(14vh,10vw);height:min(14vh,10vw);background:radial-gradient(circle,rgba(255,170,90,.38) 0,rgba(220,110,50,.14) 40%,transparent 68%);animation-duration:2.6s;animation-delay:-1s}
+@keyframes sy-flick{0%{opacity:.85}13%{opacity:.55}27%{opacity:1}44%{opacity:.7}58%{opacity:.95}71%{opacity:.38}86%{opacity:.9}}
+canvas.sy-dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.8}
+.sy-hero-in{position:relative;z-index:3;width:min(27vw,28rem);min-width:19rem}
+.sy-kicker{font:400 .8rem/1.3 "Fell SC",serif;letter-spacing:.3em;color:var(--sy-bone-dim);margin:0 0 1.1rem;text-transform:uppercase}
+.sy-kicker b{font-weight:400;color:var(--sy-blood-hi)}
+.sy-title{font:400 clamp(3.4rem,6.1vw,6.2rem)/.95 "Unifraktur",serif;margin:0;color:#d3202a;letter-spacing:.01em;position:relative;display:inline-block;
+  text-shadow:0 1px 0 #2a0405,0 0 1px #000,0 12px 40px rgba(0,0,0,.9),0 0 26px rgba(110,8,10,.35)}
+.sy-drip{position:absolute;width:3px;border-radius:0 0 3px 3px;background:linear-gradient(#a3141a,#5d0a0d);top:86%}
+.sy-intro{font:400 clamp(1.45rem,1.85vw,1.8rem)/1.4 "La Belle Aurore",cursive;color:var(--sy-rose);margin:1.7rem 0 0;text-shadow:0 1px 2px #000,0 0 18px #000}
+.sy-introsig{font:400 .74rem/1 "Fell SC",serif;letter-spacing:.3em;color:var(--sy-bone-dim);text-transform:uppercase;margin:.9rem 0 0}
+.sy-lead{font:italic 400 1.08rem/1.6 "Garamond",serif;color:var(--sy-bone-dim);margin:1.8rem 0 0;text-shadow:0 1px 2px #000}
+
+/* ---------- Chapters ---------- */
+.sy-chap{position:relative;padding:var(--sy-u) clamp(16px,4vw,48px) 0}
+.sy-head{text-align:center;margin:0 auto 46px;max-width:40rem}
+.sy-head .sy-kicker{margin-bottom:.9rem}
+.sy .sy-h2{font:400 clamp(2.2rem,3.8vw,3.4rem)/1 "Unifraktur",serif!important;color:var(--sy-bone);margin:.1em 0 0;text-shadow:0 2px 14px #000}
+.sy-h2::first-letter{color:var(--sy-blood-hi)}
+.sy-between{font:400 clamp(1.35rem,2.2vw,1.8rem)/1.45 "La Belle Aurore",cursive;color:var(--sy-rose);text-align:center;margin:calc(var(--sy-u)*.9) auto 0;max-width:22em;padding:0 20px;text-shadow:0 0 18px #000}
+.sy-between::before{content:"";display:block;width:90px;height:1px;margin:0 auto 1.4rem;background:linear-gradient(90deg,transparent,var(--sy-gilt-deep),transparent)}
+.sy-grid{max-width:1260px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;align-items:stretch}
+
+/* ---------- The plate (a leaf of parchment) ---------- */
+.sy-card{--lx:26%;--ly:10%;position:relative;isolation:isolate;padding:20px 20px 28px;color:var(--sy-parch-ink);
+  background:#efe6d2 url(../images/letter/paper-real.jpg) center/cover;background-blend-mode:multiply;
+  -webkit-mask:url(../images/letter/edge-mask.png) center/100% 100%;mask:url(../images/letter/edge-mask.png) center/100% 100%;
+  filter:drop-shadow(0 26px 30px rgba(0,0,0,.85)) drop-shadow(0 2px 3px rgba(0,0,0,.9))}
+.sy-card:nth-child(3n+2){--lx:70%;--ly:14%}
+.sy-card:nth-child(3n){--lx:40%;--ly:6%}
+.sy-card::before{/* candlelight from one side + burnt edge */content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 44% at var(--lx) var(--ly),rgba(255,205,125,.3),transparent 72%),
+  radial-gradient(ellipse 100% 100% at 50% 50%,transparent 66%,rgba(56,24,6,.12) 100%);animation:sy-glimmer 5.3s infinite steps(1)}
+.sy-card:nth-child(2n)::before{animation-duration:4.3s;animation-delay:-1.7s}
+.sy-card:nth-child(3n)::before{animation-duration:6.1s;animation-delay:-3.1s}
+@keyframes sy-glimmer{0%{opacity:1}14%{opacity:.38}29%{opacity:.95}47%{opacity:.8}63%{opacity:1}78%{opacity:.7}90%{opacity:.92}}
+.sy-card{display:flex;flex-direction:column}
+.sy-card>*{position:relative}
+.sy-card>.sy-lore,.sy-card>.sy-b{z-index:1}
+.sy-fig{position:relative;z-index:auto;aspect-ratio:1;flex:none;overflow:hidden;margin:0;border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(60,32,14,.14),inset 2px 3px 8px rgba(40,18,6,.28),inset -2px -3px 8px rgba(255,240,205,.22)}
+.sy-fig img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.sy-fig::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 75% at var(--lx) var(--ly),rgba(255,214,150,.22),transparent 70%),radial-gradient(ellipse 90% 90% at 50% 50%,transparent 60%,rgba(70,34,10,.1) 100%)}
+.sy-pl{position:absolute;left:12px;top:10px;z-index:2;font:400 .72rem/1 "Fell SC",serif;letter-spacing:.2em;color:#0f0803;text-transform:uppercase;text-shadow:0 0 6px rgba(214,200,170,.9),0 0 2px rgba(214,200,170,.9)}
+.sy-saltsign{position:absolute;right:12px;bottom:12px;width:30px;height:30px;z-index:2;fill:none;stroke:#3a2010;stroke-width:2;stroke-linecap:round}
+.sy-name{position:relative;z-index:3;margin:20px 6px 0;text-align:center;padding:.85rem .4rem .8rem;
+  font-family:"Fell SC",serif!important;font-weight:400;font-size:1.02rem;line-height:1.25;letter-spacing:.16em!important;text-transform:uppercase;color:#120904!important;text-shadow:none!important}
+.sy-name::before,.sy-name::after{content:"";position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(60,28,12,.75) 20%,rgba(60,28,12,.75) 80%,transparent)}
+.sy-name::before{top:0}.sy-name::after{bottom:0}
+.sy-name span{font-family:"Fell SC",serif!important;font-weight:400;position:relative}
+.sy-name span::before,.sy-name span::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#7a1a1c;vertical-align:middle;margin:0 .7em;position:relative;top:-.08em}
+.sy-name span::before{display:none}.sy-name span::after{display:none}
+.sy .sy-card .sy-lore{font-family:"Garamond","EB Garamond",serif!important;font-size:1.08rem;line-height:1.62;letter-spacing:0!important;margin:1.2rem 4px 0!important;text-align:left;color:#140a04!important;text-shadow:none!important;text-wrap:pretty;flex:1 1 auto;opacity:1}
+.sy .sy-card .sy-lore i{color:inherit!important}
+.sy-lore i{font-style:italic}
+.sy .sy-card .sy-b{font-family:"La Belle Aurore",cursive!important;font-size:clamp(1.35rem,1.7vw,1.6rem);font-weight:400;line-height:1.28;letter-spacing:0!important;color:#170d05!important;text-shadow:none!important;margin:1.2rem 4px 0!important;padding-top:1rem;position:relative;transform:rotate(-1.2deg);transform-origin:0 0}
+.sy-b::before{content:"";position:absolute;left:0;top:0;width:62%;height:1px;background:linear-gradient(90deg,rgba(90,10,31,.55),transparent)}
+.sy .sy-card .sy-sig{display:block;text-align:right;font-size:.9em;margin-right:6%;color:#170d05!important;text-shadow:none!important}
+
+/* keys & chains share one line */
+.sy-card.pair{grid-column:span 2;padding:20px 22px 30px}
+.sy-card.pair .sy-half{display:block}
+.sy-card.pair{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;column-gap:26px}
+.sy-card.pair .sy-half{display:flex;flex-direction:column}
+.sy .sy-card.pair .sy-b{grid-column:1/-1;text-align:center;margin-top:1.4rem}
+.sy-card.pair .sy-b::before{left:19%;width:62%;background:linear-gradient(90deg,transparent,rgba(90,10,31,.55),transparent)}
+.sy-card.pair .sy-sig{text-align:center;margin-right:0}
+
+/* ---------- Closing ---------- */
+.sy-end{position:relative;text-align:center;padding:calc(var(--sy-u)*1.3) 22px calc(var(--sy-u)*1.1);margin-top:var(--sy-u);
+  background:linear-gradient(180deg,var(--sy-void) 0,rgba(4,3,6,.55) 38%,rgba(4,3,6,.9) 100%),url(../images/symbols/dress-wide.webp) 50% 38%/cover no-repeat;}
+.sy-endline{font:400 clamp(1.7rem,3.2vw,2.7rem)/1.35 "La Belle Aurore",cursive;color:var(--sy-rose);max-width:20em;margin:0 auto;text-shadow:0 1px 2px #000,0 0 22px #000}
+.sy-end .sy-introsig{margin-top:1rem}
+.sy-links{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:2.4rem 0 0}
+.sy-btn{display:inline-block;padding:1em 1.7em;background:#5a0f0c;border:1px solid #8a2a22;color:#f6e6c6;font:400 .8rem/1.2 "Fell SC",serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.7)}
+.sy-btn:hover{background:#7a1510}
+.sy-btn.alt{background:rgba(8,6,7,.94);border-color:rgba(168,130,63,.7);color:var(--sy-gilt)}
+.sy-btn.alt:hover{border-color:var(--sy-gilt);color:#f3dca2}
+
+/* ---------- Tablet / phone ---------- */
+@media (max-width:1100px){
+  .sy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sy-card.pair{grid-column:1/-1}
+  .sy-hero-in{width:min(44vw,30rem)}
+}
+@media (max-width:760px){
+  .sy-hero{min-height:max(100svh,700px);align-items:end;justify-items:center;text-align:center;padding:0 22px 44px}
+  .sy-art img{height:66%;object-position:50% 50%;min-width:0;width:100%;object-fit:cover;top:0;left:0;transform:none}
+  .sy-art{background:#020203}
+  .sy-art::after{background:
+   radial-gradient(ellipse 80% 55% at 50% 30%,transparent 0,rgba(2,2,4,.1) 55%,rgba(1,1,2,.85) 100%),
+   linear-gradient(180deg,rgba(2,2,4,.7) 0,rgba(2,2,4,0) 16%,rgba(2,2,4,0) 44%,rgba(2,2,4,.88) 64%,#020203 74%)}
+  .sy-glow{top:30%;width:60vw;height:60vw}.sy-glow.g2{display:none}
+  .sy-hero-in{width:100%;min-width:0;max-width:26rem}
+  .sy-kicker{letter-spacing:.24em;font-size:.76rem}
+  .sy-title{font-size:clamp(3.3rem,17vw,4.4rem)}
+  .sy-intro{font-size:1.45rem;margin-top:1.1rem}
+  .sy-lead{margin-top:1.1rem}
+  .sy-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .sy-chap{padding-left:14px;padding-right:14px}
+  .sy-card{padding:18px 18px 26px}
+  .sy-card.pair{display:flex;padding:18px 18px 28px}
+  .sy-card.pair .sy-half+.sy-half{margin-top:30px}
+  .sy-name{font-size:.86rem}
+  .sy-b{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .sy-glow,.sy-card::before{animation:none!important}
+  canvas.sy-dust{display:none}
+}
+
+.sy .sy-title{font-family:"Unifraktur",serif!important}
+.sy .sy-intro,.sy .sy-endline,.sy .sy-between{font-family:"La Belle Aurore",cursive!important;letter-spacing:0!important}
+.sy .sy-kicker,.sy .sy-introsig,.sy .sy-pl,.sy .sy-btn{font-family:"Fell SC",serif!important}
+.sy .sy-lead{font-family:"Garamond","EB Garamond",serif!important}
+.sy .sy-title{white-space:nowrap}
+@media (min-width:761px){.sy-title{font-size:clamp(3.4rem,5.5vw,5.8rem)}.sy-hero-in{width:min(29vw,30rem)}}
+@media (min-width:761px){.sy .sy-intro{max-width:min(23vw,22rem)}}
+
+/* real-paper finish: torn edge, burn, age stains, slight hand-laid tilt */
+.sy-card{background-image:url(../images/letter/paper-real.jpg),url(../images/letter/paper-age.png);background-size:cover,100% 100%;background-blend-mode:multiply,multiply}
+.sy-card::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(../images/letter/edge-shade.png) center/100% 100% no-repeat;mix-blend-mode:multiply;opacity:.85}
+@media (min-width:761px){
+  .sy-card:nth-child(3n+1){transform:rotate(-.45deg)}
+  .sy-card:nth-child(3n+2){transform:rotate(.35deg) translateY(6px)}
+  .sy-card:nth-child(3n){transform:rotate(-.2deg)}
+  .sy-card.pair{transform:rotate(.15deg)}
+}
+@media (max-width:760px){.sy-card:nth-child(odd){transform:rotate(-.3deg)}.sy-card:nth-child(even){transform:rotate(.3deg)}}
+.sy-fig{box-shadow:none!important;border-radius:0}
+.sy-card{padding:30px 30px 34px}
+.sy-card::after{opacity:.38}
+.sy-pl{left:8px;top:6px;font-size:.78rem}
+.sy-card.pair{padding:30px 32px 36px}
+@media (max-width:760px){.sy-card,.sy-card.pair{padding:28px 26px 34px}}
+.sy .sy-fig img{border:0!important;box-shadow:none!important;border-radius:0!important;outline:0!important;filter:contrast(1.04)}
+.sy .sy-art img{border:0!important;box-shadow:none!important;border-radius:0!important}
+.sy .sy-fig img{-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 84%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 84%,transparent 100%)}
+
+/* local light parchment halo behind her lines, the signature and the plate numbers (burnt edges untouched) */
+.sy .sy-card .sy-b{background:radial-gradient(ellipse closest-side at 50% 55%,rgba(255,248,232,.5),rgba(255,248,232,.22) 62%,transparent 100%)}
+.sy .sy-pl{background:radial-gradient(ellipse 70% 90% at 50% 50%,rgba(255,248,232,.7),rgba(255,248,232,.3) 65%,transparent 100%);padding:2px 5px}
