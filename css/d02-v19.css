@@ -1,0 +1,48 @@
+/* v19 polish: layout and readability fixes only (no redesign) */
+
+/* 1. Line breaks: balanced headings and notes, no one-word orphan lines */
+h1,h2,h3,.section-title,.next-title,.sy-h2,.wd-title,.ms-title,.jr-title,.pw-title{text-wrap:balance}
+p,li,figcaption,dd,.lead,.hero-terms,.section-intro{text-wrap:pretty}
+.v5-w,.d2-margin,.sy-b,.door-text{text-wrap:balance}
+
+/* 2. Tap targets: bigger hit areas without moving anything */
+.crumb a,.album-jump a,.pa-more a,.site-footer .foot-press a,.site-footer .copyright-note a{display:inline-block;padding-block:.72rem;margin-block:-.72rem}
+.site-footer .foot-press a{padding-inline:.35rem;margin-inline:-.1rem}
+.ob-go{padding-block:.7rem!important;margin-top:0!important}
+.ar-mark::before{content:"";position:absolute;inset:-11px -9px}
+.num-method>summary{padding-block:.7rem}
+
+/* 3. Images that have not been given a source yet (tarot card fronts) stay invisible, never a blank box */
+img:not([src]):not([srcset]){visibility:hidden}
+
+/* 4. Home: the hero text keeps clear of the dancer */
+@media (min-width:1100px){
+  body[data-page="home"] .hero-copy .lead,body[data-page="home"] .hero-copy .hero-terms{max-width:29rem}
+}
+
+/* 5. Home: a lone "coming rite" sheet sits in the middle, not stuck to the left */
+@media (min-width:701px){
+  body[data-page="home"] .up-list{grid-template-columns:repeat(auto-fit,minmax(260px,340px))!important;justify-content:center!important}
+}
+
+/* 6. Home: the margin note beside "Enter the albums" stays inside its frame */
+@media (min-width:1000px){
+  .next-step .next-title .v5-w.r{width:9.6em!important;max-width:9.6em!important;left:calc(100% + 22px)!important}
+}
+
+/* 7. Wards: the last row of seals is centred under the others */
+@media (min-width:1240px){
+  .wd-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .wd-grid>*{grid-column:span 2}
+  .wd-grid>:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}
+  .wd-grid>:last-child:nth-child(3n+1){grid-column:3/span 2}
+}
+
+/* 8. Still to Come: the closing line no longer touches the screen edge on phones */
+.up-empty{padding-inline:1.1rem;box-sizing:border-box}
+
+/* 9. Press: album covers two per row on phones instead of one 20-metre column */
+@media (max-width:560px){
+  .pr-covers{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1rem .8rem!important}
+  .pr-covers figcaption{font-size:.9rem!important;line-height:1.3!important}
+}
