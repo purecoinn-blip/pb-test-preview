@@ -151,7 +151,7 @@ import { flame } from './flame.js';   // draft-01: one living candle for the she
         <div class="fs-book" id="fs-book">
           <div class="fs-leaves">
             <section class="fs-leaf fs-la" aria-label="Title page"></section>
-            <section class="fs-leaf fs-lb" aria-label="Sealed pages"></section>
+            <section class="fs-leaf fs-lb" aria-label="Buried pages"></section>
           </div>
           <div class="fs-cover" aria-hidden="true"></div>
         </div>

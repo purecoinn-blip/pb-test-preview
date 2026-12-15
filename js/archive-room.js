@@ -72,7 +72,7 @@ function syncSeal() {
   const open = n >= MARKS.length;
   box.classList.toggle('open', open);
   $('.ar-sealline').textContent = open ? W_OPEN : W_LOCKED;
-  $('.ar-sealbox').setAttribute('aria-label', open ? 'The sealed shelf, opened: the chain has fallen and the wax is broken' : 'The sealed shelf: grimoires chained shut under an M.A. wax seal');
+  $('.ar-sealbox').setAttribute('aria-label', open ? 'The locked shelf, opened: the chain has fallen and the wax is broken' : 'The locked shelf: grimoires chained shut under an M.A. wax seal');
 }
 
 /* ---------- scratched marks (abstract only: arcs, dots, spirals, hooks; nothing crosses) ---------- */
@@ -227,7 +227,7 @@ function openBook(i, btn) {
     m.querySelector('.ar-cover').style.backgroundImage = 'url(images/archive-room/plates/pl-' + b.s + '.webp)';
     m.querySelector('.ar-mskick').textContent = 'Folio ' + ROMAN(i + 1) + ' · ' + (SHELF[i] || '');
     m.querySelector('.ar-mstitle').textContent = b.t;
-    m.querySelector('.ar-msmeta').textContent = b.k.length + (b.k.length === 1 ? ' song' : ' songs') + ', bound and sealed';
+    m.querySelector('.ar-msmeta').textContent = b.k.length + (b.k.length === 1 ? ' song' : ' songs') + ', bound and waxed shut';
     m.querySelector('.ar-pr').classList.toggle('long', b.k.length > 15);
     const ol = m.querySelector('.ar-songs'); ol.className = 'ar-songs' + cls + (b.k.join('').length / b.k.length > 17 ? ' wide' : ''); ol.innerHTML = b.k.map(t => '<li>' + esc(t) + '</li>').join('');
     m.querySelector('.ar-note').innerHTML = esc(NOTES[i % NOTES.length]) + '<small>— B.</small>';

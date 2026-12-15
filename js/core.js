@@ -192,7 +192,7 @@ function caseFile(root) {
 }
 ['l'].forEach((side) => {   // v42d: the right-hand scratch is gone; it ran down into the right corners' skulls
   const sc = document.createElement('div'); sc.className = 'scratch scratch-' + side; sc.setAttribute('aria-hidden', 'true');
-  sc.innerHTML = side === 'l' ? 'Not meant for the living &middot; <b>do not copy</b> &middot; close this page' : 'Sealed record PB-0777 &middot; <b>if found, burn</b> &middot; it is watching';
+  sc.innerHTML = side === 'l' ? 'Not meant for the living &middot; <b>do not copy</b> &middot; close this page' : 'Locked record PB-0777 &middot; <b>if found, burn</b> &middot; it is watching';
   document.body.appendChild(sc);
 });
 if (!reduceMotion) {
@@ -516,11 +516,11 @@ function askCode(env) {
   if (!lock) {
     const id = (env.querySelector('.ms-open')?.id || 'letter') + '-lock';
     lock = document.createElement('form'); lock.className = 'seal-lock'; lock.autocomplete = 'off'; lock.setAttribute('aria-label', 'The letter is sealed');
-    lock.innerHTML = `<p class="sl-kicker">Sigillum &middot; the sealed word</p>
-      <p class="sl-riddle">This place is sealed with the number of perfection: three sevens, side by side.</p>
+    lock.innerHTML = `<p class="sl-kicker">Sigillum &middot; the marked word</p>
+      <p class="sl-riddle">This place is locked with the number of perfection: three sevens, side by side.</p>
       <label class="sl-label" for="${id}-0">Write the number</label>
       <div class="sl-digits"><input id="${id}-0" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="First digit"><input inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Second digit"><input inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Third digit"></div>
-      <div class="sl-btns"><button type="submit" class="btn btn-solid sl-go">Open the letter</button><button type="button" class="sl-leave">Leave it sealed</button></div>
+      <div class="sl-btns"><button type="submit" class="btn btn-solid sl-go">Open the letter</button><button type="button" class="sl-leave">Leave it shut</button></div>
       <p class="sl-msg" role="status" aria-live="polite"></p>`;
     env.querySelector('.ms-packet').after(lock);
     const ds = [...lock.querySelectorAll('.sl-digits input')], msg = lock.querySelector('.sl-msg');
@@ -533,7 +533,7 @@ function askCode(env) {
         setTimeout(() => { lock.hidden = true; env.classList.remove('is-asking'); breakSeal(env); }, 500);
         return;
       }
-      lock.classList.add('is-refused'); msg.textContent = 'The wax holds. The letter stays sealed.';
+      lock.classList.add('is-refused'); msg.textContent = 'The wax holds. The letter stays shut.';
       try { sound && sound.bell && sound.bell(55, 0.06); } catch (_) {}
       setTimeout(() => { ds.forEach((d) => (d.value = '')); ds[0].focus({ preventScroll: true }); }, 700);
     };
