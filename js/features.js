@@ -45,7 +45,7 @@ function release(root) {
       sec.hidden = !available.length;
       if (!available.length && document.body.dataset.page === 'upcoming' && !root.querySelector('.up-empty')) {
         const p = document.createElement('p'); p.className = 'up-empty';
-        p.textContent = 'Every seal has opened. The records are waiting in the albums.'; sec.after(p);
+        p.textContent = 'Every wax has cracked. The records are waiting in the albums.'; sec.after(p);
       }
     });
     $$('.al-row[data-show-from]', root).forEach((r) => { r.hidden = now < Date.parse(r.dataset.showFrom); });
@@ -505,7 +505,7 @@ function paLetters(root) {
     form.addEventListener('submit', (e) => {
       e.preventDefault(); if (l.classList.contains('is-breaking')) return;
       const k = letterNorm(inp.value);
-      if (fits(k)) { keys[n] = k; save(); inp.blur(); const m = l.querySelector('.pl-msg'); if (m) m.textContent = 'The seal gives.'; open(k, true); return; }
+      if (fits(k)) { keys[n] = k; save(); inp.blur(); const m = l.querySelector('.pl-msg'); if (m) m.textContent = 'The wax gives.'; open(k, true); return; }
       l.classList.remove('is-wrong'); void l.offsetWidth; l.classList.add('is-wrong'); inp.setAttribute('aria-invalid', 'true'); inp.select();
       const msg = l.querySelector('.pl-msg'); l._tries = (l._tries || 0) + 1;
       if (msg) msg.textContent = l._tries > 1 ? 'Only the number that opened the house will break it.' : 'The wax holds. That is not its number.';

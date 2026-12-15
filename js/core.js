@@ -515,7 +515,7 @@ function askCode(env) {
   let lock = env.querySelector('.seal-lock');
   if (!lock) {
     const id = (env.querySelector('.ms-open')?.id || 'letter') + '-lock';
-    lock = document.createElement('form'); lock.className = 'seal-lock'; lock.autocomplete = 'off'; lock.setAttribute('aria-label', 'The letter is sealed');
+    lock = document.createElement('form'); lock.className = 'seal-lock'; lock.autocomplete = 'off'; lock.setAttribute('aria-label', 'The letter is waxed shut');
     lock.innerHTML = `<p class="sl-kicker">Sigillum &middot; the marked word</p>
       <p class="sl-riddle">This place is locked with the number of perfection: three sevens, side by side.</p>
       <label class="sl-label" for="${id}-0">Write the number</label>

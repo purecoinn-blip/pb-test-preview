@@ -72,7 +72,7 @@ function syncSeal() {
   const open = n >= MARKS.length;
   box.classList.toggle('open', open);
   $('.ar-sealline').textContent = open ? W_OPEN : W_LOCKED;
-  $('.ar-sealbox').setAttribute('aria-label', open ? 'The locked shelf, opened: the chain has fallen and the wax is broken' : 'The locked shelf: grimoires chained shut under an M.A. wax seal');
+  $('.ar-sealbox').setAttribute('aria-label', open ? 'The locked shelf, opened: the chain has fallen and the wax is broken' : 'The locked shelf: grimoires chained shut under M.A.\'s wax');
 }
 
 /* ---------- scratched marks (abstract only: arcs, dots, spirals, hooks; nothing crosses) ---------- */
