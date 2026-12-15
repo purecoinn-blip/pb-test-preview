@@ -46,3 +46,6 @@ img:not([src]):not([srcset]){visibility:hidden}
   .pr-covers{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1rem .8rem!important}
   .pr-covers figcaption{font-size:.9rem!important;line-height:1.3!important}
 }
+
+/* v22: a song with only its number plate left keeps the plate centred at full width */
+.sign-plates:has(> .sign-plate:only-child){grid-template-columns:minmax(0,1fr);max-width:31rem}
