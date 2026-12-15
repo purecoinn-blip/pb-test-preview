@@ -153,7 +153,7 @@ const NOTES = ["I picked you flowers. They were growing on someone.", "Made your
   "Back in a minute. Keep your pulse warm for me.", "Sweet dreams. Mine, not yours.", "I kept your chair warm. The last one never got up.",
   "Hummed you a lullaby. The walls learned it.", "Tied a ribbon on your door. Don't ask whose."];
 const KISS = [2, 3, 6];   // Ballerina's spec: the lip print goes on these three notes only
-let thebanSVG = null; import(base + 'js/d02-theban.js').then((m) => { thebanSVG = m.thebanSVG; }).catch(() => {});
+let thebanSVG = null; import(new URL('./d02-theban.js', import.meta.url).href).then((m) => { thebanSVG = m.thebanSVG; }).catch(() => {});
 const notes = [];
 function leaveNote(node, forceIdx) {
   const usedN = SS.get('notes', []);

@@ -49,3 +49,15 @@ img:not([src]):not([srcset]){visibility:hidden}
 
 /* v22: a song with only its number plate left keeps the plate centred at full width */
 .sign-plates:has(> .sign-plate:only-child){grid-template-columns:minmax(0,1fr);max-width:31rem}
+
+/* v23 alignment polish */
+/* header sound toggle: the four bars sat at the bottom of their 14px box, ~5px below the circle centre */
+.sound-bars{align-items:center}
+/* gallery drawer IV has no count label, so its seal fell into the count column and sat left of the other seals */
+@media (min-width:700px){.pa-front > .pa-seal{grid-column:4;justify-self:end}}
+/* wards: wax seals sat at different heights in a row because titles/lines wrap differently; line them up at the bottom of each closed card */
+@media (min-width:700px){
+  .wdl.wd-card:not([open]){display:flex;flex-direction:column}
+  .wdl.wd-card:not([open]) > summary.wdl-front{display:flex;flex-direction:column;flex:1 1 auto}
+  .wdl.wd-card:not([open]) > summary.wdl-front > .wdl-wax{margin-top:auto}
+}
