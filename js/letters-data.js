@@ -36,7 +36,7 @@ export const LETTERS = {
     },
     {
       "id": "09",
-      "text": "Nobody tells you the quiet afterwards is louder than the scream. I'll sit in it with you. Don't fill it with chatter."
+      "text": "Nobody tells you the quiet afterwards is louder than the scream. Don't ask me to hold it. Look at it. Don't fill it with chatter."
     },
     {
       "id": "10",
@@ -64,7 +64,7 @@ export const LETTERS = {
     },
     {
       "id": "16",
-      "text": "I've stood in this box so long the velvet holds my shape like a grave. Everyone has a place like that. Go visit yours. Don't stay."
+      "text": "I've stood under this glass so long the cracks learned my shape. Everyone has a place like that. Go visit yours. Don't stay."
     },
     {
       "id": "17",
@@ -124,7 +124,7 @@ export const LETTERS = {
     },
     {
       "id": "31",
-      "text": "If tonight is the bad kind of heavy, put me down and call someone with a pulse. I'll wait. I'm very good at waiting."
+      "text": "If tonight is the bad kind of heavy, put me down and call someone with a pulse. Go on. See how long they last."
     },
     {
       "id": "32",
@@ -140,11 +140,11 @@ export const LETTERS = {
     },
     {
       "id": "35",
-      "text": "I keep one card sealed and I'll never show you. Don't ask twice. Keep one of your own the same way."
+      "text": "There's one thing I will never show you. Stop asking. Don't ask twice. Keep one of your own the same way."
     },
     {
       "id": "36",
-      "text": "Hush. Under the floor something's still winding, slow and stubborn, refusing to stop. That's your heart. Don't let anyone call it broken just because it's loud."
+      "text": "Hush. Under the floor something's still winding, slow and stubborn, refusing to stop. That's your heart. It's broken. It's loud. Both are true. Turn it up."
     },
     {
       "id": "37",

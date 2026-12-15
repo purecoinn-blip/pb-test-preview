@@ -1,0 +1,51 @@
+/* v28 review fixes: Ballerina's dusty porcelain pink returns as the accent colour (accent text, rules, hover, highlights).
+   Blood red stays on blood drips, specks, wax seals and seal images. */
+:root{--pb-pink:#c98a9a;--pb-pink-hi:#d8a6b3;--pb-pink-deep:#9c5f70;--pb-pink-rubric:#8a4a5c;--pb-pink-rubric2:#7a4051}
+/* big titles: Porcelain Ballerina, The one behind it, etc. */
+html body h1 .bt,html body .lib-h .bt{color:var(--pb-pink)!important;-webkit-text-stroke-color:#6e3f4c!important}
+html body .ws-line{color:var(--pb-pink)!important;-webkit-text-stroke-color:#6e3f4c!important}
+html body .bt .h-ghost{-webkit-text-fill-color:rgba(170,100,120,.3)!important;color:rgba(170,100,120,.3)!important}
+/* small headings / labels */
+html body .door-num,html body .d2-obj .k,html body .rl-k,html body .kicker,html body .d2-hooks .k{color:var(--pb-pink-hi)!important}
+html body .hero .kicker{color:#a9a69e!important}
+html body .hero-whisper{color:var(--pb-pink-hi)!important}
+html body .hero-copy .lead .v5-rub,html body .v5-rub{color:var(--pb-pink-hi)!important}
+html body .v5-num{color:var(--pb-pink)!important;text-shadow:0 0 .6px #6e3f4c,0 1px 0 #000}
+html body .hero-copy .lead::first-letter,html body #main .section-intro::first-letter,html body .hero-stamp::before{color:var(--pb-pink)!important}
+html body :is(.section-title,.ar-h2,.sy-h2)::first-letter{color:var(--pb-pink)!important}
+html body .example-flag,html body .notes-flag{color:var(--pb-pink)!important}
+html body .album-num,html body .tracklist .num,html body .tracklist li a.track-link span.num,html body .al-num,html body .td-steps li::before{color:var(--pb-pink)!important}
+html body .ar-kicker b,html body .ar-h2::first-letter,html body .sy-kicker b{color:var(--pb-pink)!important}
+html body .ar-whisper{color:var(--pb-pink-hi)}
+html body .ac-title::before,html body .ac-title::after,html body .pr-rejected{color:var(--pb-pink)!important}
+html body .sl-kicker{color:var(--pb-pink-deep)}
+/* rules and underlines */
+html body .nav a::after{background:linear-gradient(90deg,transparent,var(--pb-pink),transparent)}
+html body #main .page-head .kicker::before{background:linear-gradient(90deg,transparent,rgba(201,138,154,.85))}
+html body #main .page-head .kicker::after{background:linear-gradient(90deg,rgba(201,138,154,.85),transparent)}
+html body :is(.section-title,.ar-h2,.sy-h2)::after{background:radial-gradient(circle at 50% 50%,var(--pb-pink) 0 4px,transparent 4.5px),linear-gradient(90deg,transparent,rgba(201,138,154,.85) 30%,rgba(201,138,154,.85) 44%,transparent 46%,transparent 54%,rgba(201,138,154,.85) 56%,rgba(201,138,154,.85) 70%,transparent)!important}
+html body .al-open{border-bottom-color:var(--pb-pink)}
+/* hover / selected borders */
+html body .btn:hover,html body .btn:focus-visible{border-color:var(--pb-pink)!important}
+html body .btn-solid{border-color:var(--pb-pink-deep)}
+html body .view-toggle button[aria-selected="true"],html body .index-sort button[aria-checked="true"]{border-color:var(--pb-pink)}
+html body .lg-toc a:hover,html body .lg-toc a:focus-visible,html body .lg-path span.on{border-color:var(--pb-pink)}
+html body .ar-sound[aria-pressed="true"]{border-color:var(--pb-pink)}
+html body .ud-actions .btn-solid{border-color:var(--pb-pink-deep)}
+html body .pl-reopen,html body .fs-back-btn,html body .fs-turn{border-color:var(--pb-pink-deep)}
+html body .plr-fold{border-color:var(--pb-pink-deep)}
+/* parchment / letter ink headings: dark dusty rose instead of rubric red */
+html body{--rubric:var(--pb-pink-rubric);--rubric2:var(--pb-pink-rubric2)}
+/* more page titles and accent labels */
+html body .ar-title{color:var(--pb-pink)!important}
+html body .sy-title{color:var(--pb-pink)!important}
+html body .al-title{color:var(--pb-pink)!important;-webkit-text-fill-color:var(--pb-pink)!important}
+html body .hero-stamp{color:var(--pb-pink-hi)!important}
+html body body:not([data-page]) h1{color:var(--pb-pink)!important}
+html body .track .num,html body ol .num,html body .num,html body #main .tracklist .num,html body #main .track .num,html body #main .track-list .num,html body #main ol .num,html body #main span.num,html body .plate-num,html body .track-link .num{color:var(--pb-pink-hi)!important}
+html body .notes-flag{color:var(--pb-pink-hi)!important}
+html body .site-header .nav>a .nv-num{color:var(--pb-pink)!important}
+html body .song-nav .sn-k,html body .pa-num,html body .ac-rn{color:var(--pb-pink)!important}
+html body .track-link:hover .track-title{color:var(--pb-pink-hi)!important}
+html body .warn-line .wl-t::before,html body .warn-line .wl-t::after{color:var(--pb-pink-hi)!important}
+html body .ar-sealline{color:var(--pb-pink)!important}

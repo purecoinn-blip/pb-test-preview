@@ -23,7 +23,7 @@ const NOTES = [
   "This one was shut for a reason. You opened it anyway.",
   "Put it back where you found it. I will know."
 ];
-const W_LOCKED = "Not yet. You haven't found all of me.";
+const W_LOCKED = "Not yet. You haven't looked hard enough.";
 const W_OPEN = "You found every piece of me. Now you can't unsee it.";
 const W_SHUT = "This one stays shut.";
 const W_PEEK = "I saw you first."; // existing line already used on the site

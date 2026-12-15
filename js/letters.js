@@ -1,7 +1,7 @@
 /* Under the Door — shuffle-bag + envelope.
    Stores only {order, next, last} in localStorage on this device.
    Nothing is sent anywhere. No cookies. */
-import { LETTERS } from './letters-data.js';
+import { LETTERS } from './letters-data.js?v=v28';
 import { flame } from './flame.js';   // draft: living candle
 
 const KEY = 'pb-under-the-door';
