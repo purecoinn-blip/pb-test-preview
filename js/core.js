@@ -6,7 +6,7 @@ import { startSmoke } from './smoke.js';
 import { startEmbers } from './embers.js';
 import { drawSigils, inkSigil } from './sigil.js';
 
-const CONTROLLERS = { home: './home.js', albums: './albums.js', gallery: './gallery.js', images: './gallery.js', tarot: './tarot.js', about: './library.js' };
+const CONTROLLERS = { home: './home.js', albums: './albums.js', gallery: './gallery.js', images: './gallery.js', about: './library.js' };
 const doc = document.documentElement;
 if (reduceMotion) doc.classList.add('calm');
 if (hasWebGL()) doc.classList.add('has-webgl-support');
