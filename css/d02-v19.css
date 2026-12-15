@@ -61,3 +61,12 @@ img:not([src]):not([srcset]){visibility:hidden}
   .wdl.wd-card:not([open]) > summary.wdl-front{display:flex;flex-direction:column;flex:1 1 auto}
   .wdl.wd-card:not([open]) > summary.wdl-front > .wdl-wax{margin-top:auto}
 }
+
+/* v24 Guide menu on phones/tablets: once the open list is scrolled, items fade out under the Guide button instead of sliding beneath it */
+@media (max-width:1240px){
+  body.nav-open #primary-nav.nav::after{content:"";position:fixed;left:0;right:0;top:0;height:150px;z-index:5;pointer-events:none;opacity:0;transition:opacity .18s linear;background:linear-gradient(to bottom,rgb(4,2,3) 0,rgb(4,2,3) 118px,rgba(4,2,3,0) 150px)}
+  body.nav-open.nav-scrolled #primary-nav.nav::after{opacity:1}
+}
+@media (min-width:700px) and (max-width:911px){
+  body.nav-open #primary-nav.nav::after{height:252px;background:linear-gradient(to bottom,rgb(4,2,3) 0,rgb(4,2,3) 214px,rgba(4,2,3,0) 252px)}
+}

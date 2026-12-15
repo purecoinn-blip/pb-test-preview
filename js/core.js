@@ -596,3 +596,17 @@ seatBack(); noteTrail(); setTimeout(seatBack, 400);
   mq.addEventListener('change', upd);
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
 })();
+
+// v24: mark when the open Guide menu list has been scrolled (see css/d02-v19.css)
+(() => {
+  const bind = () => {
+    const n = document.querySelector('#primary-nav');
+    if (!n || n.__navScrollMark) return;
+    n.__navScrollMark = true;
+    const upd = () => document.body.classList.toggle('nav-scrolled', document.body.classList.contains('nav-open') && n.scrollTop > 6);
+    n.addEventListener('scroll', upd, { passive: true });
+    new MutationObserver(upd).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  };
+  bind();
+  document.addEventListener('click', () => setTimeout(bind, 0));
+})();
