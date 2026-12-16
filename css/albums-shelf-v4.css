@@ -1,0 +1,12 @@
+/* Albums shelves v4 — shut-book titles as worn gold tooling pressed into the leather (rendered tooling images); the 3 pale vellum spines darkened. Chains as in v3. The 8 Ditto books untouched. */
+html body .bk.shut .bk-ttl{overflow:visible}
+html body .bk.shut .bk-ttl > span, html body .bk.shut.k-vellum .bk-ttl > span{color:transparent!important;-webkit-text-fill-color:transparent!important;background:none!important;background-image:none!important;text-shadow:none!important;filter:none!important}
+html body .bk.shut .bk-ttl .tl-img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+html body .bk.shut .bk-ttl .tl-m{display:none}
+@media (max-width:760px){
+  html body .bk.shut .bk-ttl .tl-d{display:none}
+  html body .bk.shut .bk-ttl .tl-m{display:block}
+}
+/* the 3 pale vellum spines: darkened to aged brown vellum */
+html body .bk.shut.k-vellum .bk-skin{filter:brightness(.34) sepia(.6) saturate(1.35) contrast(1.06)!important}
+html body .bk.shut .bk-ttl .tl-img{filter:brightness(1.14) contrast(1.04)!important}
