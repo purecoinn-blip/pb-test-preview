@@ -23,16 +23,23 @@ const ptr = window.__pbPtr = { x: innerWidth / 2, y: innerHeight * .7, t: perfor
 let lastAct = performance.now(), hoverSince = 0;
 addEventListener('pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = lastAct = performance.now(); }, { passive: true });
 addEventListener('pointerover', (e) => { hoverSince = e.target.closest('a,button,.grave,.door,.d2-obj') ? performance.now() : 0; }, { passive: true });
+// Page-wide flame / idle / shadow values are written only onto the few elements that read them, never onto <html>:
+// rewriting a variable on <html> every frame re-styles and re-paints the whole page, and on phones that eats memory until the tab dies.
+const PB_VT = { '--scrollr': '.d2-inside,.d2-inhero', '--idle': '.d2-vig,.d2-fs', '--d-fl': '.fx-candles,.d2-obj img', '--candle': '.seal,.candles', '--shx': '.title-fraktur,.section-title,.page-title,h1,h2', '--shy': '.title-fraktur,.section-title,.page-title,h1,h2' };
+const pbVEls = {}, pbVAt = {}, pbVLast = {};
+const pbV = (n, v) => { const now = performance.now(); if (!pbVEls[n] || now - pbVAt[n] > 2000) { pbVEls[n] = document.querySelectorAll(PB_VT[n]); pbVAt[n] = now; pbVLast[n] = null; }
+  if (pbVLast[n] === v) return; pbVLast[n] = v; for (const e of pbVEls[n]) e.style.setProperty(n, v); };
+let flNow = .8;
 const setShadow = () => {
   const dx = (ptr.x - innerWidth / 2) / (innerWidth / 2), dy = (ptr.y - innerHeight / 2) / (innerHeight / 2);
-  root.style.setProperty('--shx', (dx * 7).toFixed(1) + 'px'); root.style.setProperty('--shy', (dy * 7).toFixed(1) + 'px');
+  pbV('--shx', (dx * 7).toFixed(1) + 'px'); pbV('--shy', (dy * 7).toFixed(1) + 'px');
 };
 
 /* ---- scroll: rings turn with you; speed tells her to slip away ---- */
 let sy = scrollY, vel = 0, lastSy = scrollY, lastT = performance.now();
 addEventListener('scroll', () => {
   const t = performance.now(), d = scrollY - lastSy; vel = Math.abs(d) / Math.max(16, t - lastT) * 1000; lastSy = scrollY; lastT = t; lastAct = t;
-  root.style.setProperty('--scrollr', (scrollY / 40).toFixed(2));
+  pbV('--scrollr', (scrollY / 40).toFixed(2));
 }, { passive: true });
 
 /* ---- rare small change on a later visit (counter only) ---- */
@@ -54,7 +61,7 @@ if (!RM) {
         if (d2 < 22000) { const f = (1 - d2 / 22000) * .0009; m.vx += dx / 140 * f; m.vy += dy / 140 * f; }
         m.vx *= .985; m.vy *= .985; m.x += m.vx + .00002; m.y += m.vy - .00003;
         if (m.x < -.02) m.x = 1.02; if (m.x > 1.02) m.x = -.02; if (m.y < -.02) m.y = 1.02; if (m.y > 1.02) m.y = -.02;
-        cx.fillStyle = `rgba(214,205,190,${m.a * (+getComputedStyle(root).getPropertyValue('--d-fl') || .8)})`;
+        cx.fillStyle = `rgba(214,205,190,${m.a * (flNow || .8)})`;
         cx.beginPath(); cx.arc(m.x * W, m.y * H, m.r, 0, 6.283); cx.fill();
       }
     }
@@ -66,13 +73,14 @@ if (!RM) {
 /* ---- one breathing flame for the whole house; idle closes the dark ---- */
 const IDLE_LINES = ['Still here.', 'You should have left by now.', 'Something on this side has noticed you.'];
 let idleShown = false;
+root.style.setProperty('--d-fl', '.8'); root.style.setProperty('--idle', '0'); root.style.setProperty('--shx', '0px'); root.style.setProperty('--shy', '0px');   // set once: fallback for anything not listed in PB_VT
 const loop = () => {
   const t = performance.now() / 1000;
   if (!RM) {
     const fl = .8 + Math.sin(t * 1.7) * .05 + Math.sin(t * 4.3 + 1) * .03 + Math.sin(t * 9.1) * .015 - (Math.sin(t * .23) > .93 ? .18 : 0);
-    root.style.setProperty('--d-fl', fl.toFixed(3));
+    flNow = fl; pbV('--d-fl', fl.toFixed(3));
     const idle = Math.min(1, Math.max(0, (performance.now() - lastAct - 6000) / 20000));
-    root.style.setProperty('--idle', idle.toFixed(3));
+    pbV('--idle', idle.toFixed(3));
     if (idle > .95 && !idleShown) { idleShown = true; idleLine.textContent = pick(IDLE_LINES); idleLine.classList.add('on'); }
     if (idle < .2 && idleShown) { idleShown = false; idleLine.classList.remove('on'); }
     setShadow();

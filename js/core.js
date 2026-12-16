@@ -207,6 +207,9 @@ document.body.appendChild(mark);
   const st = { x: innerWidth * 0.5, y: innerHeight * 0.7, tx: innerWidth * 0.5, ty: innerHeight * 0.7, f: 1 };
   addEventListener('pointermove', (e) => { st.tx = e.clientX; st.ty = e.clientY; }, { passive: true });
   let n1 = 0, n2 = 0;
+  // the candle value goes only onto the elements that read it (.seal, .candles), not onto <html> (see d02.js)
+  let cEls = null, cAt = 0, cLast = null;
+  const pbCandle = (v) => { const now = performance.now(); if (!cEls || now - cAt > 2000) { cEls = document.querySelectorAll('.seal,.candles'); cAt = now; cLast = null; } if (v === cLast) return; cLast = v; for (const e of cEls) e.style.setProperty('--candle', v); };
   const tick = (t) => {
     if (!document.hidden) {
       st.x += (st.tx - st.x) * 0.12; st.y += (st.ty - st.y) * 0.12;
@@ -214,7 +217,7 @@ document.body.appendChild(mark);
       const f = 1 + n1 + n2;
       candle.style.setProperty('--cx', st.x.toFixed(1) + 'px'); candle.style.setProperty('--cy', st.y.toFixed(1) + 'px');
       candle.style.setProperty('--cf', f.toFixed(3));
-      document.documentElement.style.setProperty('--candle', f.toFixed(3));
+      pbCandle(f.toFixed(3));
       litUpdate(st.x, st.y);
     }
     requestAnimationFrame(tick);
