@@ -175,3 +175,101 @@ html body .lm-leaf .ud-body::first-letter{float:left!important;font-family:"Unif
   .lm-intro .lm-verse{font-size:1.28rem;line-height:1.66}
 }
 
+
+/* wax-lock restyle 2026-12-17: the locked waxed letters I-XII sit directly on the parchment leaf (no grey envelope box) */
+.lm-leaf--wax .lm-ink{position:relative}
+.lm-leaf--wax .pa-letter{width:100%}
+.lm-leaf--wax .pl-env{width:100%;background:none!important;box-shadow:none!important;clip-path:none!important;
+  gap:.8rem;padding:1.9rem .9rem 1.6rem!important;min-height:0!important;color:#1c100b}
+.lm-leaf--wax .pa-letter.is-locked .pl-env{padding:2rem .9rem 1.7rem!important;min-height:0!important;filter:none}
+/* delicate antique double hairline, printed into the paper */
+.lm-leaf--wax .pl-env::before{content:"";position:absolute;inset:.35rem .2rem;background:none!important;pointer-events:none;opacity:1!important;
+  border:1px solid rgba(74,30,16,.34);outline:1px solid rgba(90,14,18,.2);outline-offset:4px;
+  box-shadow:inset 0 0 34px rgba(60,26,10,.07)}
+.lm-leaf--wax .pl-env::after{content:"";position:absolute;inset:.35rem .2rem;pointer-events:none;
+  background:
+    linear-gradient(rgba(90,14,18,.55),rgba(90,14,18,.55)) left top/11px 1px no-repeat,
+    linear-gradient(rgba(90,14,18,.55),rgba(90,14,18,.55)) left top/1px 11px no-repeat,
+    linear-gradient(rgba(90,14,18,.55),rgba(90,14,18,.55)) right top/11px 1px no-repeat,
+    linear-gradient(rgba(90,14,18,.55),rgba(90,14,18,.55)) right top/1px 11px no-repeat,
+    linear-gradient(rgba(90,14,18,.55),rgba(90,14,18,.55)) left bottom/11px 1px no-repeat,
+    linear-gradient(rgba(90,14,18,.55),rgba(90,14,18,.55)) left bottom/1px 11px no-repeat,
+    linear-gradient(rgba(90,14,18,.55),rgba(90,14,18,.55)) right bottom/11px 1px no-repeat,
+    linear-gradient(rgba(90,14,18,.55),rgba(90,14,18,.55)) right bottom/1px 11px no-repeat}
+/* stamp: ink directly on the paper, with thin ornamental rules */
+.lm-leaf--wax .pa-letter .pl-stamp{position:relative;display:flex;align-items:center;justify-content:center;gap:.65rem;
+  background:none!important;border:0!important;outline:0!important;box-shadow:none!important;padding:.1rem 0!important;margin:0 auto!important;
+  border-radius:0!important;rotate:0deg!important;-webkit-mask:none!important;mask:none!important;mix-blend-mode:multiply;
+  font:400 .78rem/1.3 "Fell SC","Fell",serif!important;letter-spacing:.26em!important;text-transform:uppercase;text-indent:.26em;
+  color:#6b1014!important;text-shadow:0 1px 0 rgba(255,236,200,.28);max-width:92%}
+.lm-leaf--wax .pa-letter .pl-stamp::before,.lm-leaf--wax .pa-letter .pl-stamp::after{content:"";flex:0 0 auto;width:1.7rem;height:5px;
+  background:linear-gradient(rgba(107,16,20,.7),rgba(107,16,20,.7)) center/100% 1px no-repeat,
+    radial-gradient(circle,rgba(107,16,20,.8) 0 1.6px,transparent 2px) center/5px 5px no-repeat}
+.lm-leaf--wax .pa-letter .pl-stamp::before{background:linear-gradient(90deg,rgba(107,16,20,0),rgba(107,16,20,.7)) center/100% 1px no-repeat,
+    radial-gradient(circle,rgba(107,16,20,.8) 0 1.6px,transparent 2px) right center/5px 5px no-repeat}
+.lm-leaf--wax .pa-letter .pl-stamp::after{background:linear-gradient(90deg,rgba(107,16,20,.7),rgba(107,16,20,0)) center/100% 1px no-repeat,
+    radial-gradient(circle,rgba(107,16,20,.8) 0 1.6px,transparent 2px) left center/5px 5px no-repeat}
+/* heading */
+.lm-leaf--wax .pa-letter .pl-no{font:500 1.85rem/1.1 "Grenze Gotisch",serif;color:#4a0b0f!important;letter-spacing:.02em;
+  text-shadow:0 1px 0 rgba(255,236,200,.3),0 0 .5px rgba(74,11,15,.8);margin:.1rem 0 0}
+/* wax: rich red, pressed onto the page */
+.lm-leaf--wax .pa-letter .pl-seal{width:74px;height:84px;margin:.15rem 0 .1rem;
+  filter:drop-shadow(0 2px 2px rgba(40,6,4,.55)) drop-shadow(0 7px 9px rgba(30,6,3,.38)) saturate(1.12) contrast(1.04)!important}
+.lm-leaf--wax .pa-letter .pl-half{filter:none}
+/* quote */
+.lm-leaf--wax .pa-letter .pl-warn{margin:.15rem .6rem .2rem!important;font:italic 1.14rem/1.5 "Fell","IM Fell English",Georgia,serif!important;
+  color:#1c100b!important;text-shadow:0 0 .4px rgba(28,16,11,.6)}
+/* number line: a handwritten blank on the parchment */
+.lm-leaf--wax .pl-lock{flex-direction:column;align-items:center;gap:.95rem;max-width:280px;margin-top:.25rem}
+.lm-leaf--wax .pa-letter .pl-key{flex:0 0 auto;width:min(100%,13.5rem);min-height:44px;padding:.35rem .5rem .3rem;
+  background:linear-gradient(rgba(38,18,10,.06),rgba(38,18,10,.06))!important;border:0!important;border-bottom:1.5px solid rgba(90,14,18,.65)!important;
+  border-radius:0!important;box-shadow:none!important;color:#1c100b!important;
+  font:italic 1.18rem/1.3 "Fell","IM Fell English",Georgia,serif!important;text-align:center;caret-color:#5a0e12;
+  transition:border-color .2s,box-shadow .2s}
+.lm-leaf--wax .pa-letter .pl-key::placeholder{color:rgba(84,44,26,.72)!important;font-style:italic;opacity:1}
+.lm-leaf--wax .pa-letter .pl-key:focus,.lm-leaf--wax .pa-letter .pl-key:focus-visible{outline:none!important;
+  border-bottom-color:#7a1218!important;box-shadow:0 6px 12px -8px rgba(122,18,24,.85),0 1px 0 #7a1218!important}
+.lm-leaf--wax .pa-letter.is-wrong .pl-key{border-bottom-color:#8a0f0c!important;box-shadow:0 1px 0 #8a0f0c!important}
+/* button: pressed-ink bookplate stamp */
+.lm-leaf--wax .pa-letter .pl-break{position:relative;min-height:46px;margin:.1rem 0 0;padding:.7rem 1.5rem .62rem;
+  border:1px solid rgba(58,8,10,.9);border-radius:1px;color:#f0dfb8!important;
+  background:radial-gradient(ellipse at 50% 35%,#6a1416 0%,#4a0b0e 60%,#360709 100%)!important;
+  box-shadow:inset 0 0 0 3px rgba(54,7,9,1),inset 0 0 0 4px rgba(226,196,140,.55),inset 0 1px 0 rgba(255,220,200,.12),
+    0 1px 0 rgba(255,236,200,.35),0 3px 6px rgba(30,6,4,.35);
+  font:400 .82rem/1 "Fell SC","Fell",serif!important;letter-spacing:.22em;text-transform:uppercase;text-indent:.22em;
+  text-shadow:0 1px 0 rgba(0,0,0,.6);transition:filter .2s,box-shadow .2s}
+.lm-leaf--wax .pa-letter .pl-break:hover,.lm-leaf--wax .pa-letter .pl-break:focus-visible{background:radial-gradient(ellipse at 50% 35%,#7a191b 0%,#560d10 60%,#3e080a 100%)!important;
+  outline:1px solid rgba(122,18,24,.7);outline-offset:3px;color:#f6e8c6!important}
+/* messages */
+.lm-leaf--wax .pa-letter .pl-msg{margin:.1rem .4rem 0!important;min-height:1.3em;font:italic 1.04rem/1.4 "Fell","IM Fell English",Georgia,serif!important;
+  color:#5a0e12!important;text-shadow:0 0 .4px rgba(90,14,18,.7)}
+@media (max-width:420px){
+  .lm-leaf--wax .lm-ink{padding:15% 9% 16% 9.5%}
+  .lm-leaf--wax .pl-env{gap:.7rem}
+  .lm-leaf--wax .pa-letter .pl-stamp{font-size:.72rem!important;letter-spacing:.22em!important}
+  .lm-leaf--wax .pa-letter .pl-stamp::before,.lm-leaf--wax .pa-letter .pl-stamp::after{width:1.3rem}
+  .lm-leaf--wax .pa-letter .pl-no{font-size:1.75rem}
+  .lm-leaf--wax .pa-letter .pl-warn{font-size:1.1rem!important}
+}
+@media (min-width:700px){
+  .lm-leaf--wax .pa-letter .pl-no{font-size:2.05rem}
+  .lm-leaf--wax .pa-letter .pl-warn{font-size:1.24rem!important}
+  .lm-leaf--wax .pa-letter .pl-seal{width:84px;height:96px}
+}
+
+
+/* every locked wax in Volume I is the red M.A. wax (variants II, VIII, XII carried black wax; XI a greyed cracked one) */
+.lm-leaf--wax .pa-letter .pl-seal{background-image:url(../images/letter/seal-ma-sm.webp)!important}
+.lm-leaf--wax .pa-letter.is-breaking .pl-seal{background-image:none!important}
+.lm-leaf--wax .pa-letter .pl-half{background-image:url(../images/letter/seal-ma-sm.webp)!important}
+.lm-leaf--wax .pa-letter .pl-key::selection{background:rgba(122,18,24,.28);color:#1c100b}
+.lm-leaf--wax .pa-letter .pl-stamp{white-space:nowrap}
+@media (max-width:420px){
+  .lm-leaf--wax .pa-letter .pl-stamp{font-size:.68rem!important;letter-spacing:.18em!important;text-indent:.18em;gap:.5rem}
+  .lm-leaf--wax .pa-letter .pl-stamp::before,.lm-leaf--wax .pa-letter .pl-stamp::after{width:1rem}
+}
+
+@media (max-width:420px){
+  .lm-leaf--wax .pa-letter .pl-stamp{font-size:.62rem!important;letter-spacing:.13em!important;text-indent:.13em;gap:.4rem}
+  .lm-leaf--wax .pa-letter .pl-stamp::before,.lm-leaf--wax .pa-letter .pl-stamp::after{width:.8rem}
+}
