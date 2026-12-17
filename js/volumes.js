@@ -226,11 +226,10 @@ function bindMarks(room) {
     else if (e.key === 'ArrowRight') { e.preventDefault(); stepModal(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); stepModal(-1); }
   };
-  idx.addEventListener('click', onClick);
   room.addEventListener('click', onClick);
   document.addEventListener('keydown', onKey);
   addEventListener('hashchange', fromHash);
   applyFilter('all');
   setTimeout(fromHash, 0);
-  return () => { idx.removeEventListener('click', onClick); room.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); removeEventListener('hashchange', fromHash); closeModal(); };
+  return () => { room.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); removeEventListener('hashchange', fromHash); closeModal(); };
 }
