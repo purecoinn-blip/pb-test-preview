@@ -1,0 +1,151 @@
+/* Letters and Marks: two volumes, paper and ink as in Under the Door */
+.lm-room{padding:0 0 3.5rem}
+.lm-room .wrap{max-width:66rem}
+.lm-intro{margin:.4rem auto 2.6rem;width:min(100%,30rem)}
+.lm-intro-paper,.lm-leaf{position:relative;color:#111213;
+  background:url(../images/letter/v2/parchment-sheet.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 26px 30px rgba(0,0,0,.7))}
+.lm-intro-paper::before,.lm-leaf::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.9;
+  background:radial-gradient(ellipse 74% 70% at 48% 46%,transparent 58%,rgba(26,27,29,.5) 88%,rgba(9,10,10,.85) 100%),url(../images/letter/v2/grain-paper.webp) 0 0/340px 340px;
+  mix-blend-mode:soft-light;-webkit-mask:url(../images/letter/v2/parchment-sheet.webp) center/100% 100% no-repeat;mask:url(../images/letter/v2/parchment-sheet.webp) center/100% 100% no-repeat}
+.lm-intro-paper{transform:rotate(-.5deg)}
+.lm-ink{position:relative;z-index:2;box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;padding:15% 11% 17% 12%;overflow-wrap:break-word}
+.lm-intro .lm-ink{padding:13% 10% 22% 11%}
+.lm-intro-title{margin:0 0 .9em;font:400 1.75rem/1.15 "PB Quill","Pinyon Script",cursive;color:#5a0c10;text-align:center;transform:rotate(-1.2deg);text-shadow:0 0 .5px rgba(77,13,16,.7)}
+.lm-verse{margin:0 0 1.05em;font-family:"PB Cedar","PB Quill",cursive;font-size:1.02rem;line-height:1.62;letter-spacing:.012em;color:#111213;
+  padding-left:1.1em;text-indent:-1.1em;text-shadow:0 0 .6px rgba(10,11,11,.85),.3px .4px 0 rgba(10,11,11,.3)}
+.lm-intro .ud-sign,.lm-leaf .ud-sign{margin:.3em 0 0;padding-top:.4em}
+.lm-intro .ud-wm{top:50%}
+
+/* the stand */
+.lm-stand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;width:min(100%,34rem);margin:0 auto 2rem;perspective:1200px}
+.lm-cover{position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:1.2rem .8rem;cursor:pointer;
+  color:#d9d4cc;border:1px solid #2a0d0e;border-radius:3px 7px 7px 3px;
+  background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,0) 9%,rgba(255,255,255,.04) 10%,rgba(0,0,0,0) 12%),
+    radial-gradient(ellipse 90% 70% at 40% 30%,#2a0a0c,#120405 70%,#070203),url(../images/letter/v2/grain-paper.webp) 0 0/260px;
+  background-blend-mode:normal,normal,soft-light;
+  box-shadow:inset 0 0 0 4px #0b0304,inset 0 0 0 5px rgba(167,120,100,.35),inset 0 0 40px rgba(0,0,0,.85),0 18px 28px rgba(0,0,0,.75),6px 0 0 -1px #1a0607;
+  transform:rotateY(-6deg);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.lm-cover:hover,.lm-cover:focus-visible{transform:rotateY(-16deg);outline:none;box-shadow:inset 0 0 0 4px #0b0304,inset 0 0 0 5px rgba(200,40,40,.55),inset 0 0 40px rgba(0,0,0,.85),0 22px 34px rgba(0,0,0,.8),0 0 26px rgba(150,10,14,.35),6px 0 0 -1px #1a0607}
+.lm-cover[aria-expanded="true"]{box-shadow:inset 0 0 0 4px #0b0304,inset 0 0 0 5px #b3191f,inset 0 0 40px rgba(0,0,0,.85),0 18px 28px rgba(0,0,0,.75),0 0 30px rgba(150,10,14,.45),6px 0 0 -1px #1a0607}
+.lm-cv-corners i{position:absolute;width:2.1rem;height:2.1rem;background:url(../images/ui/occult-corner.svg) center/contain no-repeat;opacity:.55;filter:sepia(1) hue-rotate(-30deg) saturate(2.2) brightness(.7)}
+.lm-cv-corners i:nth-child(1){top:.55rem;left:.75rem}
+.lm-cv-corners i:nth-child(2){top:.55rem;right:.55rem;transform:scaleX(-1)}
+.lm-cv-corners i:nth-child(3){bottom:.55rem;left:.75rem;transform:scaleY(-1)}
+.lm-cv-corners i:nth-child(4){bottom:.55rem;right:.55rem;transform:scale(-1)}
+.lm-cv-num{font:600 .7rem/1 var(--f-sc,"Fell SC",serif);letter-spacing:.24em;text-transform:uppercase;color:#a39a8e}
+.lm-cv-wax{width:3.6rem;aspect-ratio:796/905;background:url(../images/letter/seal-ma-matte.webp) center/100% 100% no-repeat;filter:drop-shadow(0 .3rem .3rem rgba(10,0,0,.8))}
+.lm-cv-name{font:400 clamp(1.7rem,1.3rem + 2vw,2.5rem)/1 "Unifraktur",serif;color:#e9e3da;text-shadow:0 0 12px rgba(160,10,14,.55),0 2px 0 #000}
+.lm-cv-count{font:italic .82rem/1 "EB Garamond",Georgia,serif;color:#8f867b;letter-spacing:.04em}
+
+/* the reader */
+.lm-vol{margin:0 auto;width:min(100%,58rem);scroll-margin-top:5rem}
+.lm-vol[hidden]{display:none}
+.lm-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 auto .9rem;padding:.55rem .2rem;border-bottom:1px solid rgba(167,163,155,.22)}
+.lm-bar-t{margin:0;font:600 .8rem/1.2 var(--f-sc,"Fell SC",serif);letter-spacing:.2em;text-transform:uppercase;color:#cfc9c0}
+.lm-bar-t span{color:#c4262c}
+.lm-shut,.lm-turn{min-height:44px;padding:.6rem 1rem;border:1px solid rgba(167,163,155,.5);background:rgba(12,7,8,.78);color:#dcdad7;font:600 .74rem/1 var(--f-sc,"Fell SC",serif);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.lm-shut:hover,.lm-turn:hover,.lm-shut:focus-visible,.lm-turn:focus-visible{color:#fff;border-color:#b3191f;outline:none}
+.lm-turn:disabled{opacity:.35;cursor:default}
+.lm-next{border-color:#b3191f;background:linear-gradient(#5e0d10,#3e0709)}
+.lm-nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:1.1rem auto 0;max-width:30rem}
+.lm-count{margin:0;font:italic .95rem/1.2 "EB Garamond",Georgia,serif;color:#a7a39b;text-align:center}
+.lm-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:stretch;gap:0;perspective:1600px;touch-action:pan-y;outline:none}
+.lm-leaf{width:min(100%,27rem);min-height:min(36rem,calc((100vw - 2rem) * 1.33));box-sizing:border-box;transform-origin:0 50%}
+.lm-leaf[hidden]{display:none}
+@media (min-width:960px){
+  .lm-stage{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lm-leaf{width:100%;min-height:36rem}
+  .lm-leaf.is-left{transform-origin:100% 50%}
+  .lm-stage.is-spread::after{content:"";position:absolute;top:3%;bottom:3%;left:50%;width:2.4rem;transform:translateX(-50%);pointer-events:none;z-index:3;
+    background:linear-gradient(90deg,transparent,rgba(0,0,0,.42) 46%,rgba(0,0,0,.6) 50%,rgba(0,0,0,.42) 54%,transparent)}
+}
+.lm-stage.turn-next .lm-leaf.is-shown{animation:lmTurnN .6s cubic-bezier(.2,.75,.2,1) both}
+.lm-stage.turn-prev .lm-leaf.is-shown{animation:lmTurnP .6s cubic-bezier(.2,.75,.2,1) both}
+@keyframes lmTurnN{from{opacity:.15;transform:rotateY(-38deg) translateX(6%)}to{opacity:1;transform:none}}
+@keyframes lmTurnP{from{opacity:.15;transform:rotateY(38deg) translateX(-6%)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lm-stage .lm-leaf.is-shown{animation:none!important}.lm-cover{transition:none}}
+.lm-folio{position:absolute;bottom:6.5%;right:12%;z-index:2;font:italic .9rem/1 "EB Garamond",Georgia,serif;color:#5a2a1c;opacity:.75}
+
+/* type on the leaves */
+.lm-leaf .lm-k{margin:0 0 .5rem;font:600 .68rem/1.3 var(--f-sc,"Fell SC",serif);letter-spacing:.2em;text-transform:uppercase;color:#6e0f15}
+.lm-leaf .lm-k b{color:#6e0f15}
+.lm-leaf .lm-h{margin:0 0 1rem;font:400 clamp(1.8rem,1.4rem + 1.6vw,2.4rem)/1.08 "Unifraktur",serif;color:#1a0d0d;text-shadow:0 0 .6px rgba(10,11,11,.6)}
+.lm-leaf .lm-h3{margin:0 0 .8rem;font:400 1.45rem/1.1 "Unifraktur",serif;color:#2a0d0e}
+.lm-leaf .lm-chap{margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid rgba(90,26,20,.3)}
+.lm-leaf .lm-lead,.lm-leaf p{font-family:"EB Garamond",Georgia,serif;color:#17181a}
+.lm-leaf .lm-lead{margin:0 0 .9rem;font-size:1.06rem;line-height:1.55}
+.lm-leaf .lm-b{font-family:"PB Cedar","PB Quill",cursive;font-size:1.1rem;line-height:1.65}
+.lm-leaf .lm-sig,.lm-leaf .sy-sig{display:block;margin:.2rem 0 .9rem;text-align:right;font:400 1.3rem/1.1 "PB Quill","Pinyon Script",cursive;color:#4d0d10}
+.lm-leaf a{color:#7a1218;text-decoration:underline;text-decoration-color:rgba(122,18,24,.45);text-underline-offset:.18em}
+.lm-leaf a:hover{color:#b3191f}
+.lm-leaf--title .lm-ink{justify-content:center;text-align:center}
+.lm-leaf--title .lm-sig{text-align:center}
+.lm-between,.lm-leaf .lm-between{margin:auto 0 0;padding-top:1rem;text-align:center;font:italic 1rem/1.45 "EB Garamond",Georgia,serif;color:#5a2a1c}
+.lm-mark .sy-fig{position:relative;margin:0 auto .8rem;width:min(78%,15rem)}
+.lm-mark .sy-fig img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(60,20,14,.35),0 8px 18px rgba(20,6,4,.45);filter:sepia(.18) contrast(1.04)}
+.lm-mark .sy-pl{position:absolute;right:.4rem;bottom:.35rem;font:italic .78rem/1 "EB Garamond",serif;color:#efe7da;text-shadow:0 1px 2px #000}
+.lm-mark .sy-saltsign{position:absolute;left:.4rem;top:.4rem;width:1.8rem;height:1.8rem;fill:none;stroke:#efe7da;stroke-width:2}
+.lm-mark .sy-name,.lm-entry h3,.lm-entry h4{margin:0 0 .45rem;font:400 1.28rem/1.15 "Unifraktur",serif;color:#1d0c0c}
+.lm-mark .sy-lore{margin:0 0 .7rem;font-size:1rem;line-height:1.55}
+.lm-mark .sy-b{margin:.4rem 0 0;font-family:"PB Cedar","PB Quill",cursive!important;font-size:1.05rem;line-height:1.55;color:#3a0a0d!important}
+.lm-pair{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.lm-pair .sy-b{grid-column:1/-1}
+.lm-pair .sy-fig{width:100%}
+.lm-pair .sy-name{font-size:1.1rem}
+.lm-pair .sy-lore{font-size:.93rem}
+.lm-entries{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.lm-entry{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.8rem;align-items:start;padding-bottom:.85rem;border-bottom:1px dashed rgba(90,26,20,.25)}
+.lm-entry:last-child{border-bottom:0;padding-bottom:0}
+.lm-entry > img,.lm-entry .lg-fig img,.lm-entry .sy-img img{display:block;width:3.6rem;height:3.6rem;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.lm-entry .lg-fig,.lm-entry .sy-img{grid-column:1;width:3.6rem}
+.lm-entry .lg-txt,.lm-entry > div{grid-column:2;min-width:0}
+.lm-entry .lg-latin{display:block;font:italic .78rem/1.2 "EB Garamond",serif;color:#5a0c10}
+.lm-entry .lg-roman,.lm-entry .rp-col{display:block;font:600 .72rem/1.3 var(--f-sc,"Fell SC",serif);color:#5a0c10;letter-spacing:.1em;word-break:break-word}
+.lm-entry p{margin:0 0 .3rem;font-size:.97rem;line-height:1.5}
+.lm-entry .lg-where,.lm-entry .sy-where,.lm-entry .sy-en{font-style:italic;font-size:.88rem;color:#4a2a20}
+.lm-entry .sy-poem{font-family:"EB Garamond",Georgia,serif}
+.lm-sy-cards .lm-entry > img{width:3.6rem;height:auto;aspect-ratio:480/854;object-fit:cover;border-radius:2px}
+.lm-sy-cards .lm-entry > *:not(img),.lm-sy-nums .lm-entry > *:not(.sn-n){grid-column:2}
+.lm-sy-cards .lm-entry > img{grid-row:1 / span 3}
+.lm-sy-nums .lm-entry .sn-n{grid-row:1 / span 3;display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:50%;border:1px solid rgba(110,15,21,.55);font:400 1.6rem/1 "Unifraktur",serif;color:#6e0f15}
+.lm-more,.lm-leaf .lm-more{margin:auto 0 0;padding-top:1rem;font-size:.95rem;line-height:1.5;text-align:center}
+.lm-more p{margin:0}
+
+/* waxed letters keep their own envelope and lock */
+.lm-leaf--wax .lm-ink{justify-content:center}
+.lm-leaf--wax .pa-letter{min-height:0}
+.lm-leaf--wax .pl-page{max-width:100%}
+.lm-leaf--door .ud-body{font-size:1.25rem}
+.lm-leaf--door .ud-ps{width:72%}
+.lm-leaf--door .ud-wax-foot{left:10%;bottom:6%}
+@media (max-width:420px){
+  .lm-ink{padding:16% 10% 18% 10.5%}
+  .lm-intro .lm-ink{padding:14% 8.5% 24% 9.5%}
+  .lm-verse{font-size:.97rem;line-height:1.58}
+  .lm-intro-title{font-size:1.55rem}
+  .lm-stand{gap:.7rem}
+  .lm-cv-wax{width:3rem}
+  .lm-turn{padding:.6rem .75rem}
+  .lm-leaf--door .ud-body{font-size:1.16rem}
+}
+@media (min-width:700px){.lm-verse{font-size:1.14rem}.lm-intro-title{font-size:2.1rem}}
+
+/* the register's entries carry archive-page styling; on paper they take ink colours */
+.lm-leaf .lm-entry :is(p,h3,h4,span,div){text-shadow:none!important}
+.lm-leaf .lm-entry :is(.sy-where,.sy-en,.lg-where){color:#5a2a1c!important;font:italic .88rem/1.4 "EB Garamond",Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;opacity:1!important}
+.lm-leaf .lm-entry :is(.sy-poem,.lg-mean,p){color:#17181a!important;font-family:"EB Garamond",Georgia,serif!important;font-style:normal!important;opacity:1!important}
+.lm-leaf .lm-entry :is(h3,h4){color:#1d0c0c!important;font-family:"Unifraktur",serif!important}
+.lm-leaf .lm-entry .sy-img{display:block;position:static!important;width:3.6rem!important;height:auto!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.lm-leaf .lm-entry .sy-img img{position:static!important;width:3.6rem!important;height:3.6rem!important;border-radius:50%!important;object-fit:cover!important;transform:none!important}
+.lm-leaf .lm-sy-nums .lm-entry .sn-n{position:static!important;inset:auto!important;transform:none!important;background:none!important;box-shadow:none!important;margin:0!important;color:#6e0f15!important}
+.lm-leaf .lm-mark :is(.sy-lore,.sy-name){text-shadow:none!important}
+.lm-leaf--wax .pl-env::before{background:linear-gradient(to bottom right,transparent 49.4%,rgba(46,49,51,.35) 50%,transparent 50.6%) left top/50% 46% no-repeat,linear-gradient(to bottom left,transparent 49.4%,rgba(46,49,51,.35) 50%,transparent 50.6%) right top/50% 46% no-repeat!important}
+@media (max-width:420px){
+  .lm-intro .lm-ink{padding:13% 7% 24% 8%}
+  .lm-verse{font-size:.9rem;line-height:1.6;padding-left:.8em;text-indent:-.8em}
+}
+
+.lm-leaf .lm-dc{font-family:"PB Quill","Pinyon Script",cursive;font-size:1.75em;line-height:.5;color:#7a1218;margin:0 .03em 0 -.02em;text-shadow:0 0 .6px rgba(90,10,14,.8)}
+.lm-leaf .ud-body .lm-dc{float:left!important;font-size:3.2em!important;line-height:.78!important;margin:.1em .1em -.05em -.02em!important;padding:0!important}
+@media (min-width:700px){.lm-intro{width:min(100%,37rem)}}
