@@ -153,3 +153,25 @@
 .lm-vol{scroll-margin-top:8.5rem}
 @media (min-width:960px){.lm-vol{scroll-margin-top:5rem}}
 html body .lm-leaf .ud-body::first-letter{float:left!important;font-family:"Unifraktur",serif!important;font-size:3em!important;line-height:.8!important;margin:.1em .1em -.05em -.02em!important;color:#7a1218!important;text-shadow:0 0 .6px rgba(90,10,14,.8)!important}
+
+/* readability pass 2026-12-17: the intro letter in the same italic serif as the Under the Door leaves */
+.lm-intro{width:min(100%,31rem)}
+.lm-intro .lm-ink{padding:13% 8% 22% 8.5%}
+.lm-intro .lm-intro-body{position:relative;margin:0 -1.5% ;padding:.4em 1.5% .2em;
+  background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(244,230,198,.5),rgba(244,230,198,.32) 70%,rgba(244,230,198,0) 100%)}
+.lm-intro .lm-verse{font-family:"Fell","IM Fell English",Georgia,serif;font-style:italic;font-weight:400;
+  font-size:clamp(1.06rem,.98rem + .45vw,1.24rem);line-height:1.62;letter-spacing:.004em;word-spacing:.03em;
+  color:#1c100b;text-shadow:0 0 .5px rgba(28,16,11,.55);
+  padding-left:0;text-indent:0;margin:0 0 .95em}
+.lm-intro .lm-verse:last-child{margin-bottom:.4em}
+.lm-intro .lm-intro-title{font-size:2rem}
+@media (max-width:420px){
+  .lm-intro .lm-ink{padding:13.5% 5% 23% 5.5%}
+  .lm-intro .lm-verse{font-size:1rem;line-height:1.62}
+  .lm-intro .lm-intro-title{font-size:1.85rem}
+}
+@media (min-width:700px){
+  .lm-intro{width:min(100%,38rem)}
+  .lm-intro .lm-verse{font-size:1.28rem;line-height:1.66}
+}
+
