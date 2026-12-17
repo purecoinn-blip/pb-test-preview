@@ -149,3 +149,6 @@
 .lm-leaf .lm-dc{font-family:"PB Quill","Pinyon Script",cursive;font-size:1.75em;line-height:.5;color:#7a1218;margin:0 .03em 0 -.02em;text-shadow:0 0 .6px rgba(90,10,14,.8)}
 .lm-leaf .ud-body .lm-dc{float:left!important;font-size:3.2em!important;line-height:.78!important;margin:.1em .1em -.05em -.02em!important;padding:0!important}
 @media (min-width:700px){.lm-intro{width:min(100%,37rem)}}
+.lm-leaf .ud-body .lm-dc{font-family:"Unifraktur",serif!important;color:#7a1218!important;font-size:3em!important;line-height:.8!important}
+.lm-vol{scroll-margin-top:8.5rem}
+@media (min-width:960px){.lm-vol{scroll-margin-top:5rem}}
