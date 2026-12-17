@@ -215,3 +215,6 @@ html body #num-date,html body #num-name{background:linear-gradient(180deg,rgba(2
 html body #num-name::placeholder{color:#5a3a22!important;opacity:1!important}
 html body #num-date::-webkit-calendar-picker-indicator{filter:sepia(1) saturate(3) hue-rotate(-30deg) brightness(.45);cursor:pointer}
 html body #num-date:focus-visible,html body #num-name:focus-visible{outline:2px solid #8e1416!important;background:linear-gradient(180deg,rgba(255,246,222,.32),rgba(120,80,40,.12))!important}
+
+/* 2026-12-17 site sweep: archive warning card is long prose now; wrapped lines flush left (gallery only) */
+html body[data-page="gallery"] .pa-warning .pw-l{padding-left:0!important;text-indent:0!important}

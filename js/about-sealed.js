@@ -1,5 +1,5 @@
 // About letters stay sealed in the entrance-letter style. No code entry, no open.
-const LATER = 'The letter stays shut. Come back when you've earned it.';
+const LATER = "The letter stays shut. Come back when you've earned it.";
 
 function hold(env) {
   if (!env || !env.hasAttribute('data-sealed-later')) return;
