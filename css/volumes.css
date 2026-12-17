@@ -152,3 +152,4 @@
 .lm-leaf .ud-body .lm-dc{font-family:"Unifraktur",serif!important;color:#7a1218!important;font-size:3em!important;line-height:.8!important}
 .lm-vol{scroll-margin-top:8.5rem}
 @media (min-width:960px){.lm-vol{scroll-margin-top:5rem}}
+html body .lm-leaf .ud-body::first-letter{float:left!important;font-family:"Unifraktur",serif!important;font-size:3em!important;line-height:.8!important;margin:.1em .1em -.05em -.02em!important;color:#7a1218!important;text-shadow:0 0 .6px rgba(90,10,14,.8)!important}
