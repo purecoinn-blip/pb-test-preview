@@ -373,3 +373,6 @@ html.mk-modal-open,html.mk-modal-open body{overflow:hidden}
 /* marks detail: sit above the site header so Close and the bar are never covered */
 .mk-modal{z-index:100000!important}
 html.mk-modal-open main{z-index:100001!important}
+
+/* Under the Door drop cap (Ballerina review 2026-12-17): close the gap between the large first letter and the rest of its word */
+html body .lm-leaf.lm-leaf--door .lm-ink p.ud-body::first-letter{margin-right:-.04em!important;padding-right:0!important}
