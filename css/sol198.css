@@ -1,0 +1,72 @@
+/* SOL-198 test-site polish (2026-12-18): keep-reading whisper box, slow ambient motion,
+   lit door/register symbols, ink-in-paper letterpress on Letters and Marks. Test site only. */
+
+/* 1 · Front page: the margin whisper "Keep reading. I'm reading you back." gets a deeper, layered ground */
+html body .hero-copy .lead .v5-w{
+  padding:.75em 1.35em .8em!important;
+  color:#f4ebda!important;
+  background:
+    radial-gradient(ellipse 70% 65% at 50% 40%,rgba(128,16,22,.55) 0%,rgba(70,8,12,.38) 48%,rgba(20,4,6,0) 80%),
+    radial-gradient(ellipse 115% 105% at 50% 50%,rgba(22,6,8,.96) 0%,rgba(10,3,4,.94) 62%,rgba(6,2,3,.7) 84%,rgba(6,2,3,0) 100%),
+    url(../images/letter/paper-tile-m.jpg) center/220px!important;
+  background-blend-mode:screen,multiply,normal!important;
+  box-shadow:inset 0 0 26px rgba(0,0,0,.7),inset 0 0 0 1px rgba(168,48,52,.42),inset 0 0 0 3px rgba(20,4,6,.6),inset 0 0 0 4px rgba(120,30,34,.2),0 10px 30px rgba(0,0,0,.75),0 0 34px rgba(110,10,16,.35)!important;
+  border-radius:10px 14px 11px 13px / 14px 10px 13px 11px;
+  text-shadow:0 1px 2px #000,0 0 12px rgba(140,16,20,.45)!important;
+}
+html body .hero-copy .lead .v5-w::before{background:linear-gradient(90deg,transparent,rgba(200,46,50,.9),transparent)!important;width:34px!important}
+
+/* 2 · Slow ambient motion: background circles breathe/turn, corner ornaments breathe */
+@keyframes solCircleTurn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes solCircleTurnRev{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes solBreathe{0%,100%{opacity:.05}50%{opacity:.085}}
+@keyframes solBreatheBlood{0%,100%{opacity:.045}50%{opacity:.08}}
+@keyframes solCornerBreathe{0%,100%{opacity:.5}50%{opacity:.7}}
+@media (prefers-reduced-motion:no-preference){
+  .d2-inside{animation:solCircleTurn 420s linear infinite, solBreathe 26s ease-in-out infinite}
+  .d2-inside.blood{animation:solCircleTurnRev 560s linear infinite, solBreatheBlood 34s ease-in-out infinite}
+  .occ-frame .oc{animation:solCornerBreathe 18s ease-in-out infinite}
+  .occ-frame .oc.tr{animation-delay:-4.5s}
+  .occ-frame .oc.bl{animation-delay:-9s}
+  .occ-frame .oc.br{animation-delay:-13.5s}
+}
+@media (prefers-reduced-motion:reduce){
+  .d2-inside,.d2-inside.blood,.occ-frame .oc{animation:none!important}
+}
+
+/* 3 · Lit door symbols and register marks: lift the near-black engravings to bone/parchment contrast */
+html body .doors .door-sym-ouro .dz-base{filter:brightness(2.05) contrast(1.18) drop-shadow(0 0 10px rgba(214,196,160,.22))!important;opacity:.96}
+html body .doors .door-sym-ouro .dz-glow{filter:blur(6px) brightness(2.2) sepia(.3)!important}
+html body .doors .door-sym-eye .dz-base{filter:brightness(1.08) contrast(1.12) saturate(1.02) drop-shadow(0 0 10px rgba(214,196,160,.18))!important}
+html body .mk-fig img.sym-lit-ouro,.mk-detail .sy-img img.sym-lit-ouro{
+  filter:brightness(2.05) contrast(1.18) drop-shadow(0 0 8px rgba(214,196,160,.22))!important}
+html body .mk-fig img.sym-lit-eye,.mk-detail .sy-img img.sym-lit-eye{
+  filter:brightness(1.06) contrast(1.1) drop-shadow(0 0 8px rgba(214,196,160,.18))!important}
+
+/* 6 · Letters and Marks: ink sits in the paper (letterpress / ink bleed), wording untouched */
+html body .lm-intro .lm-intro-body{background:none}
+html body .lm-intro .lm-intro-title{
+  color:#5a0c10;
+  mix-blend-mode:multiply;
+  text-shadow:0 1px 0 rgba(255,238,205,.42),0 -0.5px 0 rgba(40,8,6,.35),0 0 1.2px rgba(70,10,12,.45)!important;
+}
+html body .lm-intro .lm-verse{
+  color:#1e110b;
+  mix-blend-mode:multiply;
+  text-shadow:0 1px 0 rgba(255,240,210,.38),0 -0.5px 0 rgba(30,12,6,.28),0 0 1px rgba(24,12,8,.5)!important;
+}
+html body .lm-intro .ud-sign{
+  mix-blend-mode:multiply;
+  text-shadow:0 1px 0 rgba(255,238,205,.4),0 0 1px rgba(70,8,10,.45)!important;
+}
+html body .lm-leaf .lm-h,
+html body .lm-leaf .lm-lead,
+html body .lm-leaf .lm-k,
+html body .lm-leaf--door .ud-salute,
+html body .lm-leaf--door .ud-body,
+html body .lm-leaf .ud-sign,
+html body .lm-leaf--wax .pa-letter .pl-text,
+html body .lm-leaf--wax .pa-letter .pl-warn{
+  mix-blend-mode:multiply;
+  text-shadow:0 1px 0 rgba(255,240,210,.36),0 -0.5px 0 rgba(30,12,6,.22),0 0 .9px rgba(20,10,6,.45)!important;
+}

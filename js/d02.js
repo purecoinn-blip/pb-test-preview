@@ -367,7 +367,7 @@ if (isHome) {
 }
 
 /* ---- v6 critical pass: door I ouroboros — the engraved ring was nearly invisible; swap in the bone-chalk version (home only) ---- */
-if (isHome) document.querySelectorAll('.door-sym-ouro picture').forEach((pic) => { pic.querySelectorAll('source').forEach((x) => x.remove()); const im = pic.querySelector('img'); if (im) { im.removeAttribute('srcset'); im.src = base + 'images/d02/ouro-bone.webp'; } });
+if (isHome) document.querySelectorAll('.door-sym-ouro picture').forEach((pic) => { pic.querySelectorAll('source').forEach((x) => x.remove()); const im = pic.querySelector('img'); if (im) { im.removeAttribute('srcset'); im.src = base + 'images/legend/ouro-bone-lit.jpg'; } });
 
 /* ---- front page v5: scary grimoire text layer (home only) ---- */
 if (isHome) {
