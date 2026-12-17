@@ -273,3 +273,103 @@ html body .lm-leaf .ud-body::first-letter{float:left!important;font-family:"Unif
   .lm-leaf--wax .pa-letter .pl-stamp{font-size:.62rem!important;letter-spacing:.13em!important;text-indent:.13em;gap:.4rem}
   .lm-leaf--wax .pa-letter .pl-stamp::before,.lm-leaf--wax .pa-letter .pl-stamp::after{width:.8rem}
 }
+
+/* wax tap 2026-12-17: the wax itself is the trigger; no number field */
+.lm-leaf--wax button.pl-seal{display:block;padding:0;border:0;background-color:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .18s ease,filter .18s ease}
+.lm-leaf--wax button.pl-seal:hover{transform:scale(1.05)}
+.lm-leaf--wax button.pl-seal:active{transform:scale(.94)}
+.lm-leaf--wax button.pl-seal:focus-visible{outline:1px solid rgba(122,18,24,.75);outline-offset:5px;border-radius:50%}
+.lm-leaf--wax .pa-letter.is-breaking .pl-seal,.lm-leaf--wax .pa-letter.is-read .pl-seal{cursor:default}
+.lm-leaf--wax .pl-lock{display:flex;justify-content:center;margin-top:.35rem}
+.lm-leaf--wax .pa-letter .pl-break:active{transform:translateY(1px);box-shadow:inset 0 0 0 3px rgba(54,7,9,1),inset 0 0 0 4px rgba(226,196,140,.55),0 1px 2px rgba(30,6,4,.35)}
+
+/* Volume II: dark reference index of symbol cards (2026-12-17) */
+.mk-index{position:relative;width:min(100%,72rem);margin:3.2rem auto 1rem;padding:2.2rem clamp(.8rem,3vw,2.2rem) 2.4rem;color:#e6dcc8;
+  background:radial-gradient(ellipse 90% 40% at 50% 0%,rgba(90,14,18,.22),transparent 70%),linear-gradient(180deg,#0d0809,#080506 60%,#0b0708);
+  border:1px solid rgba(122,32,34,.45);box-shadow:0 0 0 4px rgba(8,5,6,.9),0 0 0 5px rgba(122,32,34,.28),0 18px 40px rgba(0,0,0,.7);scroll-margin-top:8.5rem}
+@media (min-width:960px){.mk-index{scroll-margin-top:5rem}}
+.mk-index .mk-intro{text-align:center;max-width:40rem;margin:0 auto 1.4rem}
+.mk-index .mk-vol{margin:0 0 .9rem;font:400 .82rem/1 "Fell SC","Fell",serif;letter-spacing:.3em;text-transform:uppercase;color:#c8323a}
+.mk-index .lm-k{margin:0 0 .35rem;font:italic .95rem/1.3 "Fell","IM Fell English",Georgia,serif;color:#b89a86;letter-spacing:.04em}
+.mk-index .lm-h{margin:.1rem 0 .8rem;font:500 clamp(2rem,1.5rem + 2vw,2.9rem)/1.05 "Grenze Gotisch",serif;color:#efe3cc;text-shadow:0 0 18px rgba(140,20,24,.45)}
+.mk-index .lm-lead{margin:.35rem 0;font:400 1.12rem/1.55 "EB Garamond",Georgia,serif;color:#ddd0ba}
+.mk-index .lm-b,.mk-index .lm-b *{font-style:italic}
+.mk-index .lm-sig{margin:.1rem 0 .5rem;font:italic 1.2rem/1.2 "Fell","IM Fell English",Georgia,serif;color:#d98a86}
+.mk-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:0 0 1.4rem}
+.mk-tab{min-height:44px;padding:.55rem .95rem;border:1px solid rgba(150,110,90,.35);border-radius:2px;background:linear-gradient(180deg,#15100f,#0c0809);
+  color:#d8c8b2;font:400 .8rem/1 "Fell SC","Fell",serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s,box-shadow .2s}
+.mk-tab:hover{color:#f1e6d2;border-color:rgba(190,60,62,.6)}
+.mk-tab[aria-pressed="true"]{color:#f6ead6;border-color:#b3262c;box-shadow:inset 0 0 0 1px rgba(179,38,44,.55),0 0 14px rgba(150,20,24,.35);background:linear-gradient(180deg,#241012,#120a0b)}
+.mk-tab:focus-visible,.mk-card:focus-visible,.mk-close:focus-visible,.mk-prev:focus-visible,.mk-next:focus-visible{outline:2px solid #d8444a;outline-offset:2px}
+.mk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+@media (min-width:700px){.mk-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
+@media (min-width:1080px){.mk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mk-group{grid-column:1/-1;text-align:center;margin:1.6rem 0 .4rem;padding-top:1.4rem;border-top:1px solid rgba(122,32,34,.35);scroll-margin-top:8.5rem}
+.mk-group .lm-h{font-size:clamp(1.7rem,1.3rem + 1.6vw,2.4rem)}
+.mk-card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:.45rem;padding:.55rem .55rem .7rem;text-align:center;cursor:pointer;
+  border:1px solid rgba(140,100,80,.28);border-radius:2px;background:linear-gradient(180deg,#120d0e,#0a0708);color:#eadfcb;
+  box-shadow:inset 0 0 22px rgba(0,0,0,.6);transition:border-color .2s,transform .2s,box-shadow .2s;scroll-margin-top:8.5rem}
+.mk-card[hidden]{display:none}
+.mk-card:hover{border-color:rgba(190,60,62,.7);transform:translateY(-2px);box-shadow:inset 0 0 22px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.55)}
+.mk-card:active{transform:translateY(0)}
+.mk-fig{position:relative;display:grid;place-items:center;aspect-ratio:1/1;overflow:hidden;border:1px solid rgba(120,80,60,.35);
+  background:radial-gradient(ellipse at 50% 40%,#3a2a20 0%,#241812 55%,#140d0a 100%)}
+.mk-fig img,.mk-fig picture,.mk-fig svg{display:block;max-width:100%;max-height:100%}
+.mk-fig img{width:100%;height:100%;object-fit:contain}
+.mk-fig picture{width:100%;height:100%}
+.mk-fig picture img{width:100%;height:100%;object-fit:contain}
+.mk-fig .sy-pl{display:none}
+.mk-fig .sy-saltsign{position:absolute;right:6%;bottom:6%;width:22%;height:auto;color:rgba(230,210,180,.8)}
+.mk-name{font:500 1.12rem/1.2 "Grenze Gotisch",serif;color:#f0e4cf;overflow-wrap:anywhere}
+.mk-cat{font:italic .82rem/1.25 "Fell","IM Fell English",Georgia,serif;color:#b89584}
+.mk-num{font:400 3.4rem/1 "Unifraktur",serif;color:#c8323a;text-shadow:0 0 14px rgba(160,20,24,.5)}
+.mk-more,.mk-end{text-align:center;margin:1.6rem auto 0;max-width:38rem;color:#d8c8b2;font:400 1.05rem/1.5 "EB Garamond",Georgia,serif}
+.mk-more a{color:#e0706f}
+.mk-end{padding-top:1.4rem;border-top:1px solid rgba(122,32,34,.35)}
+.mk-end .lm-h3{margin:.2rem 0 .6rem;font:500 1.8rem/1.1 "Grenze Gotisch",serif;color:#efe3cc}
+html.mk-modal-open,html.mk-modal-open body{overflow:hidden}
+.mk-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:max(.6rem,env(safe-area-inset-top)) .6rem max(.6rem,env(safe-area-inset-bottom))}
+.mk-modal[hidden]{display:none}
+.mk-modal-back{position:absolute;inset:0;background:rgba(3,2,2,.82);backdrop-filter:blur(2px)}
+.mk-sheet{position:relative;display:flex;flex-direction:column;width:min(100%,40rem);max-height:min(92vh,60rem);background:#0b0708;border:1px solid rgba(150,40,42,.6);
+  box-shadow:0 0 0 4px #0b0708,0 0 0 5px rgba(150,40,42,.3),0 24px 60px rgba(0,0,0,.85)}
+.mk-sheet-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem .7rem;border-bottom:1px solid rgba(122,32,34,.4);background:linear-gradient(180deg,#140c0d,#0b0708)}
+.mk-sheet-cat{margin:0;font:italic .95rem/1.2 "Fell","IM Fell English",Georgia,serif;color:#c9a08e}
+.mk-close,.mk-prev,.mk-next{min-height:44px;padding:.5rem .9rem;border:1px solid rgba(160,120,100,.4);background:transparent;color:#eadfcb;cursor:pointer;
+  font:400 .78rem/1 "Fell SC","Fell",serif;letter-spacing:.16em;text-transform:uppercase}
+.mk-close:hover,.mk-prev:hover,.mk-next:hover{border-color:#b3262c;color:#fff3e0}
+.mk-prev:disabled,.mk-next:disabled{opacity:.35;cursor:default}
+.mk-sheet-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:.7rem}
+.mk-sheet-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .7rem;border-top:1px solid rgba(122,32,34,.4)}
+.mk-pos{font:italic .95rem/1 "Fell","IM Fell English",Georgia,serif;color:#c9a08e}
+/* the detail sits on a parchment leaf inside the dark sheet */
+.mk-detail.lm-leaf{position:relative;display:block;width:100%;height:auto;min-height:0;aspect-ratio:auto;padding:0;background:transparent;box-shadow:none;transform:none}
+.mk-detail.lm-leaf{background-size:100% 100%;padding:0}
+.mk-detail .lm-ink{padding:2.4rem 1.6rem 2rem;min-height:0;display:block;text-align:center}
+@media (max-width:420px){.mk-detail .lm-ink{padding:2rem .95rem 1.6rem}}
+.mk-detail .lm-ink p{font-size:1.14rem;line-height:1.58}
+.mk-detail .sy-fig{position:relative;width:min(100%,20rem);margin:0 auto .9rem;padding:.5rem;border:1px solid rgba(90,40,22,.35);background:radial-gradient(ellipse at 50% 40%,rgba(255,244,214,.35),rgba(120,80,40,.08));box-shadow:0 2px 6px rgba(40,16,8,.25)}
+.mk-detail .sy-fig img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.mk-detail .sy-name{margin:.2rem 0 .6rem;font:500 1.9rem/1.1 "Grenze Gotisch",serif;color:#3a0a0d}
+.mk-detail .sy-name span{font:inherit;color:inherit}
+.mk-detail .sy-lore{text-align:left}
+.mk-detail .sy-b{margin:1rem 0 .2rem;font:italic 1.2rem/1.5 "Fell","IM Fell English",Georgia,serif;color:#2a1410}
+.mk-detail .lm-between{margin-top:1.2rem}
+.mk-detail .lm-entry{color:#17181a}
+.mk-detail .lg-fig,.mk-detail .sy-img{display:grid;place-items:center;margin:0 auto .7rem;max-width:18rem}
+.mk-detail .lg-fig img,.mk-detail .sy-img img{max-width:100%;height:auto;max-height:18rem;object-fit:contain}
+.mk-detail .lm-entries{list-style:none;margin:0;padding:0}
+.mk-detail .lg-name,.mk-detail .lm-entry h4{font-family:"Grenze Gotisch",serif;font-weight:500;font-size:1.6rem;color:#3a0a0d}
+.mk-detail .lg-mean,.mk-detail .lm-entry p{font-size:1.12rem;line-height:1.55}
+/* plates drawn on white paper: sink the white into a warm, dark parchment tone */
+.mk-card.mk-white .mk-fig{background:#a8855a}
+.mk-card.mk-white .mk-fig img{mix-blend-mode:multiply;filter:sepia(.3) saturate(1.1) contrast(1.04)}
+.mk-detail .sy-fig{background:#8a6a4c}
+.mk-detail .sy-fig img{mix-blend-mode:multiply;filter:sepia(.25) saturate(1.1)}
+.mk-detail.lm-leaf{background-color:#b08a5e;background-blend-mode:multiply;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) sepia(.28) saturate(1.25)}
+.mk-detail .lm-ink{color:#1c100b}
+.mk-detail .lm-ink p,.mk-detail .sy-lore{color:#1c100b}
+/* marks detail: sit above the site header so Close and the bar are never covered */
+.mk-modal{z-index:100000!important}
+html.mk-modal-open main{z-index:100001!important}
