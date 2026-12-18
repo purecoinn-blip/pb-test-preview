@@ -70,3 +70,65 @@ html body .lm-leaf--wax .pa-letter .pl-warn{
   mix-blend-mode:multiply;
   text-shadow:0 1px 0 rgba(255,240,210,.36),0 -0.5px 0 rgba(30,12,6,.22),0 0 .9px rgba(20,10,6,.45)!important;
 }
+
+/* ===== SOL-198 2026-12-18: tarot-card door symbols, palette-sheet background, card motifs, scroll-reveal letter ===== */
+
+/* A · Eyes-and-ferns dark crimson ground from the approved palette sheet, laid under both pages */
+html body[data-page="home"] .fx-base,
+html body .fx-base{
+  background:
+    radial-gradient(ellipse at 50% 120%,rgba(90,8,8,.30) 0%,transparent 60%),
+    linear-gradient(rgba(10,2,4,.42),rgba(8,2,3,.52)),
+    url(../images/fx/tarot-eyes-ferns.jpg) center top/cover no-repeat!important;
+}
+@media (min-width:901px){
+  html body .fx-base{background-size:auto,auto,1440px auto!important;background-repeat:no-repeat,no-repeat,repeat!important;background-position:center,center,center top!important}
+}
+
+/* B · Doors: symbols cut from the real tarot cards (XVIII crescent with head, XIX sun with face, XIIII cracked skull) */
+html body .doors .door-sym-card .dz-base{
+  object-fit:contain!important;
+  filter:drop-shadow(0 0 18px rgba(190,40,36,.38)) drop-shadow(0 8px 14px rgba(0,0,0,.85)) brightness(1.04) contrast(1.04)!important;
+  opacity:1!important;
+}
+html body .doors .door-sym-card .dz-glow{
+  object-fit:contain!important;
+  filter:blur(14px) brightness(1.1) saturate(1.2)!important;
+  opacity:.28!important;
+  mix-blend-mode:screen;
+}
+html body .doors .door-card-skull .dz-base{width:min(62%,260px)!important}
+html body .doors .door-card-skull .dz-glow{width:min(62%,260px)!important}
+
+/* C · Letters and Marks: the same card symbols on the cards (no black square) and drawn in ink on the parchment details */
+html body .mk-fig img.tarot-card-sym{
+  width:86%!important;height:86%!important;object-fit:contain!important;
+  filter:drop-shadow(0 0 12px rgba(180,36,34,.32)) drop-shadow(0 4px 8px rgba(0,0,0,.8))!important;
+}
+html body .lg-fig:has(img.tarot-ink-sym),html body .sy-img:has(img.tarot-ink-sym){
+  width:clamp(76px,8vw,100px)!important;height:clamp(76px,8vw,100px)!important;flex:0 0 auto;margin-right:.6rem;
+}
+html body .lg-fig img.tarot-ink-sym,html body .sy-img img.tarot-ink-sym{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  background:none!important;mix-blend-mode:multiply;
+  filter:sepia(.25) contrast(1.05)!important;
+}
+html body .lg-fig:has(img.tarot-ink-sym),html body .sy-img:has(img.tarot-ink-sym){background:none!important;box-shadow:none!important;border:0!important}
+
+/* D · Small motifs from the tarot cards in the margins, fading in while scrolling */
+.sol-motifs{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.sol-motif{position:absolute;display:block;width:var(--w,120px);opacity:0;transform:translateY(18px) rotate(var(--r,0deg));transition:opacity 2.2s ease,transform 2.6s ease;filter:drop-shadow(0 0 10px rgba(120,10,14,.35))}
+.sol-motif.is-in{opacity:var(--o,.5);transform:translateY(0) rotate(var(--r,0deg))}
+.sol-motif img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.sol-motif{transition:none;transform:rotate(var(--r,0deg))}}
+@media (max-width:700px){.sol-motif{width:calc(var(--w,120px)*.62)!important}.sol-motif.sol-desk-only{display:none}}
+main{position:relative}
+
+/* E · Scroll-reveal letter: sweet dreams, mine not yours */
+.sol-letter{position:relative;z-index:2;padding:clamp(2.2rem,6vw,4.5rem) 1rem clamp(2rem,5vw,3.6rem);display:flex;justify-content:center}
+.sol-letter-card{margin:0;width:min(92vw,560px);transform:rotate(-1.1deg);filter:drop-shadow(0 18px 30px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(120,10,14,.28))}
+.sol-letter-card img{display:block;width:100%;height:auto}
+.sol-reveal{opacity:0;transform:rotate(-1.1deg) translateY(34px) scale(.985);transition:opacity 1.8s ease,transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.sol-reveal.is-in{opacity:1;transform:rotate(-1.1deg) translateY(0) scale(1)}
+@media (prefers-reduced-motion:reduce){.sol-reveal{transition:none;opacity:1;transform:rotate(-1.1deg)}}
+.sol-letter--lm{padding-top:2.4rem}
