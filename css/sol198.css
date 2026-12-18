@@ -169,3 +169,34 @@ html body .lm-entry .sy-img img[src*="images/board/"]{border-radius:0!important;
 }
 html body .lm-leaf .lm-entry .sy-img:has(img[src*="images/board/"]){width:clamp(120px,13vw,170px)!important;height:clamp(120px,13vw,170px)!important}
 html body .lm-leaf .lm-entry .lg-fig img[src*="images/board/"],html body .lm-leaf .lm-entry .sy-img img[src*="images/board/"]{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:0!important}
+
+
+/* SOL-198 2026-12-18: take out the red door fields and the dark squares behind the board symbols, so they sit on the eyes-and-ferns ground. */
+html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base{filter:none!important;background:url(../images/fx/tarot-eyes-ferns.jpg) center top/cover no-repeat!important;background-blend-mode:normal!important}
+@media (min-width:901px){html body .fx-base, html body[data-page] .fx-base{background-size:1440px auto!important;background-repeat:repeat!important}}
+html body .v10-room,html body .d4-altar{background-image:none!important;opacity:0!important}
+html body #fx-smoke{display:none!important}
+
+html body .doors .door{background:none!important;border-color:transparent!important;box-shadow:none!important}
+html body .doors .door::before,html body .doors .door::after{display:none!important}
+html body .doors .door .d4-nail,html body .doors .door .d4-smear,html body .doors .door .seal-door,html body .doors .dz-ring,html body .doors .dz-halo{display:none!important}
+html body .doors .door-body{background:none!important}
+html body .doors .door-sym-card .dz-base{filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))!important}
+html body .doors .door .v9-fr,html body .doors .door .d4-thumb,html body .doors .door .d4{display:none!important}
+html body .doors .door,html body .doors .door *{outline:none}
+html body .doors .door-sym-card .dz-glow{display:none!important}
+
+html body .mk-card:has(img[src*="images/board/"]){background:none!important;border-color:transparent!important;box-shadow:none!important}
+html body .mk-card:has(img[src*="images/board/"]) .mk-fig{background:none!important;border-color:transparent!important;box-shadow:none!important;overflow:visible!important}
+html body .mk-card:has(img[src*="images/board/"])::before,html body .mk-card:has(img[src*="images/board/"])::after,html body .mk-card:has(img[src*="images/board/"]) .mk-fig::before,html body .mk-card:has(img[src*="images/board/"]) .mk-fig::after{display:none!important}
+html body .mk-index{background:none!important}
+
+html body .mk-sheet:has(img[src*="images/board/"]){background:url(../images/fx/tarot-eyes-ferns.jpg) center/900px auto repeat!important;border:1px solid rgba(150,40,40,.35)!important}
+html body .mk-sheet:has(img[src*="images/board/"]) .mk-detail.lm-leaf{background:none!important;background-color:transparent!important;box-shadow:none!important}
+html body .mk-sheet:has(img[src*="images/board/"]) .mk-detail.lm-leaf::before,html body .mk-sheet:has(img[src*="images/board/"]) .mk-detail.lm-leaf::after{display:none!important}
+html body .mk-sheet:has(img[src*="images/board/"]) .mk-sheet-bar{background:none!important}
+html body .mk-sheet:has(img[src*="images/board/"]) .lm-ink,html body .mk-sheet:has(img[src*="images/board/"]) .lm-entry,html body .mk-sheet:has(img[src*="images/board/"]) .lg-txt,html body .mk-sheet:has(img[src*="images/board/"]) .lg-txt *{color:#efe3d2!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
+html body .mk-sheet:has(img[src*="images/board/"]) .lg-name{color:#f3e6d4!important}
+html body .mk-sheet:has(img[src*="images/board/"]) .lg-where,html body .mk-sheet:has(img[src*="images/board/"]) .sy-where{color:#e2b9a6!important}
+html body .mk-sheet:has(img[src*="images/board/"]) .lm-ink *,html body .mk-sheet:has(img[src*="images/board/"]) .lm-entries *{color:#efe3d2!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
+html body .mk-sheet:has(img[src*="images/board/"]) h3,html body .mk-sheet:has(img[src*="images/board/"]) h4{color:#f6e9d6!important}
