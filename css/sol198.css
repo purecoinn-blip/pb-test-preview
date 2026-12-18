@@ -132,3 +132,40 @@ main{position:relative}
 .sol-reveal.is-in{opacity:1;transform:rotate(-1.1deg) translateY(0) scale(1)}
 @media (prefers-reduced-motion:reduce){.sol-reveal{transition:none;opacity:1;transform:rotate(-1.1deg)}}
 .sol-letter--lm{padding-top:2.4rem}
+
+/* F · Board symbols (2026-12-18): moth, briar eye, skull with scythe and sword on the three doors and their
+   Letters and Marks explanations; Sigil of Seven wax on Letters and Marks; Caput Mortuum on the gallery.
+   Cut-outs with transparent ground, no black squares. */
+html body .doors .door-sym-card .dz-base{
+  width:min(80%,330px)!important;height:auto!important;
+  -webkit-mask:none!important;mask:none!important;
+  filter:drop-shadow(0 0 18px rgba(190,40,36,.38)) drop-shadow(0 8px 14px rgba(0,0,0,.7))!important;
+}
+html body .doors .door-sym-card .dz-glow{
+  width:min(80%,330px)!important;height:auto!important;
+  -webkit-mask:none!important;mask:none!important;
+  opacity:.22!important;
+}
+html body .doors .door-sym-mark .dz-base,html body .doors .door-sym-mark .dz-glow{filter:drop-shadow(0 0 18px rgba(190,40,36,.38)) drop-shadow(0 8px 14px rgba(0,0,0,.7))!important}
+html body .doors .door-sym-mark .dz-glow{filter:blur(14px) brightness(1.1) saturate(1.2)!important}
+html body .doors .door-card-skull .dz-base,html body .doors .door-card-skull .dz-glow{width:min(80%,330px)!important}
+
+html body .mk-fig img[src*="images/board/"]{width:90%!important;height:90%!important;object-fit:contain!important;mix-blend-mode:normal!important;background:none!important;
+  filter:drop-shadow(0 0 12px rgba(180,36,34,.32)) drop-shadow(0 4px 8px rgba(0,0,0,.6))!important}
+html body .lg-fig img[src*="images/board/"],html body .sy-img img[src*="images/board/"]{
+  mix-blend-mode:normal!important;filter:drop-shadow(0 2px 5px rgba(40,10,6,.45))!important;background:none!important}
+html body .lg-fig:has(img[src*="images/board/"]),html body .sy-img:has(img[src*="images/board/"]){background:none!important;box-shadow:none!important;border:0!important}
+
+html body .pa-emblem img.board-caput{width:clamp(96px,9vw,128px)!important;height:auto!important;opacity:1!important;mix-blend-mode:normal!important;
+  filter:drop-shadow(0 0 14px rgba(170,30,30,.35)) drop-shadow(0 4px 8px rgba(0,0,0,.7))!important}
+html body .lg-fig:has(img[src*="images/board/"]),html body .sy-img:has(img[src*="images/board/"]){
+  width:clamp(120px,13vw,170px)!important;height:clamp(120px,13vw,170px)!important}
+html body .lm-entry:has(img[src*="images/board/"]){grid-template-columns:clamp(120px,13vw,170px) minmax(0,1fr)!important;column-gap:1rem!important;align-items:center!important}
+html body .lm-entry .sy-img:has(img[src*="images/board/"]){overflow:visible!important;border-radius:0!important}
+html body .lm-entry .sy-img img[src*="images/board/"]{border-radius:0!important;object-fit:contain!important}
+@media (max-width:560px){
+  html body .lm-entry:has(img[src*="images/board/"]){grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;text-align:center}
+  html body .lm-entry:has(img[src*="images/board/"]) > *{grid-column:1!important}
+}
+html body .lm-leaf .lm-entry .sy-img:has(img[src*="images/board/"]){width:clamp(120px,13vw,170px)!important;height:clamp(120px,13vw,170px)!important}
+html body .lm-leaf .lm-entry .lg-fig img[src*="images/board/"],html body .lm-leaf .lm-entry .sy-img img[src*="images/board/"]{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:0!important}
