@@ -1,0 +1,45 @@
+/* SOL-198 2026-12-18: eyes-and-ferns background on the black top bar and on the black places in Archive Room and Numbers, with card motifs. Test site only. */
+/* Black top bar (.site-header) on the pages that had the plain black bar. Not index/images (stone bar), not linked there. */
+html body .site-header{background:linear-gradient(rgba(10,2,3,.55),rgba(10,2,3,.25)),url("../images/fx/tarot-eyes-ferns.jpg") center top/cover no-repeat!important}
+@media (min-width:901px){html body .site-header{background-size:auto,1440px auto!important;background-repeat:no-repeat,repeat!important}}
+
+/* Card motif symbols, directly on the background, no boxes */
+.op-sym{position:absolute;pointer-events:none;z-index:3;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(120,10,14,.35));opacity:.92;height:auto}
+
+/* Albums: moon left and sun right beside the title */
+html body[data-page="albums"] .as-head .op-moon{top:150px;left:215px;width:170px}
+html body[data-page="albums"] .as-head .op-sun{top:150px;right:215px;width:160px}
+@media (max-width:900px){
+html body[data-page="albums"] .as-head .op-moon{left:14px;width:78px}
+html body[data-page="albums"] .as-head .op-sun{right:14px;width:74px}
+}
+
+/* Archive Room */
+html body[data-page="archive-room"] .fx-base, html body[data-page="archive-room"].v10 .fx-base{filter:none!important;background:url("../images/fx/tarot-eyes-ferns.jpg") center top/cover no-repeat!important;background-blend-mode:normal!important}
+@media (min-width:901px){html body[data-page="archive-room"] .fx-base{background-size:1440px auto!important;background-repeat:repeat!important}}
+html body[data-page="archive-room"] .v10-room,html body[data-page="archive-room"] .d4-altar{background-image:none!important;opacity:0!important}
+html body[data-page="archive-room"] #fx-smoke, html body[data-page="archive-room"] .fx-smoke{display:none!important}
+html:has(body[data-page="archive-room"]),body[data-page="archive-room"]{background:transparent!important}
+html body[data-page="archive-room"] .ar-stacks, html body[data-page="archive-room"] .ar-sealed, html body[data-page="archive-room"] .ar-drawers{background:linear-gradient(rgba(12,2,4,.30),rgba(10,2,3,.38)),url("../images/fx/tarot-eyes-ferns.jpg") center top/1440px auto repeat!important}
+html body[data-page="archive-room"] .ar-hero{background:linear-gradient(rgba(8,1,2,.45),rgba(8,1,2,.55)),url("../images/fx/tarot-eyes-ferns.jpg") center top/1440px auto repeat!important}
+html body[data-page="archive-room"] .ar-hero .op-lantern{top:330px;width:120px;opacity:.9}
+html body[data-page="archive-room"] .ar-hero .op-l{left:250px}
+html body[data-page="archive-room"] .ar-hero .op-r{right:250px}
+html body[data-page="archive-room"] .ar-sealed .op-stars{top:90px;width:190px;opacity:.85}
+html body[data-page="archive-room"] .ar-sealed .op-l{left:170px}
+html body[data-page="archive-room"] .ar-sealed .op-r{right:170px}
+html body[data-page="archive-room"] .ar-drawers .op-moon{top:60px;left:150px;width:150px;opacity:.88}
+html body[data-page="archive-room"] .ar-drawers .op-sun{top:55px;left:1140px;width:140px;opacity:.88}
+@media (max-width:900px){
+html body[data-page="archive-room"] .ar-hero .op-lantern{top:170px;width:60px}
+html body[data-page="archive-room"] .ar-hero .op-l{left:20px}
+html body[data-page="archive-room"] .ar-hero .op-r{right:20px}
+html body[data-page="archive-room"] .ar-sealed .op-sym, html body[data-page="archive-room"] .ar-drawers .op-sym{display:none}
+}
+
+/* Numbers: the box "The cards are already laid" */
+html body[data-page="numbers"] .next-inner{background:linear-gradient(rgba(14,3,5,.42),rgba(10,2,4,.55)),url("../images/fx/tarot-eyes-ferns.jpg") center/1100px auto no-repeat!important}
+html body[data-page="numbers"] .next-inner .op-sym{opacity:.9}
+html body[data-page="numbers"] .next-inner .op-moon{top:150px;left:40px;width:120px}
+html body[data-page="numbers"] .next-inner .op-sun{top:150px;right:40px;width:112px}
+html body[data-page="numbers"] .next-inner>*:not(.op-sym){position:relative;z-index:4}
