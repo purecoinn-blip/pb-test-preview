@@ -44,10 +44,7 @@ html body[data-page="numbers"] .next-inner .op-moon{top:150px;left:40px;width:12
 html body[data-page="numbers"] .next-inner .op-sun{top:150px;right:40px;width:112px}
 html body[data-page="numbers"] .next-inner>*:not(.op-sym){position:relative;z-index:4}
 
-/* SOL-198 2026-12-18: version 3 of the largest eyes-and-ferns ground. Same large size, moved to 30% 18%, slightly darker, so the marks sit forward. Test site only. */
-html body .fx-base,
-html body[data-page] .fx-base,
-html body.v10 .fx-base,
+/* SOL-198 2026-12-18: version 3 of the largest eyes-and-ferns ground, Archive Room page only. Other pages that already use this ground get it from their own stylesheets. */
 html body[data-page="archive-room"] .fx-base,
 html body[data-page="archive-room"].v10 .fx-base{
   background-image:url("../images/fx/tarot-eyes-ferns-fit.jpg")!important;
@@ -57,9 +54,6 @@ html body[data-page="archive-room"].v10 .fx-base{
   background-blend-mode:normal!important;
 }
 @media (min-width:901px){
-  html body .fx-base,
-  html body[data-page] .fx-base,
-  html body.v10 .fx-base,
   html body[data-page="archive-room"] .fx-base{
     background-size:2470px auto!important;
     background-repeat:repeat!important;
