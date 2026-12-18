@@ -200,3 +200,26 @@ html body .mk-sheet:has(img[src*="images/board/"]) .lg-name{color:#f3e6d4!import
 html body .mk-sheet:has(img[src*="images/board/"]) .lg-where,html body .mk-sheet:has(img[src*="images/board/"]) .sy-where{color:#e2b9a6!important}
 html body .mk-sheet:has(img[src*="images/board/"]) .lm-ink *,html body .mk-sheet:has(img[src*="images/board/"]) .lm-entries *{color:#efe3d2!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
 html body .mk-sheet:has(img[src*="images/board/"]) h3,html body .mk-sheet:has(img[src*="images/board/"]) h4{color:#f6e9d6!important}
+
+/* SOL-198 2026-12-18: version 3 of the largest eyes-and-ferns ground. Same large size, moved to 30% 18%, slightly darker, so the marks sit forward. Test site only. */
+html body .fx-base,
+html body[data-page] .fx-base,
+html body.v10 .fx-base,
+html body[data-page="archive-room"] .fx-base,
+html body[data-page="archive-room"].v10 .fx-base{
+  background-image:url("../images/fx/tarot-eyes-ferns-fit.jpg")!important;
+  background-size:340% auto!important;
+  background-position:30% 18%!important;
+  background-repeat:no-repeat!important;
+  background-blend-mode:normal!important;
+}
+@media (min-width:901px){
+  html body .fx-base,
+  html body[data-page] .fx-base,
+  html body.v10 .fx-base,
+  html body[data-page="archive-room"] .fx-base{
+    background-size:2470px auto!important;
+    background-repeat:repeat!important;
+    background-position:30% 18%!important;
+  }
+}
