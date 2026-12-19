@@ -2,7 +2,7 @@
    Nothing is stored and nothing is sent. Arrows, swipe and buttons turn the leaves. */
 const RM = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WIDE = () => window.matchMedia('(min-width: 960px)').matches;
-const CSS = ['css/letters.css?v=1796843175', 'css/letters-draft01.css?v=d02', 'css/volumes.css?v=lm3'];
+const CSS = ['css/page-register.css'];
 
 function ensureCss() {
   CSS.forEach((href) => {
