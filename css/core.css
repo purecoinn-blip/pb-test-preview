@@ -4679,3 +4679,13 @@ html.tn-open{overflow:hidden}
 .alb-lyrics-btn:hover{background:rgba(156,22,30,.98);color:#fff}
 @media (max-width:480px){.tn-card{padding:1.35rem 1.15rem 1.2rem}.tn-body{font-size:.99rem;line-height:1.55}}
 @media (min-width:960px){.site-header .nav{gap:.48rem}.site-header .nav a{padding-inline:.35rem}.site-header.is-scrolled .nav{padding-right:7.4rem}}
+
+/* Full-archive Suno note & writer origin note */
+.cat-suno-note{margin:1.75rem auto 0;padding:1rem 1.25rem;max-width:680px;text-align:center;font-family:"EB Garamond","Garamond",Georgia,serif;font-size:1.05rem;letter-spacing:.02em;color:rgba(235,224,206,.88);background:linear-gradient(180deg,rgba(18,7,10,.72),rgba(10,5,7,.84));border:1px solid rgba(212,175,95,.24);border-left:2px solid #9f1820}
+.cat-suno-note a{color:#f0cf88;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.cat-suno-note a:hover,.cat-suno-note a:focus-visible{color:#fff0cc}
+.origin-note{margin:2.4rem auto;max-width:740px;padding:1.5rem 1.65rem;background:linear-gradient(180deg,rgba(16,7,9,.84),rgba(9,4,6,.92));border:1px solid rgba(212,175,95,.26);border-left:2px solid #9f1820}
+.origin-note-k{font-family:"Fell SC",serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(228,196,122,.82);margin:0 0 .45rem}
+.origin-note-h{font-family:"Cinzel","Fell SC",serif;font-size:1.25rem;letter-spacing:.06em;color:#f4ead8;margin:0 0 .85rem}
+.origin-note p{font-family:"EB Garamond","Garamond",Georgia,serif;font-size:1.08rem;line-height:1.72;color:rgba(236,226,210,.9);margin:0 0 .75rem}
+.origin-note p:last-child{margin-bottom:0}

@@ -67,7 +67,7 @@
       if (!sec) return;
       var expanded = sec.classList.toggle('is-expanded');
       vt.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      vt.textContent = expanded ? 'Show fewer Vault records' : 'Show all 41 Suno Vault records';
+      vt.textContent = expanded ? 'Show fewer Vault records' : 'Show all ' + sec.querySelectorAll('[data-vault-item]').length + ' Suno Vault records';
     }
   });
 
