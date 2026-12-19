@@ -45,7 +45,7 @@ function release(root) {
       sec.hidden = !available.length;
       if (!available.length && document.body.dataset.page === 'upcoming' && !root.querySelector('.up-empty')) {
         const p = document.createElement('p'); p.className = 'up-empty';
-        p.textContent = 'Every wax has cracked. The records are waiting in the albums.'; sec.after(p);
+        p.textContent = 'Every seal has cracked. The records are waiting in the albums.'; sec.after(p);
       }
     });
     $$('.al-row[data-show-from]', root).forEach((r) => { r.hidden = now < Date.parse(r.dataset.showFrom); });
@@ -153,15 +153,6 @@ function numbers(root) {
   form.addEventListener('reset', () => { out.innerHTML = ''; err.hidden = true; });
 }
 
-// ---------- hidden room door (only exists in a local build made with PB_HIDDEN_ROOM=1) ----------
-const ROOM = () => document.body.dataset.room === '1';
-const SECRET = 'sub lucerna';
-const goRoom = () => { location.href = new URL('sealed-room.html', ROOT).href; };
-document.addEventListener('click', (e) => { if (ROOM() && e.target.closest('.foot-sigil, .fig-sigil')) goRoom(); });
-document.addEventListener('keydown', (e) => {
-  if (!ROOM() || e.key !== 'Enter' || e.target.id !== 'ss-input') return;
-  if (e.target.value.trim().toLowerCase().replace(/\s+/g, ' ') === SECRET) { e.preventDefault(); e.stopImmediatePropagation(); goRoom(); }
-}, true);
 
 
 // ---------- album search on albums.html: live filter + suggestions (reuses search-index.json) ----------

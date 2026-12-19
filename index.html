@@ -43,6 +43,21 @@
 <script>try{if(sessionStorage.getItem("pb-ballerina-fled"))document.documentElement.classList.add("pb-fled")}catch(e){}</script>
 <link rel="stylesheet" href="css/v28-pink.css?v=v28">
 <link rel="stylesheet" href="css/sol198.css?v=b3">
+  <style>
+    .hero-entry{position:absolute;left:50%;bottom:5.4rem;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:.45rem;width:min(92vw,340px);pointer-events:auto}
+    .hero-entry .hero-listen{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;width:100%;padding:.82rem 1.35rem;border:1px solid rgba(210,58,64,.72);background:linear-gradient(180deg,rgba(116,14,20,.94),rgba(58,6,10,.96));color:#f4ead8;font-family:"Cinzel",serif;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.78),0 0 22px rgba(156,18,26,.38),inset 0 1px 0 rgba(255,210,190,.16);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+    .hero-entry .hero-listen:hover,.hero-entry .hero-listen:focus-visible{transform:translateY(-1px);border-color:#e56a6f;box-shadow:0 12px 32px rgba(0,0,0,.85),0 0 28px rgba(196,24,34,.55)}
+    .hero-entry .hl-play{width:0;height:0;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent #f4ead8;flex:none}
+    .hero-entry .hl-sub{font-family:"EB Garamond","Garamond",serif;font-size:.86rem;letter-spacing:.06em;color:rgba(235,222,202,.84);text-shadow:0 1px 6px #000}
+    @media (min-width:901px){
+      .hero-entry{left:6.5%;bottom:13vh;transform:none;align-items:flex-start;width:auto}
+      .hero-entry .hero-listen{width:auto;padding:.9rem 1.65rem;font-size:.86rem}
+    }
+    @media (max-width:600px){
+      .hero-entry{top:625px;bottom:auto}
+      body[data-page="home"] .hero .hero-copy{padding-top:735px!important}
+    }
+  </style>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,11 +72,10 @@
         <a href="./" aria-current="page"><span class="nv-num" aria-hidden="true">I</span><span class="nv-t">Home</span><span class="nv-d">The threshold</span></a>
         <a href='/pb-test-preview/hooks'><span class="nv-num" aria-hidden="true">II</span><span class="nv-t">Hooks</span><span class="nv-d">Short cuts, moving</span></a>
         <a href='/pb-test-preview/archive-room'><span class="nv-num" aria-hidden="true">III</span><span class="nv-t">Archive</span><span class="nv-d">Buried plates</span></a>
-        <a href='/pb-test-preview/images'><span class="nv-num" aria-hidden="true">IV</span><span class="nv-t">Images</span><span class="nv-d">Twelve signed etchings</span></a>
-        <a href='/pb-test-preview/tarot'><span class="nv-num" aria-hidden="true">V</span><span class="nv-t">Tarot</span><span class="nv-d">The Twenty-One</span></a>
-        <a href='/pb-test-preview/numbers'><span class="nv-num" aria-hidden="true">VI</span><span class="nv-t">Numbers</span><span class="nv-d">A date, a name, counted</span></a>
-        <a href='/pb-test-preview/letter'><span class="nv-num" aria-hidden="true">VII</span><span class="nv-t">Under the Door</span><span class="nv-d">A letter, slipped under</span></a>
-        <a href='/pb-test-preview/letters-and-marks'><span class="nv-num" aria-hidden="true">VIII</span><span class="nv-t" style="font-size:min(1em,5.2vw)">Letters and Marks</span><span class="nv-d">Two volumes</span></a>
+        <a href='/pb-test-preview/tarot'><span class="nv-num" aria-hidden="true">IV</span><span class="nv-t">Tarot</span><span class="nv-d">The Twenty-One</span></a>
+        <a href='/pb-test-preview/numbers'><span class="nv-num" aria-hidden="true">V</span><span class="nv-t">Numbers</span><span class="nv-d">A date, a name, counted</span></a>
+        <a href='/pb-test-preview/letter'><span class="nv-num" aria-hidden="true">VI</span><span class="nv-t">Under the Door</span><span class="nv-d">A letter, slipped under</span></a>
+        <a href='/pb-test-preview/letters-and-marks'><span class="nv-num" aria-hidden="true">VII</span><span class="nv-t" style="font-size:min(1em,5.2vw)">Letters and Marks</span><span class="nv-d">Two volumes</span></a>
         <span class="nav-ext"><a href="https://open.spotify.com/artist/0gyG5OiQjpAScyBfd3wjKn" class="ext" rel="noopener noreferrer" target="_blank"><svg class="nv-ico" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9.2c4-1.3 8.4-1 12 .9"/><path d="M7 12.6c3.3-1 6.8-.7 9.6.8"/><path d="M8 15.8c2.6-.7 5.2-.5 7.3.6"/></svg><span class="nv-lab">Spotify</span></a><a href="https://suno.com/@PorcelainBallerina" class="ext" rel="noopener noreferrer" target="_blank"><svg class="nv-ico" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h1.5M7.5 8v8M11 5v14M14.5 8.5v7M18 10.5v3M20.5 12h-.5"/></svg><span class="nv-lab">Suno</span></a><a href="https://x.com/Ballerinalnks1" class="ext" rel="noopener noreferrer" target="_blank"><svg class="nv-ico" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14.1 10.3 21.2 3h-2.3l-5.8 6.1L8.4 3H2.8l7.5 10.3L2.5 21h2.3l6.3-6.6 4.9 6.6h5.6l-7.5-10.7Zm2.4 9.2h-1.2L7.4 4.5h1.3l7.8 15z"/></svg><span class="nv-lab">X</span></a></span>
       </nav>
     </div>
@@ -84,14 +98,16 @@
       <div class="wrap hero-copy" data-manual-ink><span class="d2-inhero" aria-hidden="true"></span>
         <p class="hero-file reveal"><span>Leaf VII</span><span>The wrong side</span><span>Not yours to read</span></p>
         <h1 class="title-fraktur ink">Porcelain Ballerina</h1>
-        <span class="hero-stamp" aria-hidden="true">Waxed shut &middot; for the dead only</span>
-        <p class="hero-whisper reveal">You were not meant to find this place.</p>
         <p class="lead reveal">You were not invited. This house was shut under wax, and the wax is cracked now. Every record here was buried alive, and every letter is still warm. The dancer under the glass has stopped turning. She&rsquo;s watching you instead.</p>
         <p class="hero-terms reveal">Nothing here was meant for the living. Read on, and your name is entered in the record.</p>
         <div class="btn-row reveal">
-          <a class='btn btn-solid' href='/pb-test-preview/archive-room'>Enter the albums</a>
+          <a class='btn btn-solid hero-listen' href='/pb-test-preview/albums/nobody-tells-you'>Listen &middot; Nobody Tells You</a>
+          <a class='btn' href='/pb-test-preview/archive-room'>Enter the albums</a>
           <a class='btn' href='/pb-test-preview/gallery'>Open the archive</a>
         </div>
+      </div>
+      <div class="hero-entry" aria-label="Listen now">
+        <a class="hero-listen" href="/pb-test-preview/albums/nobody-tells-you"><span class="hl-play" aria-hidden="true"></span><span>Listen &middot; Nobody Tells You</span></a>
       </div>
       <a class="scroll-cue" href="#doors" aria-label="Scroll down"><span>Descend</span><i aria-hidden="true"></i></a>
     </section>
@@ -150,191 +166,21 @@
       <div class="wrap">
         <span class="d2-broken" style="--bs:96px" aria-hidden="true"></span>
         <h2 class="section-title ink" id="d2-hooks-title">Buried hooks</h2>
-        <p class="section-intro reveal">Three short sounds, bound and buried. The wax is already cracked. You did that.</p>
+        <p class="section-intro reveal">Three short sounds, bound and buried.</p>
         <ul class="d2-hooks-row">
-          <li><a class='d2-obj' href='/pb-test-preview/hooks'><img src="images/d02/hook-ironbox-sm.webp" srcset="images/d02/hook-ironbox-sm.webp 420w, images/d02/hook-ironbox.webp 900w" sizes="(max-width:900px) 260px, 330px" alt="" loading="lazy"><span class="k">Iron box</span><span class="t">Not a Drop</span><span class="w">Chained shut. Opens in the room of hooks.</span></a></li>
-          <li><a class='d2-obj' href='/pb-test-preview/hooks'><img src="images/d02/hook-jar-sm.webp" srcset="images/d02/hook-jar-sm.webp 420w, images/d02/hook-jar.webp 900w" sizes="(max-width:900px) 260px, 330px" alt="" loading="lazy"><span class="k">Bound jar</span><span class="t">The Soup Pot</span><span class="w">Something moves under the wax.</span></a></li>
-          <li><a class='d2-obj' href='/pb-test-preview/hooks'><img src="images/d02/hook-tape-sm.webp" srcset="images/d02/hook-tape-sm.webp 420w, images/d02/hook-tape.webp 900w" sizes="(max-width:900px) 260px, 330px" alt="" loading="lazy"><span class="k">Wrapped tape</span><span class="t">Simmu</span><span class="w">Wound in cloth, tied twice.</span></a></li>
+          <li><a class='d2-obj' href='/pb-test-preview/hooks'><img src="images/d02/hook-ironbox-sm.webp" srcset="images/d02/hook-ironbox-sm.webp 420w, images/d02/hook-ironbox.webp 900w" sizes="(max-width:900px) 260px, 330px" alt="" loading="lazy"><span class="k">Iron box</span><span class="t">Fresh Boots</span><span class="w">From Freight Prepaid &middot; 0:43</span></a></li>
+          <li><a class='d2-obj' href='/pb-test-preview/hooks'><img src="images/d02/hook-jar-sm.webp" srcset="images/d02/hook-jar-sm.webp 420w, images/d02/hook-jar.webp 900w" sizes="(max-width:900px) 260px, 330px" alt="" loading="lazy"><span class="k">Bound jar</span><span class="t">Freight Prepaid</span><span class="w">From Freight Prepaid &middot; 0:33</span></a></li>
+          <li><a class='d2-obj' href='/pb-test-preview/hooks'><img src="images/d02/hook-tape-sm.webp" srcset="images/d02/hook-tape-sm.webp 420w, images/d02/hook-tape.webp 900w" sizes="(max-width:900px) 260px, 330px" alt="" loading="lazy"><span class="k">Wrapped tape</span><span class="t">Not a Drop</span><span class="w">From None of Your Grip &middot; 0:20</span></a></li>
         </ul>
       </div>
     </section>
     <div class="home-pair">
-<section class="release upcoming" aria-label="Upcoming releases" data-upcoming data-limit="3">
-      <div class="wrap"><h2 class="up-h">Coming rites</h2><div class="up-list"><article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-12-08T19:25:24+01:00" data-expire="2026-12-15T19:25:24+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/8d79ed67-afff-4068-8760-73d9746994c6" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/none-of-your-grip.jpg?v=1796843175" width="512" height="512" alt="Album cover for None of Your Grip" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/8d79ed67-afff-4068-8760-73d9746994c6" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">None of Your Grip</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-12-08T19:25:24+01:00">8 Dec 2026, 19:25 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. None of Your Grip. 8 December 2026.</p><a class="btn btn-solid" href="https://suno.com/album/8d79ed67-afff-4068-8760-73d9746994c6" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/none-of-your-grip'>Open the album</a></p>
-        </article>
-        
-<article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-12-03T23:37:49+01:00" data-expire="2026-12-10T23:37:49+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/1680bd42-c1e1-482a-b75d-851650496579" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/nobody-tells-you.jpg?v=1796843175" width="512" height="512" alt="Album cover for Nobody Tells You" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/1680bd42-c1e1-482a-b75d-851650496579" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">Nobody Tells You</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-12-03T23:37:49+01:00">3 Dec 2026, 23:37 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. Nobody Tells You. 3 December 2026.</p><a class="btn btn-solid" href="https://suno.com/album/1680bd42-c1e1-482a-b75d-851650496579" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/nobody-tells-you'>Open the album</a></p>
-        </article>
-        <article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-12-03T17:16:28+01:00" data-expire="2026-12-10T17:16:28+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/88ba2ae8-9dc0-433f-b44d-e79b9b692224" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/ink-and-porcelain.jpg?v=1796843175" width="512" height="512" alt="Album cover for Ink and Porcelain" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/88ba2ae8-9dc0-433f-b44d-e79b9b692224" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">Ink and Porcelain</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-12-03T17:16:28+01:00">3 Dec 2026, 17:16 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. Ink and Porcelain. 3 December 2026.</p><a class="btn btn-solid" href="https://suno.com/album/88ba2ae8-9dc0-433f-b44d-e79b9b692224" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/ink-and-porcelain'>Open the album</a></p>
-        </article>
-        <article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-12-03T14:31:02+01:00" data-expire="2026-12-10T14:31:02+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/b07ab799-a37a-4ea7-9188-975ea9ef0f81" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/read-it-back.jpg?v=1796843175" width="512" height="512" alt="Album cover for Read It Back" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/b07ab799-a37a-4ea7-9188-975ea9ef0f81" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">Read It Back</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-12-03T14:31:02+01:00">3 Dec 2026, 14:31 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. Read It Back. 3 December 2026.</p><a class="btn btn-solid" href="https://suno.com/album/b07ab799-a37a-4ea7-9188-975ea9ef0f81" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/read-it-back'>Open the album</a></p>
-        </article>
-        <article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-11-30T23:03:14+01:00" data-expire="2026-12-07T23:03:14+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/52e3d524-4dbd-4cbd-8761-3472ce4f7f06" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/second-strike.jpg?v=1796843175" width="512" height="512" alt="Album cover for Second Strike" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/52e3d524-4dbd-4cbd-8761-3472ce4f7f06" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">Second Strike</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-11-30T23:03:14+01:00">30 Nov 2026, 23:03 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. Second Strike. 30 November 2026.</p><a class="btn btn-solid" href="https://suno.com/album/52e3d524-4dbd-4cbd-8761-3472ce4f7f06" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/second-strike'>Open the album</a></p>
-        </article>
-        <article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-12-02T19:14:11+01:00" data-expire="2026-12-09T19:14:11+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/7db78b83-f993-4c32-a3cc-14e3f97d5686" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/no-law-in-these-hours.jpg?v=1796843175" width="512" height="512" alt="Album cover for No Law in These Hours" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/7db78b83-f993-4c32-a3cc-14e3f97d5686" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">No Law in These Hours</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-12-02T19:14:11+01:00">2 Dec 2026, 19:14 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. No Law in These Hours. 2 December 2026.</p><a class="btn btn-solid" href="https://suno.com/album/7db78b83-f993-4c32-a3cc-14e3f97d5686" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/no-law-in-these-hours'>Open the album</a></p>
-        </article><article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-11-30T12:41:36+01:00" data-expire="2026-12-07T12:41:36+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/28814260-205c-4683-b5dc-c11b47db75e3" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/the-sky-has-eyes.jpg?v=1796843175" width="512" height="512" alt="Album cover for The Sky Has Eyes" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/28814260-205c-4683-b5dc-c11b47db75e3" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">The Sky Has Eyes</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-11-30T12:41:36+01:00">30 Nov 2026, 12:41 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. The Sky Has Eyes. 30 November 2026.</p><a class="btn btn-solid" href="https://suno.com/album/28814260-205c-4683-b5dc-c11b47db75e3" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/the-sky-has-eyes'>Open the album</a></p>
-        </article><article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-11-29T22:58:16+01:00" data-expire="2026-12-06T22:58:16+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/0c2b2150-63ba-4be0-9b20-ebf59c2ebf64" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/the-keepers-fall.jpg?v=1796843175" width="512" height="512" alt="Album cover for The Keepers Fall" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/0c2b2150-63ba-4be0-9b20-ebf59c2ebf64" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">The Keepers Fall</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-11-29T22:58:16+01:00">29 Nov 2026, 22:58 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. The Keepers Fall. 29 November 2026.</p><a class="btn btn-solid" href="https://suno.com/album/0c2b2150-63ba-4be0-9b20-ebf59c2ebf64" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/the-keepers-fall'>Open the album</a></p>
-        </article><article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-11-28T12:00:20+01:00" data-expire="2026-12-05T12:00:20+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/6839987c-95e0-4015-b526-85a17c2b784c" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/false-morning.jpg?v=1796843175" width="512" height="512" alt="Album cover for False Morning" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/6839987c-95e0-4015-b526-85a17c2b784c" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">False Morning</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-11-28T12:00:20+01:00">28 Nov 2026, 12:00 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. False Morning. 28 November 2026.</p><a class="btn btn-solid" href="https://suno.com/album/6839987c-95e0-4015-b526-85a17c2b784c" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/false-morning'>Open the album</a></p>
-        </article><article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-11-26T20:38:31+01:00" data-expire="2026-12-03T20:38:31+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/28cd3505-709a-463a-b8b7-ca8831a6975e" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/danger-close.jpg?v=1796843175" width="512" height="512" alt="Album cover for Danger Close" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/28cd3505-709a-463a-b8b7-ca8831a6975e" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">Danger Close</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-11-26T20:38:31+01:00">26 Nov 2026, 20:38 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. Danger Close. 26 November 2026.</p><a class="btn btn-solid" href="https://suno.com/album/28cd3505-709a-463a-b8b7-ca8831a6975e" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/danger-close'>Open the album</a></p>
-        </article><article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-11-26T12:45:55+01:00" data-expire="2026-12-03T12:45:55+01:00">
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/65574639-e47d-466b-b3f5-0403d940d73e" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/sixteen-ways-to-fall.jpg?v=1796843175" width="512" height="512" alt="Album cover for Sixteen Ways to Fall" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/65574639-e47d-466b-b3f5-0403d940d73e" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">Sixteen Ways to Fall</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-11-26T12:45:55+01:00">26 Nov 2026, 12:45 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. Sixteen Ways to Fall. 26 November 2026.</p><a class="btn btn-solid" href="https://suno.com/album/65574639-e47d-466b-b3f5-0403d940d73e" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/sixteen-ways-to-fall'>Open the album</a></p>
-        </article><article class="rl-doc rl-suno-live" data-release="2026-11-25T00:00:00+01:00" data-expire="2026-12-02T00:00:00+01:00">
-          <a class="rl-live rl-spot-live" href="https://open.spotify.com/album/0x1s8G5cnIfSlMBuil8XCv" rel="noopener noreferrer" target="_blank" hidden>Out now on Spotify<span class="sr-only"> (opens the album)</span></a>
-          <img class="rl-cover" src="images/hall/she-dances-the-sun-down.jpg?v=1796843175" width="512" height="512" alt="Album cover for She Dances the Sun Down" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/1351a85a-649d-4299-9754-1a62cb62eb86" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">She Dances the Sun Down</h3>
-          <p class="rl-k rl-when"><span>Spotify</span> &middot; <time datetime="2026-11-25T00:00:00+01:00">25 Nov 2026, 00:00 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">Out now. She Dances the Sun Down. 25 November 2026.</p><a class="btn btn-solid" href="https://open.spotify.com/album/0x1s8G5cnIfSlMBuil8XCv" rel="noopener noreferrer" target="_blank">Listen on Spotify</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/she-dances-the-sun-down'>Open the album</a></p>
-          <p class="rl-note">Already playing on Suno. Spotify opens at midnight, Oslo time.</p>
-        </article><article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-11-24T11:18:37+01:00" data-expire="2026-12-01T11:18:37+01:00" hidden>
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/e39613f9-ec20-47a9-a543-6f90eca84366" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/he-wanted-a-road.jpg?v=1796843175" width="512" height="512" alt="Album cover for He Wanted a Road" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/e39613f9-ec20-47a9-a543-6f90eca84366" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">He Wanted a Road</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-11-24T11:18:37+01:00">24 Nov 2026, 11:18 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. He Wanted a Road. 24 November 2026.</p><a class="btn btn-solid" href="https://suno.com/album/e39613f9-ec20-47a9-a543-6f90eca84366" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/he-wanted-a-road'>Open the album</a></p>
-        </article><article class="rl-doc rl-suno-live" data-release="2026-11-24T00:00:00+01:00" data-expire="2026-12-01T00:00:00+01:00" hidden>
-          <a class="rl-live rl-spot-live" href="https://open.spotify.com/album/0nCsyN5FG9hlQ4GvOxcl8W" rel="noopener noreferrer" target="_blank" hidden>Out now on Spotify<span class="sr-only"> (opens the album)</span></a>
-          <img class="rl-cover" src="images/hall/the-angel-over-the-chair.jpg?v=1796843175" width="512" height="512" alt="Album cover for The Angel Over the Chair" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/5330f400-9592-4f46-843b-dd2c7f8fe46c" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">The Angel Over the Chair</h3>
-          <p class="rl-k rl-when"><span>Spotify</span> &middot; <time datetime="2026-11-24T00:00:00+01:00">24 Nov 2026, 00:00 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">Out now. The Angel Over the Chair. 24 November 2026.</p><a class="btn btn-solid" href="https://ditto.fm/the-angel-over-the-chair" rel="noopener noreferrer" target="_blank">Listen everywhere<span class="sr-only"> (opens a page of all stores)</span></a><a class="btn" href="https://open.spotify.com/album/0nCsyN5FG9hlQ4GvOxcl8W" rel="noopener noreferrer" target="_blank">Listen on Spotify</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/the-angel-over-the-chair'>Open the album</a></p>
-          <p class="rl-note">Already playing on Suno. Spotify opens at midnight, Oslo time.</p>
-        </article><article class="rl-doc rl-suno-live" data-release="2026-11-23T00:00:00+01:00" data-expire="2026-11-30T00:00:00+01:00" hidden>
-          <a class="rl-live rl-spot-live" href="https://open.spotify.com/album/2l3fo2B4OQHvHY12KbHFUH" rel="noopener noreferrer" target="_blank" hidden>Out now on Spotify<span class="sr-only"> (opens the album)</span></a>
-          <img class="rl-cover" src="images/hall/so-may-he-rest.jpg?v=1796843175" width="512" height="512" alt="Album cover for So May He Rest" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/e360a210-27d8-40bd-8128-385def0455f1" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">So May He Rest</h3>
-          <p class="rl-k rl-when"><span>Spotify</span> &middot; <time datetime="2026-11-23T00:00:00+01:00">23 Nov 2026, 00:00 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">Out now. So May He Rest. 23 November 2026.</p><a class="btn btn-solid" href="https://ditto.fm/so-may-he-rest" rel="noopener noreferrer" target="_blank">Listen everywhere<span class="sr-only"> (opens a page of all stores)</span></a><a class="btn" href="https://open.spotify.com/album/2l3fo2B4OQHvHY12KbHFUH" rel="noopener noreferrer" target="_blank">Listen on Spotify</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/so-may-he-rest'>Open the album</a></p>
-          <p class="rl-note">Already playing on Suno. Spotify opens at midnight, Oslo time.</p>
-        </article><article class="rl-doc rl-suno-live rl-suno-only" data-release="2026-11-22T10:51:09+01:00" data-expire="2026-11-29T10:51:09+01:00" hidden>
-          <a class="rl-live rl-suno-new" href="https://suno.com/album/bf19a395-fbb7-4a41-a503-17eb8cc5a39d" rel="noopener noreferrer" target="_blank" hidden>New on Suno<span class="sr-only"> (opens the album on Suno)</span></a>
-          <img class="rl-cover" src="images/hall/bar-thirty-seven.jpg?v=1796843175" width="512" height="512" alt="Album cover for Bar Thirty-Seven" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/bf19a395-fbb7-4a41-a503-17eb8cc5a39d" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">Bar Thirty-Seven</h3>
-          <p class="rl-k rl-when"><span>Suno</span> &middot; <time datetime="2026-11-22T10:51:09+01:00">22 Nov 2026, 10:51 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">New on Suno. Bar Thirty-Seven. 22 November 2026.</p><a class="btn btn-solid" href="https://suno.com/album/bf19a395-fbb7-4a41-a503-17eb8cc5a39d" rel="noopener noreferrer" target="_blank">Listen on Suno</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/bar-thirty-seven'>Open the album</a></p>
-        </article><article class="rl-doc rl-suno-live" data-release="2026-12-06T00:00:00+01:00" data-expire="2026-12-13T00:00:00+01:00" hidden>
-          <a class="rl-live rl-spot-live" href="https://open.spotify.com/artist/0gyG5OiQjpAScyBfd3wjKn" rel="noopener noreferrer" target="_blank" hidden>Out now on Spotify<span class="sr-only"> (opens the artist page)</span></a>
-          <img class="rl-cover" src="images/hall/atramentum-custodit.jpg?v=1796843175" width="512" height="512" alt="Album cover for Atramentum Custodit" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/b65026a0-be40-4a13-9869-aa7d88bc2686" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">Atramentum Custodit</h3>
-          <p class="rl-k rl-when"><span>Spotify</span> &middot; <time datetime="2026-12-06T00:00:00+01:00">6 Dec 2026, 00:00 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">Out now. Atramentum Custodit. 6 December 2026.</p><a class="btn btn-solid" href="https://open.spotify.com/artist/0gyG5OiQjpAScyBfd3wjKn" rel="noopener noreferrer" target="_blank">Listen on Spotify</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/atramentum-custodit'>Open the album</a></p>
-          <p class="rl-note">Already playing on Suno. Spotify opens at midnight, Oslo time.</p>
-        </article><article class="rl-doc rl-suno-live" data-release="2026-12-06T00:00:00+01:00" data-expire="2026-12-13T00:00:00+01:00" hidden>
-          <a class="rl-live rl-spot-live" href="https://open.spotify.com/artist/0gyG5OiQjpAScyBfd3wjKn" rel="noopener noreferrer" target="_blank" hidden>Out now on Spotify<span class="sr-only"> (opens the artist page)</span></a>
-          <img class="rl-cover" src="images/hall/chair-cuts.jpg?v=1796843175" width="512" height="512" alt="Album cover for Chair Cuts" loading="lazy">
-          <p class="rl-marks"><a class="rl-suno" href="https://suno.com/album/05b2d8bf-e6f2-4424-bf65-7d72236f94e4" rel="noopener noreferrer" target="_blank"><i aria-hidden="true"></i>Live on Suno<span class="sr-only"> (opens the album on Suno)</span></a></p>
-          <h3 class="rl-title">Chair Cuts</h3>
-          <p class="rl-k rl-when"><span>Spotify</span> &middot; <time datetime="2026-12-06T00:00:00+01:00">6 Dec 2026, 00:00 CET</time></p>
-          <div class="rl-count" data-release-count role="timer" aria-live="off"><span><b data-u="d">&ndash;</b><small>days</small></span><span><b data-u="h">&ndash;</b><small>hours</small></span><span><b data-u="m">&ndash;</b><small>minutes</small></span><span><b data-u="s">&ndash;</b><small>seconds</small></span></div>
-          <div class="rl-open" hidden><p class="rl-opened">Out now. Chair Cuts. 6 December 2026.</p><a class="btn btn-solid" href="https://open.spotify.com/artist/0gyG5OiQjpAScyBfd3wjKn" rel="noopener noreferrer" target="_blank">Listen on Spotify</a></div>
-          <p class="rl-actions"><a class='btn btn-solid' href='/pb-test-preview/albums/chair-cuts'>Open the album</a></p>
-          <p class="rl-note">Already playing on Suno. Spotify opens at midnight, Oslo time.</p>
-        </article></div><p class="up-more"><a class='btn btn-solid' href='/pb-test-preview/upcoming'><span>All coming rites</span> <i aria-hidden="true">&#8250;</i></a></p></div>
-    </section>
+      <section class="release upcoming" aria-label="Upcoming releases">
+        <div class="wrap">
+          <h2 class="up-h">Coming rites</h2>
+          <p class="up-empty">Nothing is promised until it plays.</p>
+        </div>
+      </section>
     </div>
 
     <section class="graveyard" aria-labelledby="gy-title">
@@ -389,7 +235,7 @@
     </div>
   </div>
   <noscript><style>.search-toggle{display:none!important}.ink-pre{opacity:1!important;filter:none!important}.ms-envelope .ms-open{display:block!important}.ms-packet{display:none!important}</style></noscript>
-  <script type="module" src="js/core.js?v=v31"></script>
+  <script type="module" src="js/core.js?v=v32"></script>
   <script type="module" src="js/search.js?v=1796843175"></script>
   <script type="module" src="js/features.js?v=v30"></script>
   <script type="module" src="js/d02.js?v=d02-19"></script>
