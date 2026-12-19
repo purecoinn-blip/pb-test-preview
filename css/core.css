@@ -4562,3 +4562,94 @@ html body:not([data-page="home"]):not([data-page="images"]):not([data-page="404"
 .td-card figcaption{margin:.9rem 0 0;display:flex;flex-direction:column;gap:.3rem}
 .td-name{font-family:"IM Fell English SC","Fell SC",serif;font-size:1.02rem;letter-spacing:.12em;text-transform:uppercase;color:#e9dfcd}
 .td-mean{font-style:italic;font-size:1rem;line-height:1.5;color:#b9b0a2}
+
+/* === PB UPGRADES 2026-12-19: INLINE DECK & CATALOG SPLIT === */
+.pb-deck{margin:1.75rem auto 0;padding:1.15rem 1.2rem;border:1px solid rgba(203,182,141,.28);background:linear-gradient(180deg,rgba(22,10,9,.94),rgba(9,5,6,.96));box-shadow:0 16px 38px rgba(0,0,0,.62),inset 0 1px 0 rgba(244,234,216,.06)}
+.pb-deck-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin-bottom:.85rem}
+.pb-deck-kicker{margin:0;font:600 .72rem/1.2 "Cinzel",serif;letter-spacing:.2em;text-transform:uppercase;color:#d6555a}
+.pb-deck-now{margin:0;font:italic .95rem/1.3 "EB Garamond",Garamond,serif;color:#e6dac6}
+.pb-deck-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.5rem;margin-bottom:.9rem}
+.pb-pick{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:.16rem;text-align:left;padding:.58rem .78rem;border:1px solid rgba(203,182,141,.22);background:rgba(16,9,10,.88);color:#e8dcc8;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.pb-pick:hover,.pb-pick:focus-visible{border-color:rgba(214,85,90,.75);background:rgba(52,12,15,.85);transform:translateY(-1px)}
+.pb-pick.is-active{border-color:#d6555a;background:linear-gradient(180deg,rgba(104,16,21,.92),rgba(48,7,11,.95));box-shadow:0 0 18px rgba(176,24,32,.32)}
+.pb-pick-t{font:600 .84rem/1.2 "Cinzel",serif;letter-spacing:.05em;color:#f5ebd9}
+.pb-pick-a{font:.82rem/1.2 "EB Garamond",Garamond,serif;color:rgba(230,218,198,.78)}
+.pb-deck-stage{border:1px solid rgba(203,182,141,.18);background:#090506;overflow:hidden}
+.pb-deck-stage .sp-embed{height:240px}
+.pb-deck-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin-top:.75rem;font-size:.82rem;color:rgba(230,218,198,.75)}
+.pb-deck-links{display:flex;flex-wrap:wrap;gap:.55rem}
+.pb-deck-links a{color:#e9d7b6;text-decoration:none;border-bottom:1px solid rgba(233,215,182,.32);padding-bottom:1px}
+.pb-deck-links a:hover{color:#fff;border-color:#d6555a}
+.hk-play-btn{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:.34rem .72rem;min-height:34px;border:1px solid rgba(214,85,90,.55);background:rgba(88,12,17,.85);color:#f4ead8;font:600 .72rem/1 "Cinzel",serif;letter-spacing:.08em;text-transform:uppercase}
+.hk-play-btn:hover,.hk-play-btn:focus-visible{border-color:#ea777c;background:rgba(126,18,24,.94)}
+.hk-play-btn:disabled{opacity:.65;cursor:default}
+.hk-audio-slot{margin-top:.45rem;border:1px solid rgba(203,182,141,.2);background:#090506}
+.hk-audio-slot .sp-embed{height:185px}
+.hk-deck-wrap{margin-top:2.4rem}
+
+/* Catalog Split: Official Releases vs Suno Vault / Archive */
+.pb-catalog{max-width:1180px;margin:0 auto;padding:2.2rem 1.25rem 2.6rem}
+.cat-band{position:relative}
+.cat-official{padding:1.65rem 1.4rem 1.9rem;border:1px solid rgba(210,72,72,.38);background:radial-gradient(ellipse 90% 45% at 50% 0%,rgba(116,16,20,.24),rgba(12,6,7,.95) 68%);box-shadow:0 20px 50px rgba(0,0,0,.62),inset 0 1px 0 rgba(244,220,186,.1)}
+.cat-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.6rem 1.2rem;margin-bottom:1.25rem;padding-bottom:.9rem;border-bottom:1px solid rgba(203,182,141,.2)}
+.cat-kicker{margin:0 0 .35rem;font:600 .74rem/1.2 "Cinzel",serif;letter-spacing:.22em;text-transform:uppercase;color:#df6267}
+.cat-h2{margin:0;font-family:"UnifrakturMaguntia","Cinzel",serif;font-weight:400;font-size:clamp(1.75rem,3.6vw,2.45rem);line-height:1.1;color:#f5ebd9;letter-spacing:.02em}
+.cat-sub{margin:.45rem 0 0;max-width:46rem;font:1rem/1.45 "EB Garamond",Garamond,serif;color:rgba(235,222,202,.84)}
+.cat-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.34rem .75rem;border:1px solid rgba(214,85,90,.55);background:rgba(104,14,19,.8);color:#f6ebd8;font:600 .72rem/1 "Cinzel",serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.cat-off-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem}
+.cat-card{display:flex;flex-direction:column;border:1px solid rgba(203,182,141,.26);background:linear-gradient(180deg,rgba(22,11,10,.96),rgba(10,5,6,.98));transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.cat-card:hover{transform:translateY(-2px);border-color:rgba(218,88,92,.72);box-shadow:0 12px 28px rgba(0,0,0,.68)}
+.cat-cover-link{display:block;position:relative;aspect-ratio:1/1;overflow:hidden;background:#0a0506}
+.cat-cover-link img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.cat-card:hover .cat-cover-link img{transform:scale(1.03)}
+.cat-pill{position:absolute;top:.5rem;left:.5rem;padding:.2rem .48rem;background:rgba(14,6,7,.88);border:1px solid rgba(214,85,90,.55);color:#f3e5cf;font:600 .64rem/1 "Cinzel",serif;letter-spacing:.12em;text-transform:uppercase}
+.cat-pill-sp{border-color:rgba(128,205,152,.55);color:#cdecd6}
+.cat-card-body{display:flex;flex-direction:column;flex:1;padding:.8rem .85rem .9rem;gap:.32rem}
+.cat-card-title{margin:0;font:600 .98rem/1.25 "Cinzel",serif;letter-spacing:.03em}
+.cat-card-title a{color:#f5ebd9;text-decoration:none}
+.cat-card-title a:hover{color:#e8777b}
+.cat-card-meta{margin:0;font:.88rem/1.3 "EB Garamond",Garamond,serif;color:rgba(230,218,198,.74)}
+.cat-card-actions{margin-top:auto;padding-top:.55rem;display:flex;flex-wrap:wrap;gap:.45rem}
+.cat-btn{display:inline-flex;align-items:center;justify-content:center;padding:.36rem .68rem;border:1px solid rgba(203,182,141,.34);background:rgba(24,13,12,.9);color:#f2e6d2;font:600 .68rem/1 "Cinzel",serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.cat-btn:hover{border-color:#df6267;color:#fff;background:rgba(92,14,19,.88)}
+.cat-btn-sp{border-color:rgba(116,186,138,.45);color:#d7f1df}
+.cat-btn-sp:hover{border-color:#8fd4a4;background:rgba(24,62,38,.85)}
+
+.cat-split-rule{display:flex;align-items:center;gap:1rem;margin:2.35rem 0 1.85rem;color:rgba(203,182,141,.62);font:600 .7rem/1.2 "Cinzel",serif;letter-spacing:.22em;text-transform:uppercase;text-align:center}
+.cat-split-rule::before,.cat-split-rule::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,rgba(180,52,58,.65),rgba(130,124,116,.4),transparent)}
+
+.cat-vault{padding:1.45rem 1.35rem 1.6rem;border:1px solid rgba(146,141,132,.26);background:linear-gradient(180deg,rgba(14,13,15,.94),rgba(8,7,9,.97))}
+.cat-vault .cat-kicker{color:#a8a196}
+.cat-vault .cat-badge{border-color:rgba(154,148,138,.38);background:rgba(26,24,28,.85);color:#cfc8bc}
+.cat-vault-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1rem;margin-bottom:1.1rem}
+.cat-vault-search{flex:1 1 220px;max-width:340px;padding:.5rem .78rem;border:1px solid rgba(154,148,138,.35);background:rgba(7,6,8,.92);color:#e8dfd0;font:.95rem/1.2 "EB Garamond",Garamond,serif}
+.cat-vault-search::placeholder{color:rgba(200,192,180,.52)}
+.cat-vault-count{margin:0;font:.9rem/1.2 "EB Garamond",Garamond,serif;color:rgba(208,200,188,.72)}
+.cat-vault-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.cat-vli{min-width:0}
+.cat-vitem{display:flex;align-items:center;gap:.7rem;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden;padding:.5rem .62rem;border:1px solid rgba(146,141,132,.2);background:rgba(18,16,19,.86);text-decoration:none;color:#dfd6c7;transition:border-color .15s ease,background .15s ease}
+.cat-vitem:hover,.cat-vitem:focus-visible{border-color:rgba(203,182,141,.52);background:rgba(30,24,26,.95);color:#fff}
+.cat-vitem-canon{border-color:rgba(214,85,90,.55);background:linear-gradient(90deg,rgba(78,12,17,.55),rgba(18,14,17,.92))}
+.cat-vitem img{width:44px;height:44px;object-fit:cover;flex:none;border:1px solid rgba(203,182,141,.2)}
+.cat-vinfo{min-width:0;display:flex;flex-direction:column;gap:.12rem}
+.cat-vtitle{font:600 .84rem/1.2 "Cinzel",serif;letter-spacing:.02em;color:#ece3d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-vmeta{font:.82rem/1.2 "EB Garamond",Garamond,serif;color:rgba(200,192,180,.68)}
+.cat-vault:not(.is-expanded):not(.is-filtering) .cat-vli-extra{display:none}
+.cat-vault-more{margin-top:1.1rem;text-align:center}
+.cat-vault-btn{appearance:none;cursor:pointer;padding:.58rem 1.25rem;border:1px solid rgba(168,160,148,.42);background:rgba(22,20,24,.92);color:#e6dccb;font:600 .74rem/1 "Cinzel",serif;letter-spacing:.14em;text-transform:uppercase}
+.cat-vault-btn:hover,.cat-vault-btn:focus-visible{border-color:#d6555a;color:#fff;background:rgba(68,12,16,.88)}
+
+@media (max-width:980px){
+  .cat-off-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-vault-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .pb-catalog{padding:1.4rem .85rem 2rem}
+  .cat-official,.cat-vault{padding:1.1rem .9rem 1.25rem}
+  .cat-off-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .cat-card-body{padding:.62rem .65rem .7rem}
+  .cat-card-title{font-size:.86rem}
+  .cat-vault-grid{grid-template-columns:minmax(0,1fr)}
+  .pb-deck{padding:.9rem .85rem}
+  .pb-deck-picks{grid-template-columns:1fr 1fr}
+}
