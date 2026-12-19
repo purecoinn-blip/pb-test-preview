@@ -4653,3 +4653,29 @@ html body:not([data-page="home"]):not([data-page="images"]):not([data-page="404"
   .pb-deck{padding:.9rem .85rem}
   .pb-deck-picks{grid-template-columns:1fr 1fr}
 }
+
+/* "A Note at the Threshold" — sealed privacy & house micro-letter */
+html.tn-open{overflow:hidden}
+.tn-overlay{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:1.15rem;opacity:0;transition:opacity .22s ease}
+.tn-overlay.is-visible{opacity:1}
+.tn-overlay[hidden]{display:none}
+.tn-backdrop{position:absolute;inset:0;background:rgba(4,2,3,.82);backdrop-filter:blur(4px)}
+.tn-card{position:relative;z-index:1;width:min(100%,470px);padding:1.75rem 1.65rem 1.45rem;background:linear-gradient(180deg,#16080b 0%,#0b0506 100%);border:1px solid rgba(188,28,35,.68);box-shadow:0 26px 76px rgba(0,0,0,.86),inset 0 0 0 1px rgba(228,196,122,.24);text-align:center}
+.tn-seal{display:flex;justify-content:center;margin-bottom:.65rem}
+.tn-seal .seal{width:26px;height:26px}
+.tn-kicker{margin:0 0 .35rem;font-family:"Fell SC",serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#e5c57c}
+.tn-title{margin:0;font-family:"Unifraktur","Fell SC",serif;font-size:clamp(1.65rem,5vw,2.15rem);font-weight:400;line-height:1.12;color:#f6eee0}
+.tn-rule{height:1px;width:66%;margin:1rem auto 1.1rem;background:linear-gradient(90deg,transparent,rgba(228,196,122,.56),transparent)}
+.tn-body{margin:0 0 1.35rem;font-family:"Garamond",Georgia,serif;font-size:1.05rem;line-height:1.62;color:#efe5d4;text-align:left}
+.tn-actions{display:flex;justify-content:center;margin-bottom:.85rem}
+.tn-btn{width:100%;padding:.82rem 1.25rem;background:linear-gradient(180deg,#8c141c,#530a0f);color:#fff7e8;border:1px solid rgba(235,200,118,.72);font-family:"Fell SC",serif;font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .16s ease,border-color .16s ease}
+.tn-btn:hover{background:linear-gradient(180deg,#aa1a24,#6b0d14);border-color:#f8dfa0}
+.tn-foot{margin:0;font-family:"Garamond",Georgia,serif;font-size:.82rem;color:rgba(228,196,122,.72);letter-spacing:.04em}
+/* Album page Lyrics & Dead Tongues callout */
+.alb-lyrics-cta{margin:1.35rem 0 0;padding:.95rem 1.15rem;background:linear-gradient(180deg,rgba(24,9,11,.92),rgba(12,6,7,.94));border:1px solid rgba(179,25,31,.52);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.85rem}
+.alb-lyrics-cta p{margin:0;font-family:"Garamond",Georgia,serif;font-size:1rem;color:#efe5d2}
+.alb-lyrics-cta strong{color:#f0d28b;font-weight:600}
+.alb-lyrics-btn{display:inline-flex;align-items:center;padding:.52rem .95rem;background:rgba(126,18,24,.92);color:#fff6e6;border:1px solid rgba(228,196,122,.55);font-family:"Fell SC",serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.alb-lyrics-btn:hover{background:rgba(156,22,30,.98);color:#fff}
+@media (max-width:480px){.tn-card{padding:1.35rem 1.15rem 1.2rem}.tn-body{font-size:.99rem;line-height:1.55}}
+@media (min-width:960px){.site-header .nav{gap:.48rem}.site-header .nav a{padding-inline:.35rem}.site-header.is-scrolled .nav{padding-right:7.4rem}}

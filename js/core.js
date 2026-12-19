@@ -5,8 +5,9 @@ import { isSealCode } from './seal-code.js';
 import { startSmoke } from './smoke.js';
 import { startEmbers } from './embers.js';
 import { drawSigils, inkSigil } from './sigil.js';
+import { initThresholdNote } from './threshold-note.js';
 
-const CONTROLLERS = { home: './home.js', albums: './albums.js', gallery: './gallery.js', images: './gallery.js', about: './library.js', volumes: './volumes.js?v=lm9' };
+const CONTROLLERS = { home: './home.js', albums: './albums.js', gallery: './gallery.js', images: './gallery.js', about: './library.js', volumes: './volumes.js?v=lm9', lyrics: './lyrics.js' };
 const doc = document.documentElement;
 if (reduceMotion) doc.classList.add('calm');
 if (hasWebGL()) doc.classList.add('has-webgl-support');
@@ -613,3 +614,6 @@ seatBack(); noteTrail(); setTimeout(seatBack, 400);
   bind();
   document.addEventListener('click', () => setTimeout(bind, 0));
 })();
+
+// First-visit sealed micro-letter (no cookies, localStorage dismissal, footer re-open)
+initThresholdNote();

@@ -1,0 +1,138 @@
+.v10-room,.v9-layer,.d2-dust{position:fixed!important;inset:0;pointer-events:none;z-index:-2}
+body[data-page="lyrics"] main{position:relative;z-index:20;opacity:1!important;visibility:visible!important}
+body[data-page="lyrics"] .fx-candles{display:none!important}
+/* Porcelain Ballerina — Lyrics & Dead Tongues Room (css/page-lyrics.css) */
+body[data-page="lyrics"] .lyr-head{padding:5.5rem 0 2rem;text-align:center}
+body[data-page="lyrics"] .lyr-head .kicker{letter-spacing:.26em;text-transform:uppercase;font-size:.76rem;color:var(--gold-hi,#e4c47a);margin:0 0 .5rem}
+body[data-page="lyrics"] .lyr-head h1{font-family:"Unifraktur","Fell SC",serif;font-size:clamp(2.2rem,5.4vw,3.8rem);font-weight:400;margin:0 0 .7rem;color:var(--bone,#ede4d3);line-height:1.08}
+body[data-page="lyrics"] .lyr-lead{max-width:44rem;margin:0 auto 1.6rem;font-family:"Garamond",Georgia,serif;font-size:1.12rem;line-height:1.55;color:rgba(237,228,211,.84)}
+
+/* Wall boundary plaque */
+.lyr-plaque{position:relative;max-width:52rem;margin:0 auto 2rem;padding:1.45rem 1.7rem;background:linear-gradient(180deg,rgba(20,7,9,.94),rgba(10,5,6,.96));border:1px solid rgba(179,25,31,.62);box-shadow:0 18px 46px rgba(0,0,0,.62),inset 0 0 0 1px rgba(212,175,95,.2)}
+.lyr-plaque-top{display:flex;align-items:center;justify-content:center;gap:.65rem;font-family:"Fell SC",serif;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi,#e4c47a);margin:0 0 .75rem}
+.lyr-plaque-top .seal{width:16px;height:16px;flex:0 0 16px}
+.lyr-plaque-quote{margin:0;font-family:"Garamond",Georgia,serif;font-size:1.08rem;line-height:1.6;color:#f3ead8;font-style:italic}
+.lyr-plaque-reg{margin:.85rem 0 0;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(228,196,122,.78)}
+
+/* Controls: album select, search, language pills */
+.lyr-controls{max-width:1180px;margin:0 auto 1.8rem;padding:1.25rem;background:rgba(12,6,8,.84);border:1px solid rgba(212,175,95,.24);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.lyr-controls-row{display:grid;grid-template-columns:1fr 1fr auto;gap:.8rem;align-items:center;margin-bottom:1rem}
+.lyr-select,.lyr-search{width:100%;padding:.68rem .9rem;background:#0a0607;color:#f0e6d2;border:1px solid rgba(212,175,95,.34);font-family:"Garamond",Georgia,serif;font-size:1rem;border-radius:2px}
+.lyr-select:focus,.lyr-search:focus{outline:2px solid var(--gold-hi,#e4c47a);outline-offset:1px}
+.lyr-reset{padding:.65rem 1rem;background:rgba(122,18,24,.82);color:#f5ead6;border:1px solid rgba(212,175,95,.4);font-family:"Fell SC",serif;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.lyr-reset:hover{background:rgba(155,22,30,.92)}
+.lyr-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.85rem}
+.lyr-pill{padding:.36rem .72rem;background:rgba(18,10,12,.9);color:rgba(237,228,211,.84);border:1px solid rgba(212,175,95,.26);font-family:"Fell SC",serif;font-size:.78rem;letter-spacing:.08em;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.lyr-pill:hover{border-color:rgba(228,196,122,.65);color:#fff}
+.lyr-pill.is-active{background:linear-gradient(180deg,rgba(130,18,24,.95),rgba(78,10,14,.96));border-color:rgba(228,196,122,.72);color:#fff7e6}
+.lyr-pill-n{opacity:.68;font-size:.72rem;margin-left:.2rem}
+.lyr-count{margin:0;font-size:.88rem;color:rgba(228,196,122,.82);letter-spacing:.06em;text-transform:uppercase;font-family:"Fell SC",serif}
+
+/* Track cards grid */
+.lyr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem;padding-bottom:4rem}
+.lyr-card{display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(17,9,11,.94),rgba(10,6,7,.96));border:1px solid rgba(212,175,95,.24);box-shadow:0 14px 36px rgba(0,0,0,.5);padding:1.25rem 1.3rem}
+.lyr-card-head{display:flex;gap:.95rem;align-items:flex-start;margin-bottom:1rem}
+.lyr-cov{flex:0 0 64px;width:64px;height:64px;border:1px solid rgba(212,175,95,.42);overflow:hidden;background:#080405}
+.lyr-cov img{width:100%;height:100%;object-fit:cover}
+.lyr-card-meta{min-width:0;flex:1}
+.lyr-card-alb{margin:0 0 .2rem;font-size:.82rem;color:rgba(228,196,122,.82);letter-spacing:.04em}
+.lyr-card-alb a{color:var(--gold-hi,#e4c47a);text-decoration:none}
+.lyr-card-alb a:hover{text-decoration:underline}
+.lyr-card-title{margin:0 0 .45rem;font-family:"Fell SC","Cinzel Deco",serif;font-size:1.35rem;font-weight:400;line-height:1.18;color:#f5ecdc}
+.lyr-card-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.lyr-tier{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.16rem .48rem;border:1px solid rgba(212,175,95,.36);font-family:"Fell SC",serif}
+.lyr-tier.is-official{background:rgba(128,18,24,.45);color:#f9e6be;border-color:rgba(210,58,64,.62)}
+.lyr-tier.is-vault{background:rgba(36,28,22,.6);color:rgba(232,216,184,.82)}
+.lyr-mini-tag{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;padding:.16rem .44rem;background:rgba(212,175,95,.1);border:1px solid rgba(212,175,95,.28);color:#e7cb88;font-family:"Fell SC",serif}
+
+/* Signature English hook (ONLY 1-2 lines visible by default) */
+.lyr-hook-box{padding:.85rem 1rem;margin-bottom:.95rem;background:rgba(8,4,5,.72);border-left:2px solid #b3191f}
+.lyr-hook-kicker{margin:0 0 .35rem;font-family:"Fell SC",serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(228,196,122,.74)}
+.lyr-hook-line{margin:.2rem 0;font-family:"Garamond",Georgia,serif;font-size:1.08rem;line-height:1.45;color:#f6efe2;font-style:italic}
+
+/* Dead-tongue protective layer (full verified lines) */
+.lyr-dt-box{flex:1;padding:.9rem 1rem;margin-bottom:1.05rem;background:linear-gradient(180deg,rgba(24,11,13,.76),rgba(13,7,8,.84));border:1px solid rgba(179,25,31,.38)}
+.lyr-dt-label{margin:0 0 .65rem;font-family:"Fell SC",serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#e6c67e}
+.lyr-dt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem;max-height:16.5rem;overflow-y:auto;padding-right:.35rem}
+.lyr-dt-item{display:flex;flex-direction:column;gap:.18rem;padding-bottom:.5rem;border-bottom:1px solid rgba(212,175,95,.12)}
+.lyr-dt-item:last-child{border-bottom:0;padding-bottom:0}
+.lyr-lang-tag{align-self:flex-start;font-family:"Fell SC",serif;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:.1rem .4rem;background:rgba(138,18,24,.48);border:1px solid rgba(212,175,95,.34);color:#f3d896}
+.lyr-dt-orig{font-family:"Garamond",Georgia,serif;font-size:1.05rem;line-height:1.4;color:#faf2e3;font-weight:500}
+.lyr-dt-orig[dir="rtl"]{font-size:1.18rem;text-align:right;width:100%}
+.lyr-dt-meaning{font-family:"Garamond",Georgia,serif;font-size:.9rem;line-height:1.35;color:rgba(228,214,190,.72);font-style:italic}
+
+/* Card footer & sealed unlock button */
+.lyr-card-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.85rem;border-top:1px solid rgba(212,175,95,.18)}
+.lyr-unlock-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.62rem 1rem;background:linear-gradient(180deg,rgba(116,15,21,.95),rgba(68,9,13,.96));color:#faf0dc;border:1px solid rgba(228,196,122,.52);font-family:"Fell SC",serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .14s ease,border-color .14s ease,background .14s ease}
+.lyr-unlock-btn:hover{background:linear-gradient(180deg,rgba(148,20,27,.98),rgba(86,12,17,.98));border-color:#f4d891;transform:translateY(-1px)}
+.lyr-lock-dot{width:8px;height:8px;border-radius:50%;background:#d8282f;box-shadow:0 0 8px rgba(216,40,47,.8)}
+.lyr-song-link{font-family:"Fell SC",serif;font-size:.82rem;letter-spacing:.08em;color:var(--gold-hi,#e4c47a);text-decoration:none;white-space:nowrap}
+.lyr-song-link:hover{color:#fff;text-decoration:underline}
+
+.lyr-empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;border:1px solid rgba(212,175,95,.2);background:rgba(12,6,8,.7);color:rgba(237,228,211,.8)}
+
+/* Click-through copyright gate + protected lyric sheet modal */
+html.lyr-modal-open{overflow:hidden}
+.lyr-modal-overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:1.25rem;opacity:0;transition:opacity .2s ease}
+.lyr-modal-overlay.is-visible{opacity:1}
+.lyr-modal-overlay[hidden]{display:none}
+.lyr-modal-backdrop{position:absolute;inset:0;background:rgba(4,2,3,.86);backdrop-filter:blur(4px)}
+
+.lyr-gate-card{position:relative;z-index:1;width:min(100%,520px);padding:1.85rem 1.8rem 1.65rem;background:linear-gradient(180deg,#16080a,#0b0506);border:1px solid rgba(196,32,39,.74);box-shadow:0 28px 80px rgba(0,0,0,.85),inset 0 0 0 1px rgba(228,196,122,.24);text-align:center}
+.lyr-gate-seal{display:flex;justify-content:center;margin-bottom:.7rem}
+.lyr-gate-seal .seal{width:28px;height:28px}
+.lyr-gate-kicker{margin:0 0 .35rem;font-family:"Fell SC",serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#e6c67e}
+.lyr-gate-title{margin:0 0 .25rem;font-family:"Unifraktur","Fell SC",serif;font-size:2rem;font-weight:400;color:#f7efe0}
+.lyr-gate-sub{margin:0;font-family:"Garamond",Georgia,serif;font-size:.98rem;color:rgba(232,218,192,.78)}
+.lyr-gate-rule{height:1px;margin:1.15rem auto;width:72%;background:linear-gradient(90deg,transparent,rgba(228,196,122,.58),transparent)}
+.lyr-gate-statement{margin:0 0 1rem;padding:1rem 1.1rem;background:rgba(7,3,4,.72);border-left:2px solid #b3191f;border-right:2px solid #b3191f;font-family:"Garamond",Georgia,serif;font-size:1.06rem;line-height:1.58;color:#f5ecdc;font-style:italic;text-align:left}
+.lyr-gate-reg{margin:0 0 1.35rem;font-size:.8rem;letter-spacing:.06em;color:rgba(228,196,122,.82)}
+.lyr-gate-actions{display:flex;flex-direction:column;gap:.65rem}
+.lyr-btn-primary{width:100%;padding:.85rem 1.2rem;background:linear-gradient(180deg,#8a141b,#520a0f);color:#fff6e6;border:1px solid rgba(235,200,118,.72);font-family:"Fell SC",serif;font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.lyr-btn-primary:hover{background:linear-gradient(180deg,#a61922,#680d14)}
+.lyr-btn-ghost{padding:.65rem 1rem;background:transparent;color:rgba(237,228,211,.8);border:1px solid rgba(212,175,95,.32);font-family:"Fell SC",serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.lyr-btn-ghost:hover{color:#fff;border-color:rgba(228,196,122,.7)}
+
+/* Protected Revealed Sheet */
+.ls-sheet{position:relative;z-index:1;width:min(100%,680px);max-height:88vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#15080a,#0a0506);border:1px solid rgba(212,175,95,.46);box-shadow:0 30px 90px rgba(0,0,0,.9),inset 0 0 0 1px rgba(179,25,31,.4);overflow:hidden;user-select:none;-webkit-user-select:none;-moz-user-select:none;-webkit-touch-callout:none}
+.ls-watermark{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.085;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Ctext x='18' y='92' fill='%23e4c47a' font-family='Georgia,serif' font-size='14' letter-spacing='3' transform='rotate(-18 160 80)'%3E%C2%A9 PORCELAIN BALLERINA%3C/text%3E%3C/svg%3E");background-repeat:repeat}
+.ls-head{position:relative;z-index:1;border-bottom:1px solid rgba(212,175,95,.26);background:rgba(10,4,5,.92)}
+.ls-stamp-bar{display:flex;justify-content:space-between;gap:.75rem;padding:.45rem 1.25rem;background:rgba(122,16,22,.56);border-bottom:1px solid rgba(212,175,95,.22);font-family:"Fell SC",serif;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#f4da9c}
+.ls-head-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem}
+.ls-kicker{margin:0 0 .2rem;font-family:"Fell SC",serif;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(228,196,122,.82)}
+.ls-title{margin:0;font-family:"Unifraktur","Fell SC",serif;font-size:1.85rem;font-weight:400;color:#f8f0e2}
+.ls-close{width:38px;height:38px;flex:0 0 38px;background:rgba(24,10,12,.9);color:#f3e6cf;border:1px solid rgba(212,175,95,.38);font-size:1.5rem;line-height:1;cursor:pointer}
+.ls-close:hover{border-color:#f4da9c;color:#fff}
+.ls-body{position:relative;z-index:1;flex:1;overflow-y:auto;padding:1.35rem 1.5rem;user-select:none;-webkit-user-select:none;-moz-user-select:none}
+.ls-sec{margin:1.35rem 0 .45rem;font-family:"Fell SC",serif;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#e6c67e;border-bottom:1px solid rgba(212,175,95,.16);padding-bottom:.25rem}
+.ls-sec:first-child{margin-top:0}
+.ls-line{margin:.28rem 0;font-family:"Garamond",Georgia,serif;font-size:1.08rem;line-height:1.55;color:#f1e8d8}
+.ls-line-dt{display:flex;flex-direction:column;gap:.16rem;margin:.55rem 0;padding:.55rem .8rem;background:rgba(130,18,24,.18);border-left:2px solid rgba(228,196,122,.55)}
+.ls-lang-pill{align-self:flex-start;font-family:"Fell SC",serif;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#f2d68e}
+.ls-orig{font-weight:500;color:#fff8ea}
+.ls-orig[dir="rtl"]{text-align:right;width:100%;font-size:1.2rem}
+.ls-meaning{font-size:.92rem;color:rgba(228,214,190,.74);font-style:italic}
+.ls-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.25rem;background:rgba(10,4,5,.94);border-top:1px solid rgba(212,175,95,.24);font-size:.78rem;color:rgba(228,196,122,.8)}
+.ls-foot p{margin:0}
+
+/* Album page link band */
+.alb-lyrics-cta{margin:1.5rem 0 0;padding:1rem 1.2rem;background:linear-gradient(180deg,rgba(24,9,11,.9),rgba(12,6,7,.92));border:1px solid rgba(179,25,31,.52);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem}
+.alb-lyrics-cta p{margin:0;font-family:"Garamond",Georgia,serif;font-size:1rem;color:#efe5d2}
+.alb-lyrics-cta strong{color:#f0d28b;font-weight:600}
+.alb-lyrics-btn{display:inline-flex;align-items:center;padding:.55rem 1rem;background:rgba(126,18,24,.92);color:#fff6e6;border:1px solid rgba(228,196,122,.55);font-family:"Fell SC",serif;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.alb-lyrics-btn:hover{background:rgba(156,22,30,.98);color:#fff}
+
+@media (max-width: 860px){
+  .lyr-controls-row{grid-template-columns:1fr}
+  .lyr-grid{grid-template-columns:1fr}
+}
+@media (max-width: 560px){
+  body[data-page="lyrics"] .lyr-head{padding:4.6rem 0 1.4rem}
+  .lyr-plaque{padding:1.15rem 1rem}
+  .lyr-card{padding:1rem}
+  .lyr-card-foot{flex-direction:column;align-items:stretch}
+  .lyr-unlock-btn{justify-content:center}
+  .lyr-gate-card{padding:1.35rem 1.15rem}
+  .ls-stamp-bar{flex-direction:column;gap:.2rem;text-align:center}
+  .ls-foot{flex-direction:column;text-align:center}
+}
