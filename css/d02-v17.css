@@ -2,4 +2,94 @@
 /* bigger tap area for small inline footer links on phones, with no change to layout */
 @media (max-width:700px){html body .site-footer p a{padding:.55rem .2rem;margin:-.55rem -.2rem}}
 /* margin note under a page title: keep it clear of the title's blood drips on phones/tablets */
-@media (max-width:1199px){html body .d2-margin.aside{margin-top:2.1rem}}
+@media (max-width:1199px){html body .d2-margin.aside{margin-top:3.4rem}}
+
+/* Night review fixes (2026-12-19) */
+/* 3a. About left-edge glitch: prevent -webkit-background-clip:text on .title-fraktur wrapper when .bt renders the letters */
+html body .lib-h.title-fraktur,
+html body .title-fraktur:has(> .bt){
+  background:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+}
+
+/* 3b. About bottom idle line: clearly readable on mobile and desktop without crowding the scroll hint */
+html body .d2-idle-line{
+  color:#e8e0d4!important;
+  text-shadow:0 1px 10px #000,0 0 4px #000,0 0 18px rgba(0,0,0,.95)!important;
+  white-space:normal;
+  text-align:center;
+  max-width:92vw;
+  line-height:1.35;
+}
+html body .d2-idle-line.on{opacity:.88!important}
+@media (max-width:700px){
+  html body .d2-idle-line{
+    bottom:calc(var(--rp-h,0px) + 4.4rem)!important;
+    font-size:.98rem!important;
+  }
+}
+
+/* 4. Mobile blood drips: keep drips bloody but shorter on phones so they never cover subtitles or lead text */
+@media (max-width:900px){
+  html body h1 .bt .drip,
+  html body .lib-h .bt .drip{
+    max-height:36px!important;
+  }
+  html body .page-head h1,
+  html body .album-hero h1,
+  html body .song-hero h1{
+    margin-bottom:1.15rem!important;
+  }
+  html body .d2-margin.aside{
+    margin-top:3.2rem!important;
+  }
+  html body .page-head .lead,
+  html body .page-head p:not(.kicker):not(.d2-margin){
+    margin-top:1.4rem!important;
+  }
+  html body .ar-title{
+    margin-bottom:1.4rem!important;
+  }
+  html body .ar-title .ar-drip{
+    max-height:.32em!important;
+  }
+  html body .ar-lead{
+    margin-top:1.25rem!important;
+  }
+  html body .song-meta,
+  html body .song-from,
+  html body .album-meta{
+    margin-top:1.1rem!important;
+  }
+}
+
+/* 5. Desktop background vertical seam: .fx-candle::after belongs only to the fullscreen div.fx-candle, not the 60vw i.fx-c1/fx-c2 glows */
+html body i.fx-candle::after,
+html body .fx-c1::after,
+html body .fx-c2::after{
+  display:none!important;
+}
+html body .fx-c1,
+html body .fx-c2{
+  width:70vw!important;
+  height:90vh!important;
+  background-repeat:no-repeat!important;
+}
+html body .fx-c2{
+  left:auto!important;
+  right:-24vw!important;
+}
+html body .fx-smoke{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)!important;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)!important;
+}
+html body .d2-idle-line{
+  padding:.35rem .85rem;
+  border-radius:999px;
+  background:rgba(6,3,4,.62);
+}
+
+/* No skulls anywhere on the site (2026-12-19) */
+html body .site-footer::before{background-image:url(../images/ritual/seal-blood.webp)!important;mix-blend-mode:screen!important}
+html body .orn .orn-emb,html body .dr-emblem i,html body .wc-skull,html body .relic-skull-daggers{display:none!important;background-image:none!important}

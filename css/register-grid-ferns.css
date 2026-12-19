@@ -38,7 +38,7 @@ html body #mk-grid .mk-fig .lg-path span{text-shadow:0 1px 3px rgba(0,0,0,.9)}
 /* Sigils and the Circle: the faint engraved circles get a little more light */
 html body #mk-grid .mk-fig img[src*="register-ferns/sigil"]{filter:brightness(1.35) contrast(1.08) drop-shadow(0 0 8px rgba(214,196,160,.22))!important}
 
-/* SOL-198 (2026-12-18): the six Marks & Plates cards Reven approved (preview-v2). The small Salt card's
+/* SOL-198 (2026-12-18): the six Marks & Plates cards approved (preview-v2). The small Salt card's
    alchemical sign lost its stroke and showed as a solid black disc beside the salt; the approved
    picture has no disc, so it is hidden on that small grid card only (the opened Salt card is unchanged). */
 html body #mk-grid .mk-card[data-mk-card="2"] .sy-saltsign{display:none!important}
