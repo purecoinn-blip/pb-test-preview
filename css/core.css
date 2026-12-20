@@ -4677,6 +4677,8 @@ html.tn-open{overflow:hidden}
 .alb-lyrics-cta strong{color:#f0d28b;font-weight:600}
 .alb-lyrics-btn{display:inline-flex;align-items:center;padding:.52rem .95rem;background:rgba(126,18,24,.92);color:#fff6e6;border:1px solid rgba(228,196,122,.55);font-family:"Fell SC",serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .alb-lyrics-btn:hover{background:rgba(156,22,30,.98);color:#fff}
+.tn-inline{padding:2.2rem 0 .4rem}
+.tn-card-inline{width:min(100%,680px);margin:0 auto}
 @media (max-width:480px){.tn-card{padding:1.35rem 1.15rem 1.2rem}.tn-body{font-size:.99rem;line-height:1.55}}
 @media (min-width:960px){.site-header .nav{gap:.48rem}.site-header .nav a{padding-inline:.35rem}.site-header.is-scrolled .nav{padding-right:7.4rem}}
 
