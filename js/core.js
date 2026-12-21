@@ -1,11 +1,11 @@
 // Porcelain Ballerina — core: atmosphere layers, sound toggle, ink reveals, tilt, seamless page transitions.
-import { reduceMotion, coarse, hasWebGL, ROOT } from './env.js';
+import { reduceMotion, coarse, lite, hasWebGL, ROOT } from './env.js';
 import { sound } from './audio.js';
 import { isSealCode } from './seal-code.js';
-import { startSmoke } from './smoke.js';
-import { startEmbers } from './embers.js';
+import { startSmoke } from './smoke.js?v=m20261221';
+import { startEmbers } from './embers.js?v=m20261221';
 import { drawSigils, inkSigil } from './sigil.js';
-import { initThresholdNote } from './threshold-note.js';
+import { initThresholdNote } from './threshold-note.js?v=m20261221';
 
 const CONTROLLERS = { home: './home.js', albums: './albums.js', gallery: './gallery.js', images: './gallery.js', about: './library.js', volumes: './volumes.js?v=lm9', lyrics: './lyrics.js' };
 const doc = document.documentElement;
@@ -31,7 +31,7 @@ document.body.appendChild(veil);
 const candle = document.createElement('div'); candle.className = 'fx-candle'; candle.setAttribute('aria-hidden', 'true');
 document.body.appendChild(candle);
 function inkDefs() {
-  if (document.getElementById('pbInkDefs')) return;
+  if (lite || document.getElementById('pbInkDefs')) return;
   const d = document.createElement('div'); d.id = 'pbInkDefs'; d.setAttribute('aria-hidden', 'true');
   d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
   d.innerHTML = '<svg width="0" height="0"><filter id="pbInk" x="-5%" y="-10%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>'
@@ -196,7 +196,7 @@ function caseFile(root) {
   sc.innerHTML = side === 'l' ? 'Not meant for the living &middot; <b>do not copy</b> &middot; close this page' : 'Locked record PB-0777 &middot; <b>if found, burn</b> &middot; it is watching';
   document.body.appendChild(sc);
 });
-if (!reduceMotion) {
+if (!reduceMotion && !lite) {
   const flick = () => { setTimeout(() => { doc.classList.add('flick'); setTimeout(() => { doc.classList.remove('flick'); setTimeout(() => { doc.classList.add('flick'); setTimeout(() => doc.classList.remove('flick'), 70); }, 90); }, 110); flick(); }, 11000 + Math.random() * 14000); };
   flick();
   const glitch = () => { setTimeout(() => { const ts = [...document.querySelectorAll('#swap .title-fraktur, #swap .section-title')].filter((t) => { const r = t.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); const t = ts[Math.floor(Math.random() * ts.length)]; if (t) { t.classList.remove('glitch'); void t.offsetWidth; t.classList.add('glitch'); } glitch(); }, 9000 + Math.random() * 16000); };
@@ -204,7 +204,7 @@ if (!reduceMotion) {
 }
 const mark = document.createElement('div'); mark.className = 'ma-mark'; mark.setAttribute('aria-hidden', 'true'); mark.textContent = 'M.A';
 document.body.appendChild(mark);
-{
+if (!lite && !coarse) {
   const st = { x: innerWidth * 0.5, y: innerHeight * 0.7, tx: innerWidth * 0.5, ty: innerHeight * 0.7, f: 1 };
   addEventListener('pointermove', (e) => { st.tx = e.clientX; st.ty = e.clientY; }, { passive: true });
   let n1 = 0, n2 = 0;
@@ -294,7 +294,7 @@ svgDefs.setAttribute('width', '0'); svgDefs.setAttribute('height', '0'); svgDefs
 svgDefs.style.position = 'absolute';
 document.body.appendChild(svgDefs);
 function inkBleed(el) {
-  if (reduceMotion) { el.classList.remove('ink-pre'); return; }
+  if (reduceMotion || lite) { el.classList.add('ink-on'); el.classList.remove('ink-pre'); return; }
   const id = 'ink' + (++filterId);
   svgDefs.insertAdjacentHTML('beforeend', `<filter id="${id}" x="-20%" y="-40%" width="140%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.022 0.06" numOctaves="3" seed="${filterId}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="60" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="3"/></filter>`);
   const f = svgDefs.querySelector('#' + id);

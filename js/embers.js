@@ -1,7 +1,7 @@
 // Drifting embers (2D canvas, additive). Off in reduced motion.
 import { reduceMotion, lite, pointer, loop, dpr } from './env.js';
 export function startEmbers() {
-  if (reduceMotion) return null;
+  if (reduceMotion || lite) return null;
   const c = document.createElement('canvas'); c.id = 'fx-embers'; c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
   const ctx = c.getContext('2d');

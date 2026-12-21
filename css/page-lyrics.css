@@ -1,4 +1,4 @@
-.v10-room,.v9-layer,.d2-dust{position:fixed!important;inset:0;pointer-events:none;z-index:-2}
+.v10-room,.v9-layer,.d2-dust{position:fixed!important;inset:0;height:100vh!important;max-height:100vh!important;overflow:hidden!important;pointer-events:none;z-index:-2}
 body[data-page="lyrics"] main{position:relative;z-index:20;opacity:1!important;visibility:visible!important}
 body[data-page="lyrics"] .fx-candles{display:none!important}
 /* Porcelain Ballerina — Lyrics & Dead Tongues Room (css/page-lyrics.css) */

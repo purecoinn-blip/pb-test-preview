@@ -4691,3 +4691,14 @@ html.tn-open{overflow:hidden}
 .origin-note-h{font-family:"Cinzel","Fell SC",serif;font-size:1.25rem;letter-spacing:.06em;color:#f4ead8;margin:0 0 .85rem}
 .origin-note p{font-family:"EB Garamond","Garamond",Georgia,serif;font-size:1.08rem;line-height:1.72;color:rgba(236,226,210,.9);margin:0 0 .75rem}
 .origin-note p:last-child{margin-bottom:0}
+
+/* mobile-ios-perf-fix-20261221 */
+.tn-overlay{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.tn-card{max-height:calc(100dvh - 2.3rem);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tn-btn{touch-action:manipulation}
+@media (max-width:900px),(hover:none) and (pointer:coarse){
+  .bt,h2.title-fraktur .bt,.section-title .bt,.next-title,.lib-page.is-written,.reveal,.tr-voice.is-out,.lib-page i{filter:none!important}
+  .tn-backdrop,.ss-backdrop,.lyr-modal-backdrop,.mk-modal-back,.room-hint,.ritual-path ol,.sound-toggle,.intro-skip{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .d2-inside,.d2-dust,.fx-candle,#fx-embers,#fx-smoke{display:none!important}
+  .v10-room,.v9-layer{max-height:100vh!important;overflow:hidden!important}
+}

@@ -1,7 +1,7 @@
 // Porcelain Ballerina service worker. Build 1796843175.
 // Pages and data: network first (always the newest build when online), cache only as an offline fallback.
 // Versioned files (?v=1796843175): cache first. Every new build gets a new cache; old caches are deleted.
-const BUILD = '1796843175';
+const BUILD = '20261221m1';
 const CACHE = 'pb-' + BUILD;
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {

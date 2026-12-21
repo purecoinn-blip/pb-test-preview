@@ -37,6 +37,7 @@ void main(){
 }`;
 
 export function startSmoke() {
+  if (lite) return null;
   const canvas = document.createElement('canvas'); canvas.id = 'fx-smoke'; canvas.setAttribute('aria-hidden', 'true');
   document.body.prepend(canvas);
   const gl = canvas.getContext('webgl', { premultipliedAlpha: false, alpha: true, antialias: false, powerPreference: 'low-power' });

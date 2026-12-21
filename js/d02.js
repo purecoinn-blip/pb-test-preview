@@ -2,6 +2,7 @@
 // Nothing is sent anywhere. The only stored value is a visit counter (localStorage 'pb-d2-visits') for rare small changes.
 // Her "closeness" lives in memory only and resets on reload (and on the front page when the visitor returns to the top).
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LITE = matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches;
 const root = document.documentElement;
 const page = document.body.dataset.page || (location.pathname.endsWith('/') || /index\.html$/.test(location.pathname) ? 'home' : '');
 const isHome = page === 'home' || !!document.querySelector('.hero .hero-copy h1.title-fraktur');
@@ -13,8 +14,10 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---- frame: rings you stand inside, vignette, dust ---- */
-el('div', 'd2-inside', document.body).setAttribute('aria-hidden', 'true');
-el('div', 'd2-inside blood', document.body).setAttribute('aria-hidden', 'true');
+if (!LITE) {
+  el('div', 'd2-inside', document.body).setAttribute('aria-hidden', 'true');
+  el('div', 'd2-inside blood', document.body).setAttribute('aria-hidden', 'true');
+}
 el('div', 'd2-vig').setAttribute('aria-hidden', 'true');
 const idleLine = el('div', 'd2-idle-line'); idleLine.setAttribute('aria-hidden', 'true');
 
@@ -37,7 +40,7 @@ const setShadow = () => {
 
 /* ---- scroll: rings turn with you; speed tells her to slip away ---- */
 let sy = scrollY, vel = 0, lastSy = scrollY, lastT = performance.now();
-addEventListener('scroll', () => {
+if (!LITE) addEventListener('scroll', () => {
   const t = performance.now(), d = scrollY - lastSy; vel = Math.abs(d) / Math.max(16, t - lastT) * 1000; lastSy = scrollY; lastT = t; lastAct = t;
   pbV('--scrollr', (scrollY / 40).toFixed(2));
 }, { passive: true });
@@ -49,7 +52,7 @@ if (visits > 1 && visits % 3 === 0) {
 }
 
 /* ---- dust that drifts away from the hand ---- */
-if (!RM) {
+if (!RM && !LITE) {
   const cv = el('canvas', 'd2-dust'); cv.setAttribute('aria-hidden', 'true'); const cx = cv.getContext('2d');
   let W, H; const fit = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; fit(); addEventListener('resize', fit);
   const motes = Array.from({ length: innerWidth < 700 ? 22 : 44 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(.5, 1.6), vx: rnd(-.00004, .00004), vy: rnd(-.00006, .00002), a: rnd(.12, .4) }));
@@ -76,7 +79,7 @@ let idleShown = false;
 root.style.setProperty('--d-fl', '.8'); root.style.setProperty('--idle', '0'); root.style.setProperty('--shx', '0px'); root.style.setProperty('--shy', '0px');   // set once: fallback for anything not listed in PB_VT
 const loop = () => {
   const t = performance.now() / 1000;
-  if (!RM) {
+  if (!RM && !LITE) {
     const fl = .8 + Math.sin(t * 1.7) * .05 + Math.sin(t * 4.3 + 1) * .03 + Math.sin(t * 9.1) * .015 - (Math.sin(t * .23) > .93 ? .18 : 0);
     flNow = fl; pbV('--d-fl', fl.toFixed(3));
     const idle = Math.min(1, Math.max(0, (performance.now() - lastAct - 6000) / 20000));
@@ -87,7 +90,7 @@ const loop = () => {
   }
   requestAnimationFrame(loop);
 };
-requestAnimationFrame(loop);
+if (!RM && !LITE) requestAnimationFrame(loop);
 
 /* ================= her: the patient one =================
    tease rhythm: hint → hide → a little clearer → gone, at unlearnable random intervals, each time somewhere else.
@@ -212,7 +215,7 @@ const follow = () => {
   requestAnimationFrame(follow);
 };
 
-if (RM) {   // still house: one very faint figure in one place (deeper down on the front page), no movement
+if (RM || LITE) {   // still house: one very faint figure in one place (deeper down on the front page), no movement
   const st = STATIONS.find((s) => s.id === 'mid'); place(st); cur = st;
   watch.style.setProperty('--wy', (innerHeight * st.y - watch.offsetHeight) + 'px');
   const show = () => setOp(watch, homeDeepEnough() && !homeGone() ? .06 : 0, 0); if (isHome) addEventListener('pagehide', () => SS.set('homegone', true)); show(); addEventListener('scroll', show, { passive: true });
@@ -232,7 +235,7 @@ if (foot && !document.querySelector('.d2-foot')) {
 
 /* ---- under the door: a passing shadow of feet cuts the light now and then ---- */
 const glow = document.querySelector('.ud-glow');
-if (glow && !RM) {
+if (glow && !RM && !LITE) {
   // the glow is a screen-blended layer, so the shadow lives beside it in the scene, cut across the gap and the fan of light
   const f = document.createElement('i'); f.className = 'd2-feet'; f.setAttribute('aria-hidden', 'true'); glow.after(f);
   const fit = () => { const P = glow.parentElement.getBoundingClientRect(), L = (glow.querySelector('.ud-glow-line') || glow).getBoundingClientRect(), Fn = (glow.querySelector('.ud-glow-fan') || glow).getBoundingClientRect();

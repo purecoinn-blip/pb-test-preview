@@ -71,6 +71,12 @@ export function closeThresholdNote(persist = true) {
 }
 
 export function initThresholdNote() {
+  if (!window.__pbThresholdNavClean) {
+    window.__pbThresholdNavClean = true;
+    document.addEventListener('pb:page', () => {
+      if (!modalEl || modalEl.hidden) document.documentElement.classList.remove('tn-open');
+    });
+  }
   // Delegated footer trigger (works across SPA #swap transitions too)
   if (!window.__pbThresholdBound) {
     window.__pbThresholdBound = true;
