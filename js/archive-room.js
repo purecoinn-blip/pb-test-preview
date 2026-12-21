@@ -147,7 +147,7 @@ function makeBook(b, i) {
   st.setProperty('--f', 'brightness(' + (.78 + rnd() * .26).toFixed(2) + ') saturate(' + (.8 + rnd() * .3).toFixed(2) + ')');
   if (!opens && rnd() < .14) btn.classList.add('out');
   btn.dataset.i = i;
-  btn.setAttribute('aria-label', opens ? b.t + ' — take the book down and open it' : b.t);
+  btn.setAttribute('aria-label', opens ? b.t + 'take the book down and open it' : b.t);
   btn.innerHTML = '<span class="ar-skin" aria-hidden="true"></span><span class="ar-light" aria-hidden="true"></span><span class="ar-num" aria-hidden="true">' + ROMAN(i + 1) + '</span><span class="ar-ttl" aria-hidden="true"><span>' + esc(b.t) + '</span></span>';
   if (opens) { const s = el('span', 'ar-wax'); s.style.setProperty('--r', ((rnd() * 30 - 15) | 0) + 'deg'); btn.append(s); btn.append(el('span', 'ar-cord')); }
   if (opens) btn.addEventListener('click', () => openBook(i, btn));
@@ -230,7 +230,7 @@ function openBook(i, btn) {
     m.querySelector('.ar-msmeta').textContent = b.k.length + (b.k.length === 1 ? ' song' : ' songs') + ', bound and waxed shut';
     m.querySelector('.ar-pr').classList.toggle('long', b.k.length > 15);
     const ol = m.querySelector('.ar-songs'); ol.className = 'ar-songs' + cls + (b.k.join('').length / b.k.length > 17 ? ' wide' : ''); ol.innerHTML = b.k.map(t => '<li>' + esc(t) + '</li>').join('');
-    m.querySelector('.ar-note').innerHTML = esc(NOTES[i % NOTES.length]) + '<small>— B.</small>';
+    m.querySelector('.ar-note').innerHTML = esc(NOTES[i % NOTES.length]) + '<small>, B.</small>';
     m.querySelector('.ar-go').href = 'albums/' + b.s + '.html';
     const pm = m.querySelector('[data-mark="page"]'); pm.hidden = b.s !== 'read-by-the-dead'; if (found.has('page')) pm.classList.add('found');
     m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; document.body.classList.add('ar-reading');

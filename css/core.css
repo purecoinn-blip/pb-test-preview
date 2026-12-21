@@ -3432,7 +3432,7 @@ body.nav-open{overscroll-behavior:none}}
 @media (max-width:900px),(hover:none) and (pointer:coarse){.wel-seal-sheen{-webkit-mask-image:url(../images/ritual/seal-blood-sm.webp);mask-image:url(../images/ritual/seal-blood-sm.webp)}}
 .warn-line{margin:2.4rem auto 1.6rem!important;text-align:center;font:italic .82rem/1.4 "Garamond",Georgia,serif;letter-spacing:.04em}
 .warn-line a{color:#7c776e!important;text-decoration:none!important;opacity:.85;transition:color .3s,opacity .3s}
-.warn-line .wl-t::before,.warn-line .wl-t::after{content:"\2014";margin:0 .55em}
+.warn-line .wl-t::before,.warn-line .wl-t::after{content:"";margin:0 .55em}
 .warn-line .wl-k{display:block;font:normal .62rem/1.6 var(--f-sc,serif);letter-spacing:.24em;text-transform:uppercase;margin-bottom:.15rem}
 .warn-line a:hover,.warn-line a:focus-visible{color:#9c9890!important;opacity:1}
 .bk-k{margin:0;font:.68rem/1.6 var(--f-sc,serif);letter-spacing:.26em;text-transform:uppercase}

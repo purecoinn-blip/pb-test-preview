@@ -62,7 +62,7 @@ function bind(room) {
     v.stage.classList.remove('turn-next', 'turn-prev');
     if (dir && !RM()) { void v.stage.offsetWidth; v.stage.classList.add(dir > 0 ? 'turn-next' : 'turn-prev'); }
     const last = Math.min(v.i + s, n);
-    v.el.querySelector('[data-lm-count]').textContent = (last > v.i + 1 ? (v.i + 1) + '–' + last : String(v.i + 1)) + ' of ' + n;
+    v.el.querySelector('[data-lm-count]').textContent = (last > v.i + 1 ? (v.i + 1) + '' + last : String(v.i + 1)) + ' of ' + n;
     v.el.querySelector('[data-lm-prev]').disabled = v.i === 0;
     v.el.querySelector('[data-lm-next]').disabled = v.i + s >= n;
     const key = (v.leaves[v.i].dataset.keys || '').split(' ')[0];

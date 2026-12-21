@@ -5,7 +5,7 @@ import { LETTERS } from './letters-data.js?v=v28';
 import { flame } from './flame.js';   // draft: living candle
 
 const KEY = 'pb-under-the-door';
-const SIGN = LETTERS.sign || '— Ballerina';
+const SIGN = LETTERS.sign || 'Ballerina';
 
 const ids = () => LETTERS.letters.map((l) => l.id);
 const byId = (id) => LETTERS.letters.find((l) => l.id === id);
@@ -415,7 +415,7 @@ function init() {
       if (!share || typeof navigator.share !== 'function') return;
       try {
         await navigator.share({
-          title: 'Under the Door — Porcelain Ballerina',
+          title: 'Under the Door, Porcelain Ballerina',
           text: 'A letter from Ballerina, slipped under the door.',
           url: share.dataset.url
         });

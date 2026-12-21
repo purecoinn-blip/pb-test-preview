@@ -1,6 +1,6 @@
 export const LETTERS = {
   "title": "Under the Door",
-  "sign": "— Ballerina",
+  "sign": "Ballerina",
   "letters": [
     {
       "id": "01",

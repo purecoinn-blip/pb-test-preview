@@ -118,7 +118,7 @@ function peek() {
   d.className = 'v13-note';
   d.setAttribute('aria-label', 'A note left behind');
   d.innerHTML = '<div class="v13-note-sheet"><p class="v13-note-date"></p><p class="v13-note-body"></p>'
-    + '<p class="v13-note-sign">— Ballerina</p>'
+    + '<p class="v13-note-sign">, Ballerina</p>'
     + '<button type="button" class="v13-note-x" aria-label="Put the note back">Put it back</button><span class="v13-note-wax" aria-hidden="true"></span></div>';
   document.body.append(b, d);
   requestAnimationFrame(() => setTimeout(() => b.classList.add('is-in'), reduce() ? 0 : 900));

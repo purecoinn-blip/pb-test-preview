@@ -188,7 +188,7 @@ function caseFile(root) {
   if (!host || host.querySelector('.case-file')) return;
   const w = (n) => `<span class="redact" style="width:${n}em"></span>`;
   const el = document.createElement('p'); el.className = 'case-file'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<span>Leaf ${FOLIO[page] || '—'}</span><span>The wrong side</span>`; /* draft-02: dossier, redaction bars and stamp removed */
+  el.innerHTML = `<span>Leaf ${FOLIO[page] || ', '}</span><span>The wrong side</span>`; /* draft-02: dossier, redaction bars and stamp removed */
   host.insertBefore(el, host.firstChild);
 }
 ['l'].forEach((side) => {   // v42d: the right-hand scratch is gone; it ran down into the right corners' skulls

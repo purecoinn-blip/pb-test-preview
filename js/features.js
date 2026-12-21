@@ -256,7 +256,7 @@ function fullMoonNote(root, m) {
   const el = document.createElement('p'); el.className = 'fm-note' + (full ? ' is-full' : '');
   if (full) {
     const line = FM_LINES[((n % FM_LINES.length) + FM_LINES.length) % FM_LINES.length];
-    el.innerHTML = `<span class="fm-k">Full moon</span><span class="fm-line">&ldquo;${esc(line)}&rdquo;</span><span class="fm-sig">&mdash; Ballerina</span>`;
+    el.innerHTML = `<span class="fm-k">Full moon</span><span class="fm-line">&ldquo;${esc(line)}&rdquo;</span><span class="fm-sig">, Ballerina</span>`;
   } else {
     return; // v42b: between full moons nothing is shown, the moon mark keeps only phase and percent
   }
@@ -293,7 +293,7 @@ const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload =
 // ---------- the Mirror: the lyric card is gone (nothing to download); songs and albums lead to the scrying mirror instead ----------
 function mirrorLink(root) {
   const body = $('.ly-body', root); if (!body || $('.mirror-door', root)) return;
-  const song = ($('.ly-title', root)?.textContent || document.title.split(' — ')[0]).trim(); const album = ($('.ly-alb', root)?.textContent || '').trim();
+  const song = ($('.ly-title', root)?.textContent || document.title.split('')[0]).trim(); const album = ($('.ly-alb', root)?.textContent || '').trim();
   const anchor = $('.song-codex .wrap', root); if (!anchor) return;
   const a = document.createElement('p'); a.className = 'mirror-door';
   const u = new URL('mirror.html', ROOT); u.searchParams.set('album', album); u.searchParams.set('song', song);
