@@ -301,7 +301,7 @@ if (isHome) {
   const alt = document.createElement('div'); alt.className = 'd4-altar'; alt.setAttribute('aria-hidden', 'true'); document.body.prepend(alt);
   const put = (c, x, y, w, h, extra = '') => { const i = document.createElement('i'); i.className = c; i.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}`; alt.append(i); };
   const lay = () => {
-    alt.innerHTML = ''; const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight; alt.style.height = H + 'px';
+    alt.innerHTML = ''; alt.style.height = '0px'; const ft0 = document.querySelector('.site-footer'); const W = document.documentElement.clientWidth, H = Math.min(document.documentElement.scrollHeight, ft0 ? Math.round(ft0.getBoundingClientRect().bottom + scrollY) : document.documentElement.scrollHeight); alt.style.height = H + 'px';
     const top = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top + scrollY : 0; };
     const n = W < 700, u = n ? .55 : 1;
     [['.doors', .18], ['.d2-hooks', .5], ['.home-pair', .82], ['.graveyard', .3], ['.next-step', .5]].forEach(([s, fx], k) => {
@@ -347,7 +347,7 @@ if (isHome) {
     put6('v6-floor', cx - w * .95, base - h * .06, w * 1.9, h * .2);
   };
   const lay6 = () => {
-    room.innerHTML = ''; const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight; room.style.height = H + 'px';
+    room.innerHTML = ''; room.style.height = '0px'; const ft6 = document.querySelector('.site-footer'); const W = document.documentElement.clientWidth, H = Math.min(document.documentElement.scrollHeight, ft6 ? Math.round(ft6.getBoundingClientRect().bottom + scrollY) : document.documentElement.scrollHeight); room.style.height = H + 'px';
     const n = W < 700;
     const gaps = [
       [bottomOf('.hero'), topOf('.doors .divider')],
@@ -488,8 +488,9 @@ if (!isHome && !document.body.classList.contains('sealed') && document.querySele
   let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const lay10 = () => {
     seed = 11; frames();
-    const W = document.documentElement.clientWidth, n = W < 700; room.innerHTML = ''; L9.innerHTML = '';
-    const H = document.documentElement.scrollHeight; room.style.height = L9.style.height = H + 'px';
+    const W = document.documentElement.clientWidth, n = W < 700; room.innerHTML = ''; L9.innerHTML = ''; room.style.height = L9.style.height = '0px';
+    const ftEnd = document.querySelector('.site-footer');
+    const H = Math.min(document.documentElement.scrollHeight, ftEnd ? Math.round(ftEnd.getBoundingClientRect().bottom + scrollY) : document.documentElement.scrollHeight); room.style.height = L9.style.height = H + 'px';
     const hdr = document.querySelector('.site-header'), ft = document.querySelector('.site-footer');
     const yTop = hdr ? hdr.getBoundingClientRect().bottom + scrollY + 30 : 120, yFt = ft ? ft.getBoundingClientRect().top + scrollY : H;
     const put = (host, cls, img, x, y, w, h, extra = '') => { const i = document.createElement('i'); i.className = cls; i.style.cssText = `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;${img ? `background-image:url(${IM}${img});` : ''}${extra}`; host.append(i); };

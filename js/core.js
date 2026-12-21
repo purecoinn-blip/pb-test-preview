@@ -2,10 +2,10 @@
 import { reduceMotion, coarse, lite, hasWebGL, ROOT } from './env.js';
 import { sound } from './audio.js';
 import { isSealCode } from './seal-code.js';
-import { startSmoke } from './smoke.js?v=m20261221';
-import { startEmbers } from './embers.js?v=m20261221';
+import { startSmoke } from './smoke.js?v=m20261221b';
+import { startEmbers } from './embers.js?v=m20261221b';
 import { drawSigils, inkSigil } from './sigil.js';
-import { initThresholdNote } from './threshold-note.js?v=m20261221';
+import { initThresholdNote } from './threshold-note.js?v=m20261221b';
 
 const CONTROLLERS = { home: './home.js', albums: './albums.js', gallery: './gallery.js', images: './gallery.js', about: './library.js', volumes: './volumes.js?v=lm9', lyrics: './lyrics.js' };
 const doc = document.documentElement;
@@ -428,7 +428,7 @@ async function initPage(first) {
 // ---------- seamless navigation (keeps the sound alive between pages) ----------
 let navigating = false;
 function internal(a) {
-  if (!a || a.target === '_blank' || a.hasAttribute('download')) return null;
+  if (lite || !a || a.target === '_blank' || a.hasAttribute('download')) return null;
   const href = a.getAttribute('href'); if (!href || href.startsWith('#')) return null;
   const url = new URL(href, location.href);
   if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return null;
