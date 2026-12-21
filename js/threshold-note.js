@@ -21,11 +21,11 @@ function buildModal() {
       <p class="tn-kicker">House Notice &middot; Porcelain Ballerina</p>
       <h2 class="tn-title" id="tn-title">A Note at the Threshold</h2>
       <div class="tn-rule" aria-hidden="true"></div>
-      <p class="tn-body">This is the house of Porcelain Ballerina &mdash; the music, the archive, and the words behind it. We do not use advertising cookies, we do not track who you are or where you come from, and we will never collect or sell your information to anyone. The only number kept here is a quiet, anonymous count of how many footsteps cross the page &mdash; nothing about you, nothing more. External players like Suno or Spotify only connect to their own services when you choose to play or open them. Follow the house rules, listen freely, and leave no trace behind.</p>
+      <p class="tn-body">This house holds the music, the archive, and the words of Porcelain Ballerina. No cookies are set here and no personal record is kept &mdash; only a quiet, anonymous count of visits across the threshold. Suno and Spotify connect only when you choose to play or follow a link. Step inside, listen freely, and leave no trace.</p>
       <div class="tn-actions">
         <button type="button" class="tn-btn" data-tn-close>Enter the house</button>
       </div>
-      <p class="tn-foot">No cookies &middot; No tracking &middot; Re-open anytime via House Notice in the footer</p>
+      <p class="tn-foot">No cookies &middot; Anonymous visit count only &middot; Re-open anytime via House Notice in the footer</p>
     </article>
   `;
   document.body.appendChild(wrap);

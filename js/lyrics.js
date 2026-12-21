@@ -4,7 +4,7 @@
 import { LYRICS_ARCHIVE } from './lyrics-data.js';
 import { ROOT } from './env.js';
 
-const BOUNDARY_TEXT = "Every line in this room is registered to Porcelain Ballerina. Follow the house rules and nothing touches you. Cross the seal and take what isn't yours, and whatever you carry out of this house is your own choosing \u2014 you crossed the line, not us.";
+const BOUNDARY_TEXT = "Every line in this room belongs to Porcelain Ballerina. Read them here, leave them where they lie, and carry nothing out of the house that was not given.";
 
 const esc = (s) => String(s || '')
   .replace(/&/g, '&amp;')
@@ -118,7 +118,7 @@ export function init(arg) {
         <p class="lyr-gate-sub">From <em>${esc(track.albumTitle)}</em> &middot; Full English Lyric Sheet (Sealed)</p>
         <div class="lyr-gate-rule" aria-hidden="true"></div>
         <blockquote class="lyr-gate-statement">${esc(BOUNDARY_TEXT)}</blockquote>
-        <p class="lyr-gate-reg">&copy; Porcelain Ballerina. All rights reserved. Registered works &mdash; no unauthorized copying, scraping, or reproduction.</p>
+        <p class="lyr-gate-reg">&copy; Porcelain Ballerina &middot; Original lyrics, for reading inside this room only.</p>
         <div class="lyr-gate-actions">
           <button type="button" class="lyr-btn-primary" data-lyr-confirm>I respect the seal &mdash; open the sheet</button>
           <button type="button" class="lyr-btn-ghost" data-lyr-close>Return to the wall</button>
@@ -156,8 +156,8 @@ export function init(arg) {
         <div class="ls-watermark" aria-hidden="true"></div>
         <header class="ls-head">
           <div class="ls-stamp-bar">
-            <span>&copy; Porcelain Ballerina &middot; All Rights Reserved</span>
-            <span>Registered Original Work</span>
+            <span>&copy; Porcelain Ballerina</span>
+            <span>Original Lyric Sheet</span>
           </div>
           <div class="ls-head-row">
             <div>
@@ -171,7 +171,7 @@ export function init(arg) {
           ${rowsHtml}
         </div>
         <footer class="ls-foot">
-          <p>&copy; Porcelain Ballerina &middot; Registered work. Selection and copying are disabled on this sheet.</p>
+          <p>&copy; Porcelain Ballerina &middot; For reading inside this house.</p>
           <button type="button" class="lyr-btn-ghost" data-lyr-close>Re-seal sheet</button>
         </footer>
       </article>
