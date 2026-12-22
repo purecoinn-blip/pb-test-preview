@@ -339,7 +339,7 @@ svg.sigil,.fx-veil svg{display:none!important}
 .divider-label:not(.divider-label-r){display:none}
 .hero-dread{background:radial-gradient(ellipse 78% 80% at 50% 44%,transparent 0,rgba(0,0,0,.10) 52%,rgba(0,0,0,.42) 86%,rgba(0,0,0,.6) 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0,transparent 20%,transparent 62%,rgba(30,6,8,.55) 86%,rgba(30,6,8,0) 100%)!important}
 .candles,.candles-l,.candles-r{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 54%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 54%,#000 52%,transparent 100%)}
-body .site-footer::before,.orn .orn-emb,.dr-emblem i{background-image:url(../images/d02/skull-clean-640.webp)!important}
+body .site-footer::before,.orn .orn-emb,.dr-emblem i{background-image:url(../images/polish/emblem-640-black.webp)!important}
 .v9-layer{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:hidden}
 .v9{position:absolute;display:block;background-repeat:no-repeat;background-position:center;background-size:100% 100%}
 .v9.col.r{transform:scaleX(-1)}

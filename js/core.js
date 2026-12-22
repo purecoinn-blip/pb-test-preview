@@ -7,7 +7,7 @@ import { startEmbers } from './embers.js?v=m20261221b';
 import { drawSigils, inkSigil } from './sigil.js';
 import { initThresholdNote } from './threshold-note.js?v=m20261221b';
 
-const CONTROLLERS = { home: './home.js', albums: './albums.js', gallery: './gallery.js', images: './gallery.js', about: './library.js', volumes: './volumes.js?v=lm9', lyrics: './lyrics.js' };
+const CONTROLLERS = { home: './home.js', albums: './albums.js', gallery: './gallery.js', images: './gallery.js', about: './library.js', volumes: './volumes.js?v=p20261222', lyrics: './lyrics.js' };
 const doc = document.documentElement;
 if (reduceMotion) doc.classList.add('calm');
 if (hasWebGL()) doc.classList.add('has-webgl-support');

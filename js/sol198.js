@@ -2,7 +2,7 @@
    and the scroll-reveal letter. Decoration only. Test site only. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var M = 'images/tarot/motifs/';
+  var M = 'images/polish/';
   // [motif, side ('l'|'r'), top as fraction of page height, width px, opacity, rotation deg, desktop only]
   var home = [
     ['moon', 'l', 0.035, 120, .42, -8, true],

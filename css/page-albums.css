@@ -208,16 +208,16 @@ html body .bk > .bk-chains{z-index:5!important;filter:drop-shadow(0 1.5px 1.2px 
 @media (max-width:760px){html body .v10-stack{margin-bottom:10px}}
 @media (max-width:760px){html body .case-m > .shelf:nth-child(7) > .v7-pool{background-image:url(../images/albums-shelf/decay-v9/pool-m-a-decima.png)}
 html body .case-m > .shelf:nth-child(8) > .v7-pool{background-image:url(../images/albums-shelf/decay-v9/pool-m-b-bar37.png)}}
-html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base{filter:none!important;background:url("../images/fx/tarot-eyes-ferns.jpg") center top/cover no-repeat!important;background-blend-mode:normal!important}
+html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base{filter:none!important;background:url("../images/polish/wall.jpg") center top/cover no-repeat!important;background-blend-mode:normal!important}
 @media (min-width:901px){html body .fx-base, html body[data-page] .fx-base{background-size:1440px auto!important;background-repeat:repeat!important}}
 html body .v10-room,html body .d4-altar{background-image:none!important;opacity:0!important}
 html body #fx-smoke{display:none}
 html body .as-head{background:none}
-html body .as-case{background:linear-gradient(rgba(12,2,4,.30),rgba(10,2,3,.38)),url("../images/fx/tarot-eyes-ferns.jpg") center top/1440px auto repeat!important;box-shadow:inset 0 0 0 1px rgba(120,80,50,.18)}
+html body .as-case{background:linear-gradient(rgba(12,2,4,.30),rgba(10,2,3,.38)),url("../images/polish/wall.jpg") center top/1440px auto repeat!important;box-shadow:inset 0 0 0 1px rgba(120,80,50,.18)}
 html body .shelf > .v6-shade{background:none}
 html body .shelf::before{background:none}
 html,body{background:transparent!important}
-html body .case-top,html body .case-base{background:linear-gradient(rgba(12,2,4,.25),rgba(12,2,4,.25)),url("../images/fx/tarot-eyes-ferns.jpg") center/1440px auto repeat;filter:none;box-shadow:0 2px 0 rgba(150,100,60,.35),0 -1px 0 rgba(150,100,60,.25)}
+html body .case-top,html body .case-base{background:linear-gradient(rgba(12,2,4,.25),rgba(12,2,4,.25)),url("../images/polish/wall.jpg") center/1440px auto repeat;filter:none;box-shadow:0 2px 0 rgba(150,100,60,.35),0 -1px 0 rgba(150,100,60,.25)}
 html body .case-base{box-shadow:0 -2px 0 rgba(150,100,60,.35)}
-html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base, html body[data-page="archive-room"] .fx-base, html body[data-page="archive-room"].v10 .fx-base{background-image:url("../images/fx/tarot-eyes-ferns-fit.jpg")!important;background-size:340% auto!important;background-position:30% 18%!important;background-repeat:no-repeat!important;background-blend-mode:normal!important}
+html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base, html body[data-page="archive-room"] .fx-base, html body[data-page="archive-room"].v10 .fx-base{background-image:url("../images/polish/wall-fit.jpg")!important;background-size:340% auto!important;background-position:30% 18%!important;background-repeat:no-repeat!important;background-blend-mode:normal!important}
 @media (min-width:901px){html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base, html body[data-page="archive-room"] .fx-base{background-size:2470px auto!important;background-repeat:repeat!important;background-position:30% 18%!important}}

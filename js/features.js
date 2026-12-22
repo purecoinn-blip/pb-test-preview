@@ -147,10 +147,11 @@ function numbers(root) {
       else { const tot = [...clean].reduce((a, c) => a + D.table[c], 0); const steps = []; const ex = reduce(tot, steps); html += card('Expression', ex, `${clean.length} letters, valued and added: ${tot}${tot !== ex ? ' &rarr; ' + ex : ''}.`); }
     }
     if (html) rite('numbers');
-    out.innerHTML = html; out.classList.remove('is-drawn'); void out.offsetWidth; out.classList.add('is-drawn');
+    out.innerHTML = html; dial(); out.classList.remove('is-drawn'); void out.offsetWidth; out.classList.add('is-drawn');
     out.firstElementChild?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
   });
-  form.addEventListener('reset', () => { out.innerHTML = ''; err.hidden = true; });
+  const dial = () => { const hit = new Set([...out.querySelectorAll('.nc-n')].map((x) => String(parseInt(x.textContent, 10)))); room.querySelectorAll('.num-dial i').forEach((x) => x.classList.toggle('on', hit.has(x.dataset.n))); };
+  form.addEventListener('reset', () => { out.innerHTML = ''; err.hidden = true; dial(); });
 }
 
 

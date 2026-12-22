@@ -1041,8 +1041,8 @@ h2.title-fraktur .bt,.section-title .bt{color:#aaa69f;-webkit-text-stroke:.3px #
 .brand{font-size:1.3rem!important}
 .track-title{font-family:var(--f-hand)!important;font-weight:400!important}
 .grimoire .diary-entry>p:not(.diary-date):first-of-type::first-letter,.grimoire .diary-entry p:nth-of-type(2)::first-letter,.crack-under-copy .lead::first-letter,.about-section .lead::first-letter{font-family:var(--f-init)!important}
-.fx-base{background:radial-gradient(ellipse at 50% 110%,rgba(90,8,8,.42) 0%,transparent 55%),linear-gradient(rgba(2,1,1,.5),rgba(2,1,1,.66)),url(../images/death/pattern.jpg) center/620px repeat,url(../images/ritual/occult-bg.jpg) center/900px repeat;background-blend-mode:normal,normal,screen,normal}
-.fx-corner{position:fixed;background:url(../images/death/corner-v37.webp) center/contain no-repeat;pointer-events:none}
+.fx-base{background:radial-gradient(ellipse at 50% 110%,rgba(90,8,8,.42) 0%,transparent 55%),linear-gradient(rgba(2,1,1,.5),rgba(2,1,1,.66)),url(../images/polish/pattern.jpg) center/620px repeat,url(../images/ritual/occult-bg.jpg) center/900px repeat;background-blend-mode:normal,normal,screen,normal}
+.fx-corner{position:fixed;background:url(../images/polish/corner-420.webp) center/contain no-repeat;pointer-events:none}
 .fx-corner-tl{left:6px;top:64px}
 .fx-corner-tr{right:6px;top:64px;transform:scaleX(-1)}
 .fx-corner-bl{left:6px;bottom:6px;transform:scaleY(-1)}
@@ -1130,7 +1130,7 @@ h2.title-fraktur .bt,.section-title .bt,.next-title{color:#b0aca6!important;-web
 .illum::first-letter{font-size:3em!important}}
 .viz-empty{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(1rem,2.5vw,2rem)}
 .plate-empty{margin:0}
-.plate-empty .frame{position:relative;aspect-ratio:4/5;display:grid;place-items:center;align-content:center;gap:.6rem;background:radial-gradient(ellipse at 50% 45%,rgba(60,14,10,.55),rgba(8,4,4,.95) 70%),url(../images/death/pattern.jpg) center/420px;border:1px solid rgba(139,134,124,.35);box-shadow:inset 0 0 0 6px rgba(0,0,0,.6),inset 0 0 0 7px rgba(139,134,124,.18),inset 0 0 60px #000,0 18px 40px rgba(0,0,0,.6)}
+.plate-empty .frame{position:relative;aspect-ratio:4/5;display:grid;place-items:center;align-content:center;gap:.6rem;background:radial-gradient(ellipse at 50% 45%,rgba(60,14,10,.55),rgba(8,4,4,.95) 70%),url(../images/polish/pattern.jpg) center/420px;border:1px solid rgba(139,134,124,.35);box-shadow:inset 0 0 0 6px rgba(0,0,0,.6),inset 0 0 0 7px rgba(139,134,124,.18),inset 0 0 60px #000,0 18px 40px rgba(0,0,0,.6)}
 .pe-seal{width:58px;height:58px;background:url(../images/death/ouroboros.webp?v=v27) center/contain no-repeat;opacity:.55;filter:sepia(.4)}
 .pe-num{font-family:var(--f-hand);font-size:2rem;color:#948f86;opacity:.8}
 .pe-t{font-family:var(--f-sc);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;color:#a29e96}
@@ -2463,7 +2463,7 @@ img[src*="images/hall/"],img[src*="images/albums/"],img[src*="images/etchings/"]
 .site-header .brand{gap:.5rem}}
 .fx-edge{position:fixed;pointer-events:none}
 body.ms-reading .fx-edge{transition:opacity .8s}
-.fx-symbol{position:fixed;left:50%;top:54%;width:min(118vmin,1180px);aspect-ratio:1;translate:-50% -50%;z-index:-3;pointer-events:none;background:url(../images/fx/sigil-bg.webp) center/contain no-repeat;mix-blend-mode:screen;animation:symTurn 600s linear infinite}
+.fx-symbol{position:fixed;left:50%;top:54%;width:min(118vmin,1180px);aspect-ratio:1;translate:-50% -50%;z-index:-3;pointer-events:none;background:url(../images/polish/sigil-bg.webp) center/contain no-repeat;mix-blend-mode:screen;animation:symTurn 600s linear infinite}
 @keyframes symTurn{to{rotate:360deg}}
 body.ms-reading .fx-symbol{opacity:.1;transition:opacity .8s}
 @media (max-width:900px){.fx-edge{left:26vw;right:26vw;height:22px;opacity:.18}
@@ -2520,7 +2520,7 @@ body,.prose,p,li{font-feature-settings:"kern","liga","dlig"}
 .prose p::first-line{font-variant:small-caps;letter-spacing:.03em}
 .bt .h-ghost{-webkit-text-fill-color:rgba(160,14,14,.3);color:rgba(160,14,14,.3);filter:blur(3px);animation:none;transform:translate(.02em,.05em)}
 .hero h1,.hero h1 *{text-shadow:none!important}
-.fx-corner{background-image:url(../images/death/corner-rich-v37.webp);mix-blend-mode:normal;filter:drop-shadow(0 0 10px rgba(0,0,0,.6))}
+.fx-corner{background-image:url(../images/polish/corner-tl.webp);mix-blend-mode:normal;filter:drop-shadow(0 0 10px rgba(0,0,0,.6))}
 .fx-corner-tl,.fx-corner-tr{top:58px}
 .fx-corner-bl,.fx-corner-br{bottom:0}
 .fx-corner-tl,.fx-corner-bl{left:0}
@@ -3114,22 +3114,22 @@ body.ms-reading .fx-frieze{opacity:0!important}
 .pa-emblem img{width:clamp(72px,7vw,96px);height:auto;opacity:.78;filter:sepia(.35) saturate(.85) brightness(.92) drop-shadow(0 0 6px rgba(146,141,132,.22)) drop-shadow(0 3px 5px rgba(0,0,0,.85));mix-blend-mode:normal;user-select:none;-webkit-user-drag:none}
 @media (max-width:699px){.pa-emblem img{width:72px}}
 .relic-skull-daggers{mix-blend-mode:normal}
-.site-footer::before{background:url(../images/archive/emblem-v4-240.png) center/contain no-repeat;width:120px;height:120px;opacity:.8;filter:sepia(.3) saturate(.85) drop-shadow(0 0 8px rgba(146,141,132,.18)) drop-shadow(0 4px 10px rgba(0,0,0,.9))}
-.wc-skull{background:url(../images/archive/emblem-v4-640.webp) center/contain no-repeat;width:min(22vw,260px)}
-.dr-emblem i{background:url(../images/archive/emblem-v4-120.png) center/contain no-repeat!important;width:64px!important;height:64px!important;opacity:.75!important;filter:sepia(.35) saturate(.85) drop-shadow(0 0 5px rgba(146,141,132,.2)) drop-shadow(0 2px 4px rgba(0,0,0,.85))!important}
+.site-footer::before{background:url(../images/polish/emblem-240.png) center/contain no-repeat;width:120px;height:120px;opacity:.8;filter:sepia(.3) saturate(.85) drop-shadow(0 0 8px rgba(146,141,132,.18)) drop-shadow(0 4px 10px rgba(0,0,0,.9))}
+.wc-skull{background:url(../images/polish/emblem-640.webp) center/contain no-repeat;width:min(22vw,260px)}
+.dr-emblem i{background:url(../images/polish/emblem-120.png) center/contain no-repeat!important;width:64px!important;height:64px!important;opacity:.75!important;filter:sepia(.35) saturate(.85) drop-shadow(0 0 5px rgba(146,141,132,.2)) drop-shadow(0 2px 4px rgba(0,0,0,.85))!important}
 @media (max-width:700px){.dr-emblem i{width:48px!important;height:48px!important}}
-.orn .orn-emb{display:block;width:30px;height:30px;background:url(../images/archive/emblem-v4-120.png) center/contain no-repeat;opacity:.85;filter:sepia(.4) drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.orn .orn-emb{display:block;width:30px;height:30px;background:url(../images/polish/emblem-120.png) center/contain no-repeat;opacity:.85;filter:sepia(.4) drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 .door-sym-skull .dz-base.dz-emblem{filter:sepia(.25) brightness(.95) drop-shadow(0 0 14px rgba(150,20,14,.45)) drop-shadow(0 6px 12px rgba(0,0,0,.85))!important;width:min(70%,290px)!important}
 .door-sym-skull .dz-glow.dz-emblem{width:min(70%,290px)!important;opacity:.16}
 @media (max-width:900px){.door-sym-skull .dz-emblem{width:min(66%,270px)}}
 .fx-corner{transform:none}
-.fx-corner-tl{background-image:url(../images/death/corner-rich-v43-tl.webp);background-position:0 0}
-.fx-corner-tr{background-image:url(../images/death/corner-rich-v43-tr.webp);background-position:100% 0}
-.fx-corner-bl{background-image:url(../images/death/corner-rich-v43-bl.webp);background-position:0 100%}
-.fx-corner-br{background-image:url(../images/death/corner-rich-v43-br.webp);background-position:100% 100%}
+.fx-corner-tl{background-image:url(../images/polish/corner-tl.webp);background-position:0 0}
+.fx-corner-tr{background-image:url(../images/polish/corner-tr.webp);background-position:100% 0}
+.fx-corner-bl{background-image:url(../images/polish/corner-bl.webp);background-position:0 100%}
+.fx-corner-br{background-image:url(../images/polish/corner-br.webp);background-position:100% 100%}
 .fx-corner::after{content:none}
-.relic-corner{background-image:url(../images/death/corner-v39.webp)}
-.relic-skull-daggers{background-image:url(../images/death/emblem-relic-v39.webp);filter:none}
+.relic-corner{background-image:url(../images/polish/corner-420.webp)}
+.relic-skull-daggers{background-image:url(../images/polish/emblem-300.webp);filter:none}
 .mr-frame{background-image:url(../images/mirror/frame-no-skull.webp)}
 .wc-skull-r{transform:rotate(12deg)}
 .pl-no-open{display:block;margin:0 0 .45rem;font-family:"Grenze Gotisch",serif;font-size:1.15rem;color:#5a1a14}
@@ -3212,10 +3212,10 @@ body:not([data-page="about"]):not([data-page="home"]) .page-head .kicker:first-c
 html.rp-away .ritual-path{opacity:0;pointer-events:none;transform:translateY(14px)}
 html.rp-away .ma-mark{opacity:0;pointer-events:none}
 body[data-page="about"] .lib-hint{bottom:calc(12vh + 64px)}}
-@media (max-width:900px){.fx-corner-tl{background-image:url(../images/death/corner-rich-v43-tl-sm.webp)}
-.fx-corner-tr{background-image:url(../images/death/corner-rich-v43-tr-sm.webp)}
-.fx-corner-bl{background-image:url(../images/death/corner-rich-v43-bl-sm.webp)}
-.fx-corner-br{background-image:url(../images/death/corner-rich-v43-br-sm.webp)}}
+@media (max-width:900px){.fx-corner-tl{background-image:url(../images/polish/corner-tl-sm.webp)}
+.fx-corner-tr{background-image:url(../images/polish/corner-tr-sm.webp)}
+.fx-corner-bl{background-image:url(../images/polish/corner-bl-sm.webp)}
+.fx-corner-br{background-image:url(../images/polish/corner-br-sm.webp)}}
 .wel-dread{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 2.6s ease}
 .wel.dread-on .wel-dread{opacity:1}
 .wel.dread-off .wel-dread{opacity:0;transition:opacity .9s ease}
@@ -3596,7 +3596,7 @@ body.ms-reading .ma-mark,body:has(.ms-envelope.is-open) .ma-mark{opacity:0!impor
 @keyframes wgSpark{0%{opacity:0;transform:translate(0,0) scale(1)}10%{opacity:.95}70%{opacity:.5}100%{opacity:0;transform:translate(var(--dx,0px),-34px) scale(.3)}}
 @keyframes wgFlicker{0%,100%{filter:brightness(1)}16%{filter:brightness(1.07)}34%{filter:brightness(.95)}52%{filter:brightness(1.08)}76%{filter:brightness(.97)}}
 @keyframes wgQuillWrite{to{transform:scaleX(1)}}
-@media (max-width:900px),(hover:none) and (pointer:coarse){.fx-base{background:radial-gradient(ellipse at 50% 110%,rgba(90,8,8,.42) 0%,transparent 55%),linear-gradient(rgba(2,1,1,.5),rgba(2,1,1,.66)),url(../images/death/pattern.jpg) center/620px repeat,url(../images/ritual/occult-bg-m.jpg) center/900px repeat}
+@media (max-width:900px),(hover:none) and (pointer:coarse){.fx-base{background:radial-gradient(ellipse at 50% 110%,rgba(90,8,8,.42) 0%,transparent 55%),linear-gradient(rgba(2,1,1,.5),rgba(2,1,1,.66)),url(../images/polish/pattern.jpg) center/620px repeat,url(../images/ritual/occult-bg-m.jpg) center/900px repeat}
 .grimoire{background:url(../images/ritual/parchment-m.jpg) center/cover}
 .candles{background:url(../images/ritual/candles-m.jpg) center bottom/cover}
 .tarot-table{background:radial-gradient(circle at var(--lx,50%) var(--ly,40%),rgba(137,132,122,.12),transparent 50%),linear-gradient(rgba(40,8,10,.55),rgba(10,4,5,.85)),url(../images/ritual/stone-dark-m.jpg) center/600px}
@@ -4095,7 +4095,7 @@ html body .grimoire .diary-entry>p:not(.diary-date):first-of-type::first-letter,
 html body .tarot-why-copy .ms-st{margin-left:0!important;margin-right:0!important}
 .grimoire{padding-bottom:clamp(1.6rem,3vw,2.4rem)!important}
 .pl-page p{font-size:1.12rem!important;line-height:1.55!important}
-body .site-footer::before,.orn .orn-emb,.dr-emblem i,.wc-skull{background-image:url(../images/d02/skull-clean-640a.webp)!important}
+body .site-footer::before,.orn .orn-emb,.dr-emblem i,.wc-skull{background-image:url(../images/polish/emblem-640.webp)!important}
 body .site-footer::before{mix-blend-mode:normal;opacity:.86;filter:sepia(.22) saturate(.9) brightness(.92) drop-shadow(0 0 12px rgba(150,20,26,.5)) drop-shadow(0 6px 10px rgba(0,0,0,.7))!important}
 body .site-footer{margin-top:-120px!important;padding-top:136px!important;border-top:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 60px,#000 136px);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 60px,#000 136px);pointer-events:none}
 body .site-footer *{pointer-events:auto}
@@ -4468,18 +4468,18 @@ html body .song-nav .sn-k,html body .pa-num,html body .ac-rn{color:var(--pb-pink
 html body .track-link:hover .track-title{color:var(--pb-pink-hi)!important}
 html body .warn-line .wl-t::before,html body .warn-line .wl-t::after{color:var(--pb-pink-hi)}
 html body .ar-sealline{color:var(--pb-pink)}
-html body:not([data-page="home"]):not([data-page="images"]):not([data-page="404"]) .site-header{background:linear-gradient(rgba(10,2,3,.55),rgba(10,2,3,.25)),url("../images/fx/tarot-eyes-ferns.jpg") center top/cover no-repeat}
+html body:not([data-page="home"]):not([data-page="images"]):not([data-page="404"]) .site-header{background:linear-gradient(rgba(10,2,3,.55),rgba(10,2,3,.25)),url("../images/polish/wall.jpg") center top/cover no-repeat}
 .op-sym{position:absolute;pointer-events:none;z-index:3;background:none;border:0;box-shadow:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(120,10,14,.35));opacity:.92;height:auto}
 html body[data-page="albums"] .as-head .op-moon{top:150px;left:215px;width:170px}
 html body[data-page="albums"] .as-head .op-sun{top:150px;right:215px;width:160px}
 @media (max-width:900px){html body[data-page="albums"] .as-head .op-moon{left:14px;width:78px}
 html body[data-page="albums"] .as-head .op-sun{right:14px;width:74px}}
-html body[data-page="archive-room"] .fx-base, html body[data-page="archive-room"].v10 .fx-base{filter:none;background:url("../images/fx/tarot-eyes-ferns.jpg") center top/cover no-repeat}
+html body[data-page="archive-room"] .fx-base, html body[data-page="archive-room"].v10 .fx-base{filter:none;background:url("../images/polish/wall.jpg") center top/cover no-repeat}
 html body[data-page="archive-room"] .v10-room,html body[data-page="archive-room"] .d4-altar{background-image:none;opacity:0}
 html body[data-page="archive-room"] #fx-smoke, html body[data-page="archive-room"] .fx-smoke{display:none!important}
 html:has(body[data-page="archive-room"]),body[data-page="archive-room"]{background:transparent}
-html body[data-page="archive-room"] .ar-stacks, html body[data-page="archive-room"] .ar-sealed, html body[data-page="archive-room"] .ar-drawers{background:linear-gradient(rgba(12,2,4,.30),rgba(10,2,3,.38)),url("../images/fx/tarot-eyes-ferns.jpg") center top/1440px auto repeat}
-html body[data-page="archive-room"] .ar-hero{background:linear-gradient(rgba(8,1,2,.45),rgba(8,1,2,.55)),url("../images/fx/tarot-eyes-ferns.jpg") center top/1440px auto repeat}
+html body[data-page="archive-room"] .ar-stacks, html body[data-page="archive-room"] .ar-sealed, html body[data-page="archive-room"] .ar-drawers{background:linear-gradient(rgba(12,2,4,.30),rgba(10,2,3,.38)),url("../images/polish/wall.jpg") center top/1440px auto repeat}
+html body[data-page="archive-room"] .ar-hero{background:linear-gradient(rgba(8,1,2,.45),rgba(8,1,2,.55)),url("../images/polish/wall.jpg") center top/1440px auto repeat}
 html body[data-page="archive-room"] .ar-hero .op-lantern{top:330px;width:120px;opacity:.9}
 html body[data-page="archive-room"] .ar-hero .op-l{left:250px}
 html body[data-page="archive-room"] .ar-hero .op-r{right:250px}
@@ -4492,14 +4492,14 @@ html body[data-page="archive-room"] .ar-drawers .op-sun{top:55px;left:1140px;wid
 html body[data-page="archive-room"] .ar-hero .op-l{left:20px}
 html body[data-page="archive-room"] .ar-hero .op-r{right:20px}
 html body[data-page="archive-room"] .ar-sealed .op-sym, html body[data-page="archive-room"] .ar-drawers .op-sym{display:none}}
-html body[data-page="numbers"] .next-inner{background:linear-gradient(rgba(14,3,5,.42),rgba(10,2,4,.55)),url("../images/fx/tarot-eyes-ferns.jpg") center/1100px auto no-repeat}
+html body[data-page="numbers"] .next-inner{background:linear-gradient(rgba(14,3,5,.42),rgba(10,2,4,.55)),url("../images/polish/wall.jpg") center/1100px auto no-repeat}
 html body[data-page="numbers"] .next-inner .op-sym{opacity:.9}
 html body[data-page="numbers"] .next-inner .op-moon{top:150px;left:40px;width:120px}
 html body[data-page="numbers"] .next-inner .op-sun{top:150px;right:40px;width:112px}
 html body[data-page="numbers"] .next-inner>*:not(.op-sym){position:relative;z-index:4}
-html body[data-page="archive-room"] .fx-base, html body[data-page="archive-room"].v10 .fx-base{background-image:url("../images/fx/tarot-eyes-ferns-fit.jpg");background-size:340% auto;background-position:30% 18%;background-repeat:no-repeat;background-blend-mode:normal}
+html body[data-page="archive-room"] .fx-base, html body[data-page="archive-room"].v10 .fx-base{background-image:url("../images/polish/wall-fit.jpg");background-size:340% auto;background-position:30% 18%;background-repeat:no-repeat;background-blend-mode:normal}
 @media (min-width:901px){html body[data-page="archive-room"] .fx-base{background-size:2470px auto;background-repeat:repeat;background-position:30% 18%}}
-html body:not([data-page="home"]):not([data-page="images"]):not([data-page="404"]) .site-header{background-image:linear-gradient(rgba(10,2,3,.55),rgba(10,2,3,.25)),url("../images/fx/tarot-eyes-ferns-fit.jpg");background-size:auto,340% auto;background-position:0 0,30% 18%;background-repeat:repeat,no-repeat}
+html body:not([data-page="home"]):not([data-page="images"]):not([data-page="404"]) .site-header{background-image:linear-gradient(rgba(10,2,3,.55),rgba(10,2,3,.25)),url("../images/polish/wall-fit.jpg");background-size:auto,340% auto;background-position:0 0,30% 18%;background-repeat:repeat,no-repeat}
 @media (min-width:901px){html body:not([data-page="home"]):not([data-page="images"]):not([data-page="404"]) .site-header{background-size:auto,2470px auto;background-repeat:no-repeat,repeat;background-position:0 0,30% 18%}}
 .bkp{min-height:calc(100svh - 96px);padding:clamp(1rem,2.6vw,2rem) 0 clamp(2.2rem,5vw,3.6rem);overflow:hidden}
 .bkp-dark{background:radial-gradient(ellipse 46% 40% at 56% 44%,rgba(150,70,22,.20),transparent 70%),

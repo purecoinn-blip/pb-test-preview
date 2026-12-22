@@ -165,7 +165,7 @@ function bindMarks(room) {
     tabs.forEach((t) => t.setAttribute('aria-pressed', t.dataset.mkFilter === f ? 'true' : 'false'));
   }
   function fill(i) {
-    const c = cards[i], d = details[i]; if (!c || !d) return;
+    const c = cards[i], d = c && details[c.dataset.mkCard]; if (!c || !d) return;
     cur = i;
     body.innerHTML = '<div class="mk-detail lm-leaf"><div class="lm-ink">' + d.innerHTML + "</div></div>";
     const cat = c.querySelector('.mk-cat'); idx.querySelector('#mk-modal-title').textContent = cat ? cat.textContent : '';
@@ -173,6 +173,7 @@ function bindMarks(room) {
     idx.querySelector('[data-mk-pos]').textContent = (k >= 0 ? k + 1 : i + 1) + ' / ' + (k >= 0 ? vis.length : cards.length);
     idx.querySelector('[data-mk-prev]').disabled = k <= 0;
     idx.querySelector('[data-mk-next]').disabled = k < 0 || k >= vis.length - 1;
+    body.querySelectorAll('img[loading]').forEach((im) => im.removeAttribute('loading'));
     body.scrollTop = 0;
   }
   function openCard(i, push) {

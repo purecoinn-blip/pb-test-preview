@@ -395,7 +395,7 @@ body[data-page="home"] .hero .hero-copy::before{content:"";position:absolute;lef
 .wg-lib[data-lib="closing"] .wg-lib-stage,.wg-lib[data-lib="shut"] .wg-lib-stage{animation:none}}
 .wg-lib.is-dim .wg-hot,.pb-wg.is-lettering .wg-hot{outline:none;visibility:hidden;pointer-events:none}
 .pb-wg .wg-env,.pb-wg .wg-sheet,.pb-wg .wg-label,.pb-wg .wg-cta{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media (max-width:900px),(hover:none) and (pointer:coarse){.fx-base{background:radial-gradient(ellipse at 50% 110%,rgba(90,8,8,.42) 0%,transparent 55%),linear-gradient(rgba(2,1,1,.5),rgba(2,1,1,.66)),url(../images/death/pattern.jpg) center/620px repeat,url(../images/ritual/occult-bg-m.jpg) center/900px repeat!important}
+@media (max-width:900px),(hover:none) and (pointer:coarse){.fx-base{background:radial-gradient(ellipse at 50% 110%,rgba(90,8,8,.42) 0%,transparent 55%),linear-gradient(rgba(2,1,1,.5),rgba(2,1,1,.66)),url(../images/polish/pattern.jpg) center/620px repeat,url(../images/ritual/occult-bg-m.jpg) center/900px repeat!important}
 .grimoire{background:url(../images/ritual/parchment-m.jpg) center/cover}
 .candles{background:url(../images/ritual/candles-m.jpg) center bottom/cover}
 .tarot-table{background:radial-gradient(circle at var(--lx,50%) var(--ly,40%),rgba(224,102,43,.12),transparent 50%),linear-gradient(rgba(40,8,10,.55),rgba(10,4,5,.85)),url(../images/ritual/stone-dark-m.jpg) center/600px}
@@ -461,7 +461,7 @@ body[data-page="home"] .hero .hero-copy::before{content:"";position:absolute;lef
 #morrow-ash .ms-envelope{display:flex;flex-direction:column;align-items:center;min-width:0}
 #morrow-ash .ms-env-stage{position:relative;width:100%;isolation:isolate}
 #morrow-ash .ms-env-circle{position:absolute;left:50%;top:48%;width:124%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0;mix-blend-mode:screen;opacity:.34;-webkit-mask:radial-gradient(circle,#000 56%,transparent 72%);mask:radial-gradient(circle,#000 56%,transparent 72%)}
-#morrow-ash .ms-env-circle i{position:absolute;inset:0;background:url(../images/gate/circle.jpg) center/contain no-repeat;animation:wgTurn 420s linear infinite, wgPulse 7s ease-in-out infinite}
+#morrow-ash .ms-env-circle i{position:absolute;inset:0;background:url(../images/polish/circle.jpg) center/contain no-repeat;animation:wgTurn 420s linear infinite, wgPulse 7s ease-in-out infinite}
 @media (max-width:699px){#morrow-ash .ms-env-circle i{background-image:url(../images/gate/circle-sm.jpg)}}
 #morrow-ash .wg-env{position:relative;z-index:1;width:100%;max-width:none;aspect-ratio:4/3;cursor:default;container-type:inline-size;--u:max(4.6px, 1cqi);margin:0 auto;transform:none}
 #morrow-ash .ms-envelope:first-of-type .wg-env{transform:rotate(-.35deg)}

@@ -80,7 +80,7 @@
 .ud-stage.is-open .ud-paper::after{opacity:1;transition-delay:1.7s}
 .ud-ink{position:relative;z-index:2;box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;opacity:0;transition:opacity .3s ease;filter:url(#udInk)}
 .ud-stage.is-open .ud-ink{opacity:1;transition:opacity .9s ease 1.75s}
-.ud-wm{position:absolute;left:50%;top:56%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-6deg);pointer-events:none;background:url(../images/death/emblem-relic-v39.webp) center/contain no-repeat;opacity:.12;mix-blend-mode:multiply;filter:sepia(1) saturate(.8) contrast(.9)}
+.ud-wm{position:absolute;left:50%;top:56%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-6deg);pointer-events:none;background:url(../images/polish/emblem-300.webp) center/contain no-repeat;opacity:.12;mix-blend-mode:multiply;filter:sepia(1) saturate(.8) contrast(.9)}
 .ud-x{position:absolute;top:6%;right:6.5%;z-index:2;width:2.3rem;height:2.3rem;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:none;cursor:pointer;font:400 1.6rem/1 Georgia,serif;color:#5a2a18;opacity:.55;transition:opacity .25s,background .25s;filter:none}
 .ud-x:hover,.ud-x:focus-visible{opacity:1;background:rgba(90,40,20,.12);outline:none}
 .ud-salute,.ud-body,.ud-ps{font-family:"PB Cedar","PB Quill",cursive}

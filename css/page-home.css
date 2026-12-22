@@ -339,7 +339,7 @@ svg.sigil,.fx-veil svg{display:none!important}
 .divider-label:not(.divider-label-r){display:none}
 .hero-dread{background:radial-gradient(ellipse 78% 80% at 50% 44%,transparent 0,rgba(0,0,0,.10) 52%,rgba(0,0,0,.42) 86%,rgba(0,0,0,.6) 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0,transparent 20%,transparent 62%,rgba(30,6,8,.55) 86%,rgba(30,6,8,0) 100%)!important}
 .candles,.candles-l,.candles-r{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 54%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 54%,#000 52%,transparent 100%)}
-body .site-footer::before,.orn .orn-emb,.dr-emblem i{background-image:url(../images/d02/skull-clean-640.webp)!important}
+body .site-footer::before,.orn .orn-emb,.dr-emblem i{background-image:url(../images/polish/emblem-640-black.webp)!important}
 .v9-layer{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:hidden}
 .v9{position:absolute;display:block;background-repeat:no-repeat;background-position:center;background-size:100% 100%}
 .v9.col.r{transform:scaleX(-1)}
@@ -392,7 +392,7 @@ html body .lm-intro .ud-sign{mix-blend-mode:multiply;text-shadow:0 1px 0 rgba(25
 html body .lm-leaf .lm-h, html body .lm-leaf .lm-lead, html body .lm-leaf .lm-k, html body .lm-leaf--door .ud-salute, html body .lm-leaf--door .ud-body, html body .lm-leaf .ud-sign, html body .lm-leaf--wax .pa-letter .pl-text, html body .lm-leaf--wax .pa-letter .pl-warn{mix-blend-mode:multiply;text-shadow:0 1px 0 rgba(255,240,210,.36),0 -0.5px 0 rgba(30,12,6,.22),0 0 .9px rgba(20,10,6,.45)!important}
 html body[data-page="home"] .fx-base, html body .fx-base{background:radial-gradient(ellipse at 50% 120%,rgba(90,8,8,.30) 0%,transparent 60%),
     linear-gradient(rgba(10,2,4,.42),rgba(8,2,3,.52)),
-    url(../images/fx/tarot-eyes-ferns.jpg) center top/cover no-repeat!important}
+    url(../images/polish/wall.jpg) center top/cover no-repeat!important}
 @media (min-width:901px){html body .fx-base{background-size:auto,auto,1440px auto!important;background-repeat:no-repeat,no-repeat,repeat!important;background-position:center,center,center top!important}}
 html body .doors .door-sym-card .dz-base{object-fit:contain!important;opacity:1}
 html body .doors .door-sym-card .dz-glow{object-fit:contain!important;filter:blur(14px) brightness(1.1) saturate(1.2)!important;mix-blend-mode:screen}
@@ -434,7 +434,7 @@ html body .lm-entry .sy-img img[src*="images/board/"]{border-radius:0!important;
 html body .lm-entry:has(img[src*="images/board/"]) > *{grid-column:1}}
 html body .lm-leaf .lm-entry .sy-img:has(img[src*="images/board/"]){width:clamp(120px,13vw,170px)!important;height:clamp(120px,13vw,170px)!important}
 html body .lm-leaf .lm-entry .lg-fig img[src*="images/board/"],html body .lm-leaf .lm-entry .sy-img img[src*="images/board/"]{width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;border-radius:0!important}
-html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base{filter:none!important;background:url(../images/fx/tarot-eyes-ferns.jpg) center top/cover no-repeat!important;background-blend-mode:normal!important}
+html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base{filter:none!important;background:url(../images/polish/wall.jpg) center top/cover no-repeat!important;background-blend-mode:normal!important}
 @media (min-width:901px){html body .fx-base, html body[data-page] .fx-base{background-size:1440px auto!important;background-repeat:repeat!important}}
 html body .v10-room,html body .d4-altar{background-image:none!important;opacity:0!important}
 html body #fx-smoke{display:none}
@@ -450,7 +450,7 @@ html body .mk-card:has(img[src*="images/board/"]){background:none;border-color:t
 html body .mk-card:has(img[src*="images/board/"]) .mk-fig{background:none;border-color:transparent;box-shadow:none;overflow:visible}
 html body .mk-card:has(img[src*="images/board/"])::before,html body .mk-card:has(img[src*="images/board/"])::after,html body .mk-card:has(img[src*="images/board/"]) .mk-fig::before,html body .mk-card:has(img[src*="images/board/"]) .mk-fig::after{display:none}
 html body .mk-index{background:none}
-html body .mk-sheet:has(img[src*="images/board/"]){background:url(../images/fx/tarot-eyes-ferns.jpg) center/900px auto repeat;border:1px solid rgba(150,40,40,.35)}
+html body .mk-sheet:has(img[src*="images/board/"]){background:url(../images/polish/wall.jpg) center/900px auto repeat;border:1px solid rgba(150,40,40,.35)}
 html body .mk-sheet:has(img[src*="images/board/"]) .mk-detail.lm-leaf{background:none;background-color:transparent;box-shadow:none}
 html body .mk-sheet:has(img[src*="images/board/"]) .mk-detail.lm-leaf::before,html body .mk-sheet:has(img[src*="images/board/"]) .mk-detail.lm-leaf::after{display:none}
 html body .mk-sheet:has(img[src*="images/board/"]) .mk-sheet-bar{background:none}
@@ -459,7 +459,7 @@ html body .mk-sheet:has(img[src*="images/board/"]) .lg-name{color:#f3e6d4!import
 html body .mk-sheet:has(img[src*="images/board/"]) .lg-where,html body .mk-sheet:has(img[src*="images/board/"]) .sy-where{color:#e2b9a6!important}
 html body .mk-sheet:has(img[src*="images/board/"]) .lm-ink *,html body .mk-sheet:has(img[src*="images/board/"]) .lm-entries *{color:#efe3d2;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 html body .mk-sheet:has(img[src*="images/board/"]) h3,html body .mk-sheet:has(img[src*="images/board/"]) h4{color:#f6e9d6!important}
-html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base, html body[data-page="archive-room"] .fx-base, html body[data-page="archive-room"].v10 .fx-base{background-image:url("../images/fx/tarot-eyes-ferns-fit.jpg")!important;background-size:340% auto!important;background-position:30% 18%!important;background-repeat:no-repeat!important;background-blend-mode:normal!important}
+html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base, html body[data-page="archive-room"] .fx-base, html body[data-page="archive-room"].v10 .fx-base{background-image:url("../images/polish/wall-fit.jpg")!important;background-size:340% auto!important;background-position:30% 18%!important;background-repeat:no-repeat!important;background-blend-mode:normal!important}
 @media (min-width:901px){html body .fx-base, html body[data-page] .fx-base, html body.v10 .fx-base, html body[data-page="archive-room"] .fx-base{background-size:2470px auto!important;background-repeat:repeat!important;background-position:30% 18%!important}}
 
 /* === PB UPGRADES 2026-12-19: START HERE & INLINE HOOKS === */

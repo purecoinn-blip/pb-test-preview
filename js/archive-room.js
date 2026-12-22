@@ -98,21 +98,34 @@ const TEX = ['oxblood', 'black', 'vellum', 'charred', 'moss', 'calf'];
 const LATIN = ['Liber Mortuorum', 'Atramentum', 'Cineres', 'Umbrae', 'Memoria', 'Silentium', 'Vigilia', 'Ossa et Cera', 'Sanguis', 'Nocturna', 'Pulvis', 'Non Legenda', 'Oblivio', 'Finis'];
 // bay plans: how many books, which props
 const PLAN = [
-  { n: 4, props: ['hog'], shift: 1 },
-  { n: 4, props: ['keys'], mark: 'keys', glyph: 1, cls: 'keysbay' },
-  { n: 3, props: ['hand', 'ink'], shift: 1, glyph: 1 },
-  { n: 4, props: ['chain'], mark: 'plate', glyph: 1 },
+  { n: 2, props: ['hog'] , room: 96, cap: 6 },
+  { n: 2, props: ['keys'], mark: 'keys', cls: 'keysbay', cap: 6 },
+  { n: 1, props: ['ink'], room: 104, cap: 5 },
+  { n: 1, props: ['chain'], mark: 'plate', cap: 7 },
   'doll',
-  { n: 4, props: ['candle-l'] },
-  { n: 4, props: ['gap'], glyph: 1 },
-  { n: 3, props: ['feather'], mark: 'feather', shiftR: 1 },
-  { n: 4, props: ['moth'], glyph: 1, shift: 1 },
-  { n: 4, props: ['chain', 'candle-r'] },
-  { n: 4, props: [], glyph: 1 },
-  { n: 3, props: ['shut'] },
-  { n: 4, props: ['hand', 'candle-l'], glyph: 1 },
-  { n: 4, props: ['candle-r'] }
+  { n: 1, props: [], relic: 'stack', rw: 172, cap: 4 },
+  { n: 1, props: ['gap'], cap: 6 },
+  { n: 1, props: ['feather'], mark: 'feather', relic: 'bottles', rw: 196, cap: 3 },
+  { n: 1, props: [], relic: 'reliquary', rw: 206, cap: 3 },
+  { n: 1, props: ['chain'], cap: 7 },
+  { n: 1, props: ['candle-r'], room: 84, cap: 6 },
+  { n: 1, props: ['shut'], cap: 6 },
+  { n: 1, props: [], relic: 'bottles', rw: 200, first: true, cap: 3 },
+  { n: 1, props: [], relic: 'stack', rw: 176, first: true, cap: 4 }
 ];
+// volumes that hold no album: bound, titled in Latin, never opened
+const DEAD_TITLES = ['Liber Mortuorum', 'Atramentum', 'Cineres', 'Umbrae', 'Memoria', 'Silentium', 'Vigilia', 'Ossa et Cera', 'Sanguis', 'Nocturna', 'Pulvis', 'Non Legenda', 'Oblivio', 'Finis', 'Clavis', 'Speculum', 'Lacrimae', 'Porcellana', 'Tenebrae', 'Votum', 'Catena', 'Vitrum', 'Cera Rubra', 'Ferrum', 'Somnus', 'Vox Clausa'];
+let deadAt = 0;
+function makeFiller() {
+  const t = pickTex(rnd() < .8), h = 258 + (rnd() * 84 | 0);
+  const w = Math.min(Math.max(Math.round(h * t.ar * (.6 + rnd() * .22)), 38), 66), z = zones(t);
+  const b = el('span', 'ar-book closed filler k-' + t.k); b.setAttribute('aria-hidden', 'true');
+  b.style.cssText = '--w:' + w + 'px;--h:' + h + 'px;--tex:' + texURL(t.f) + ';--nt:' + z.nt + ';--tt:' + z.tt + ';--tb:' + z.tb + ';--f:brightness(' + (.68 + rnd() * .24).toFixed(2) + ') saturate(' + (.8 + rnd() * .3).toFixed(2) + ')';
+  const title = rnd() < .72 ? DEAD_TITLES[deadAt++ % DEAD_TITLES.length] : '';
+  b.innerHTML = '<span class="ar-skin"></span><span class="ar-light"></span>' + (title ? '<span class="ar-ttl"><span>' + title + '</span></span>' : '');
+  if (!title && rnd() < .6) { const s = el('span', 'ar-wax'); s.style.setProperty('--r', ((rnd() * 30 - 15) | 0) + 'deg'); b.append(s); }
+  b._w = w; return b;
+}
 PLAN.forEach((p, k) => { if (p !== 'doll') p.la = LABELS.bays[k]; });
 
 /* real photographed spines (images/archive-room/books, cut by tools-archive/spines.py) */
@@ -147,7 +160,7 @@ function makeBook(b, i) {
   st.setProperty('--f', 'brightness(' + (.78 + rnd() * .26).toFixed(2) + ') saturate(' + (.8 + rnd() * .3).toFixed(2) + ')');
   if (!opens && rnd() < .14) btn.classList.add('out');
   btn.dataset.i = i;
-  btn.setAttribute('aria-label', opens ? b.t + 'take the book down and open it' : b.t);
+  btn.setAttribute('aria-label', opens ? b.t + ', take the book down and open it' : b.t);
   btn.innerHTML = '<span class="ar-skin" aria-hidden="true"></span><span class="ar-light" aria-hidden="true"></span><span class="ar-num" aria-hidden="true">' + ROMAN(i + 1) + '</span><span class="ar-ttl" aria-hidden="true"><span>' + esc(b.t) + '</span></span>';
   if (opens) { const s = el('span', 'ar-wax'); s.style.setProperty('--r', ((rnd() * 30 - 15) | 0) + 'deg'); btn.append(s); btn.append(el('span', 'ar-cord')); }
   if (opens) btn.addEventListener('click', () => openBook(i, btn));
@@ -186,7 +199,18 @@ function buildStacks() {
     }
     const endB = books[books.length - 1];
     if (endB && endB.classList.contains('closed') && p.n <= 4 && rnd() < .5) endB.classList.add('lean');
+    // no shelf stands empty: fill what is left with sealed volumes
+    grid.append(bay);
+    const wide = (bay.clientWidth || 389) - 30;
+    const taken = () => books.reduce((a, b) => a + (parseFloat(b.style.getPropertyValue('--w')) || 52) + 2, 0) + (p.relic ? p.rw + 8 : 0) + (p.room || 0);
+    let guard = 0;
+    while (guard++ < 60) {
+      const f = makeFiller(); if (taken() + f._w + 2 > wide) continue;
+      books.splice(books.length > 1 && rnd() < .5 ? 1 : books.length, 0, f);
+    }
     books.forEach(b => bay.append(b));
+    if (p.relic) { const r = el('div', 'ar-relic ' + p.relic); r.style.setProperty('--rw', p.rw + 'px'); r.setAttribute('aria-hidden', 'true'); p.first ? bay.insertBefore(r, books[0]) : bay.append(r); }
+    if (p.room) { const g = el('i', 'ar-room'); g.style.cssText = 'flex:none;width:' + p.room + 'px'; bay.append(g); }
     for (const pr of p.props) {
       if (pr === 'candle-r' || pr === 'candle-l') {
         const c = el('div', 'ar-prop ar-candle' + (pr === 'candle-l' ? ' l' : '')); bay.append(c);
