@@ -1387,3 +1387,170 @@ html:root body .pbp .pbp-art{-webkit-box-reflect:none!important;transform:none!i
 @media (max-width:1000px){.start-here .lane-grid>li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .5rem)}}
 @media (max-width:700px){html:root body .cat-card .cat-card-actions>.cat-btn{padding-inline:.4rem!important;letter-spacing:.04em!important}}
 .pbp .sp-ghost{display:none!important}
+
+/* === SOL-252 PRESS PAGE CLEANUP === */
+body[data-page="press"] .press .wrap.pr-wrap{
+  max-width:56rem!important;
+  margin-inline:auto!important;
+}
+body[data-page="press"] .pr-marks{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1.5rem;
+  margin:0 auto 2rem;
+}
+body[data-page="press"] .pr-marks .pr-sigil{
+  width:86px!important;
+  height:86px!important;
+  flex:none;
+}
+body[data-page="press"] .pr-marks .pr-seal{
+  width:76px;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.65));
+}
+body[data-page="press"] .pr-section{
+  margin:0 0 2.5rem;
+}
+body[data-page="press"] .pr-section:last-child{
+  margin-bottom:1rem;
+}
+body[data-page="press"] .pr-bio-box{
+  padding:1.85rem clamp(1.25rem,3vw,2.2rem)!important;
+  background:radial-gradient(ellipse 85% 65% at 50% 0%,rgba(112,14,22,.38),transparent 68%),linear-gradient(180deg,rgba(24,8,10,.97),rgba(10,4,5,.99))!important;
+  border:1px solid rgba(168,48,52,.42)!important;
+  text-align:left!important;
+}
+body[data-page="press"] .pr-bio-box .pr-contact-kicker{
+  text-align:left!important;
+  margin-bottom:.3rem!important;
+}
+body[data-page="press"] .pr-bio-box .pr-box-h{
+  margin:0 0 1rem!important;
+  text-align:left!important;
+}
+body[data-page="press"] .pr-bio-box p{
+  max-width:60ch;
+  margin:0 0 .95rem!important;
+  font:400 1.08rem/1.68 var(--tx,"EB Garamond",Georgia,serif)!important;
+  color:#efe6d6!important;
+}
+body[data-page="press"] .pr-bio-box p.pr-bio-foot{
+  margin:1.15rem 0 0!important;
+  padding-top:.9rem;
+  border-top:1px solid rgba(203,182,141,.18);
+  font-style:italic!important;
+  color:rgba(239,230,214,.84)!important;
+}
+body[data-page="press"] .pr-bio-box a{
+  color:#f4dfc0!important;
+  text-decoration:underline;
+  text-decoration-color:rgba(218,96,96,.65);
+  text-underline-offset:3px;
+}
+body[data-page="press"] .pr-sec-h{
+  margin:0 0 1rem!important;
+  text-align:center!important;
+}
+body[data-page="press"] dl.pr-dossier{
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+body[data-page="press"] .pr-contact-card{
+  margin:0 auto!important;
+  max-width:100%!important;
+  padding:1.85rem 1.4rem!important;
+}
+body[data-page="press"] .pr-contact-card .pr-contact-h{
+  margin:0 0 .6rem!important;
+  text-align:center!important;
+}
+body[data-page="press"] .pr-gallery-head{
+  text-align:center;
+  margin-bottom:1.2rem;
+}
+body[data-page="press"] .pr-gallery-head .pr-sec-h{
+  margin-bottom:.35rem!important;
+}
+body[data-page="press"] .pr-gallery-head .pr-note{
+  margin:0!important;
+  font:italic 1rem/1.45 var(--tx,"EB Garamond",Georgia,serif)!important;
+  color:rgba(230,223,210,.76)!important;
+}
+body[data-page="press"] .pk-art{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+  margin:0!important;
+  padding:0;
+}
+body[data-page="press"] .pk-art li{
+  display:flex;
+  flex-direction:column;
+  margin:0;
+  padding:8px;
+  border:1px solid rgba(176,138,78,.38);
+  background:linear-gradient(180deg,rgba(22,10,12,.94),rgba(10,5,6,.98));
+  box-shadow:0 10px 24px rgba(0,0,0,.55);
+}
+body[data-page="press"] .pk-art figure{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  margin:0;
+}
+body[data-page="press"] .pk-art img{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  height:auto;
+  border:1px solid rgba(176,138,78,.2);
+  user-select:none;
+  -webkit-user-drag:none;
+}
+body[data-page="press"] .pk-art figcaption{
+  margin:.65rem .15rem .2rem;
+  font:500 1.06rem/1.25 var(--gt,"UnifrakturMaguntia",serif);
+  color:#efe6d6!important;
+  text-align:center;
+}
+@media (max-width:760px){
+  body[data-page="press"] .pr-marks{
+    gap:1.1rem;
+    margin-bottom:1.5rem;
+  }
+  body[data-page="press"] .pr-marks .pr-sigil{
+    width:72px!important;
+    height:72px!important;
+  }
+  body[data-page="press"] .pr-marks .pr-seal{
+    width:64px;
+  }
+  body[data-page="press"] .pr-section{
+    margin-bottom:2.1rem;
+  }
+  body[data-page="press"] .pr-bio-box{
+    padding:1.45rem 1.1rem!important;
+  }
+  body[data-page="press"] .pr-bio-box p{
+    font-size:1.02rem!important;
+    line-height:1.62!important;
+  }
+  body[data-page="press"] .pk-art{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  body[data-page="press"] .pk-art li{
+    padding:6px;
+  }
+  body[data-page="press"] .pk-art figcaption{
+    margin:.5rem .1rem .15rem;
+    font-size:.96rem;
+    line-height:1.22;
+  }
+}
+/* === SOL-252 PRESS PAGE CLEANUP END === */
