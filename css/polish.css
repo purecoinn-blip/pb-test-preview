@@ -1568,3 +1568,7 @@ html:root body .th h2.th-line{font-family:"Unifraktur",var(--gt)!important;font-
 @media (prefers-reduced-motion:reduce){.th-img{transition:none}}
 /* the one line on Press */
 html:root body .pr-bio-box p.pr-dare{margin:1.6rem 0 1.5rem!important;padding:1.3rem 0 0!important;border-top:1px solid #7a1a20!important;font:500 clamp(1.6rem,6.6vw,2.2rem)/1.16 var(--gt)!important;color:#fff3e4!important;text-align:left!important}
+
+/* 2026-12-23: the divider seal between the lanes is 0x0 and not positioned; in WebKit (iPhone Safari) its ::after was laid out over all of main and swallowed taps on Play, Open record and More stores */
+.seal::after,.seal::before{pointer-events:none}
+.lane-split .seal{position:relative!important;pointer-events:none}
