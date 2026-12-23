@@ -687,3 +687,11 @@ body[data-page="about"] .library .lib-hint{
   bottom:clamp(1.6rem,5vh,3rem)!important;
   z-index:5!important;
 }
+
+/* SOL-243 fractured mirror backdrop */
+body[data-page="about"] .library .lib-hall{background-image:url(../images/library/hall-mirror-d.jpg?v=p20261223b)!important;background-size:cover!important;background-position:center 50%!important;background-repeat:no-repeat!important;filter:none!important}
+@media (max-width:900px),(orientation:portrait){body[data-page="about"] .library .lib-hall{background-image:url(../images/library/hall-mirror-m.jpg?v=p20261223b)!important;background-position:center 55%!important}}
+body[data-page="about"] .library .lib-dark{opacity:0!important}
+body[data-page="about"] .library .lib-stage::after{background:radial-gradient(ellipse at 50% 55%,transparent 62%,rgba(0,0,0,.45) 100%)!important}
+body[data-page="about"] .library .lib-stage::before{background:linear-gradient(180deg,rgba(5,3,4,.6) 0%,rgba(5,3,4,.15) 22%,transparent 34%)!important}
+
