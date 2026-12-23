@@ -257,7 +257,7 @@ function fullMoonNote(root, m) {
   const el = document.createElement('p'); el.className = 'fm-note' + (full ? ' is-full' : '');
   if (full) {
     const line = FM_LINES[((n % FM_LINES.length) + FM_LINES.length) % FM_LINES.length];
-    el.innerHTML = `<span class="fm-k">Full moon</span><span class="fm-line">&ldquo;${esc(line)}&rdquo;</span><span class="fm-sig">, Ballerina</span>`;
+    el.innerHTML = `<span class="fm-k">Full moon</span><span class="fm-line">&ldquo;${esc(line)}&rdquo;</span><span class="fm-sig">Ballerina</span>`;
   } else {
     return; // v42b: between full moons nothing is shown, the moon mark keeps only phase and percent
   }

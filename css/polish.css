@@ -401,3 +401,289 @@ html:root body[data-page="volumes"] :is(.mk-close,.mk-prev,.mk-next){white-space
 html:root.mk-modal-open body[data-page="volumes"] .ritual-path{visibility:hidden!important}
 @media (max-width:760px){html:root body[data-page="volumes"] .mk-modal:not([hidden]){padding:126px 8px 12px!important}html:root body[data-page="volumes"] .mk-sheet :is(h3.sy-name,h3.lg-name,.lm-entry h4){margin-top:1.3rem!important;text-align:left!important}html:root body[data-page="volumes"] .mk-sheet .mk-detail :is(p,h4){text-align:left!important}html:root body[data-page="volumes"] .mk-sheet-nav{padding-inline:.8rem!important}html:root body[data-page="volumes"] :is(.mk-close,.mk-prev,.mk-next){padding-inline:.8rem!important;letter-spacing:.08em!important}html:root body[data-page="volumes"] .mk-pos{white-space:nowrap}}
 html:root body[data-page="volumes"] .mk-sheet .mk-detail .lm-entry>.sy-img:not(#a) img[src*="marks/shot-"]:not(#a):not(#b){width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important}
+
+/* === SOL-241 layout, header, hero, press & about backdrop fixes === */
+
+/* 1. Header: eliminate brand/nav & social/utility overlaps across all desktop widths (1241px+) */
+@media (min-width:1241px){
+  html:root body .site-header .wrap{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:clamp(4px,.55vw,12px)!important;
+    padding-inline:clamp(10px,1.1vw,22px)!important;
+    max-width:1680px!important;
+  }
+  html:root body .site-header .brand{
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:142px!important;
+    white-space:normal!important;
+    line-height:1.08!important;
+    font-size:clamp(.72rem,.86vw,1.02rem)!important;
+    letter-spacing:.07em!important;
+    margin-right:clamp(2px,.35vw,8px)!important;
+    gap:.4rem!important;
+  }
+  html:root body .site-header .nav{
+    display:flex!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    justify-content:center!important;
+    align-items:center!important;
+    gap:0!important;
+  }
+  html:root body .site-header .nav>a{
+    padding-inline:clamp(3px,.34vw,9px)!important;
+    white-space:nowrap!important;
+    flex:0 0 auto!important;
+  }
+  html:root body .site-header .nav>a .nv-t{
+    font-size:clamp(.60rem,.68vw,.84rem)!important;
+    letter-spacing:.035em!important;
+  }
+  html:root body .site-header .nav-ext{
+    display:inline-flex!important;
+    align-items:center!important;
+    flex:0 0 auto!important;
+    gap:3px!important;
+    margin-left:clamp(4px,.4vw,8px)!important;
+    padding-left:clamp(5px,.45vw,9px)!important;
+    border-left:1px solid rgba(176,138,78,.24)!important;
+  }
+  html:root body .site-header .nav-ext a{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:26px!important;
+    height:26px!important;
+    padding:0!important;
+    flex:0 0 auto!important;
+  }
+  html:root body .site-header :is(.sound-toggle,.medium-toggle,.search-toggle){
+    flex:0 0 auto!important;
+    width:32px!important;
+    height:32px!important;
+    margin-inline:2px!important;
+    position:relative!important;
+    z-index:2!important;
+  }
+}
+
+/* 2. Home Hero: centered entry/intro block, atmospheric obsidian-crimson backing, zero divider/button overlaps */
+body[data-page="home"] .hero{
+  overflow-x:clip;
+}
+@media (min-width:901px){
+  body[data-page="home"] .hero{
+    padding-bottom:6.5rem!important;
+    min-height:max(100svh,860px)!important;
+  }
+  body[data-page="home"] .hero .hero-copy{
+    position:relative!important;
+    z-index:8!important;
+    margin-inline:auto!important;
+    padding-top:clamp(5rem,8vh,6.5rem)!important;
+    padding-bottom:2rem!important;
+  }
+  body[data-page="home"] .hero .hero-copy .btn-row{
+    position:relative!important;
+    z-index:9!important;
+    margin-top:1.4rem!important;
+    margin-bottom:1.5rem!important;
+    justify-content:center!important;
+  }
+}
+
+@media (max-width:900px){
+  body[data-page="home"] .hero{
+    padding-bottom:3rem!important;
+    min-height:auto!important;
+  }
+  body[data-page="home"] .hero .hero-copy{
+    position:relative!important;
+    z-index:8!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    text-align:center!important;
+    margin-inline:auto!important;
+    width:min(92vw,520px)!important;
+    max-width:min(92vw,520px)!important;
+    padding:clamp(490px,56svh,540px) 1.35rem 2.25rem!important;
+  }
+  body[data-page="home"] .hero .hero-copy::before{
+    content:""!important;
+    position:absolute!important;
+    left:0!important;
+    right:0!important;
+    top:clamp(465px,53svh,515px)!important;
+    bottom:0!important;
+    z-index:-1!important;
+    border-radius:4px!important;
+    background:
+      radial-gradient(ellipse 85% 55% at 50% 8%,rgba(130,16,22,.28),transparent 65%),
+      linear-gradient(180deg,rgba(10,6,8,.88) 0%,rgba(7,4,6,.95) 55%,rgba(10,5,7,.92) 100%)!important;
+    border:1px solid rgba(176,138,78,.28)!important;
+    box-shadow:
+      0 22px 54px rgba(0,0,0,.92),
+      0 0 42px -12px rgba(163,22,29,.45),
+      inset 0 1px 0 rgba(217,183,119,.18)!important;
+  }
+  body[data-page="home"] .hero .hero-file{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+    align-items:center!important;
+    gap:.35rem .85rem!important;
+    text-align:center!important;
+    width:100%!important;
+    margin:0 auto .85rem!important;
+  }
+  body[data-page="home"] .hero .hero-file span{
+    padding:0!important;
+  }
+  body[data-page="home"] .hero h1.title-fraktur{
+    width:auto!important;
+    max-width:100%!important;
+    margin:0 auto 1.1rem!important;
+    text-align:center!important;
+  }
+  body[data-page="home"] .hero .hero-copy .lead{
+    text-align:center!important;
+    max-width:32ch!important;
+    margin:0 auto 1.1rem!important;
+  }
+  body[data-page="home"] .hero .hero-copy .lead::first-letter{
+    float:none!important;
+    font-size:1.55em!important;
+    line-height:1!important;
+    margin:0 .04em 0 0!important;
+  }
+  body[data-page="home"] .hero .hero-copy .lead .v5-w{
+    display:block!important;
+    margin:1.1rem auto!important;
+    text-align:center!important;
+    transform:none!important;
+    max-width:26ch!important;
+  }
+  body[data-page="home"] .hero .hero-terms{
+    padding-left:0!important;
+    border-left:0!important;
+    text-align:center!important;
+    max-width:30ch!important;
+    margin:.25rem auto 1.35rem!important;
+  }
+  body[data-page="home"] .hero .hero-terms::before{
+    display:none!important;
+  }
+  body[data-page="home"] .hero .btn-row{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:.8rem!important;
+    width:100%!important;
+    max-width:300px!important;
+    margin:.4rem auto 0!important;
+  }
+  body[data-page="home"] .hero .btn-row .btn{
+    width:100%!important;
+    justify-content:center!important;
+    text-align:center!important;
+    margin:0!important;
+  }
+  body[data-page="home"] .hero .fm-card,
+  body[data-page="home"] .hero .moon-pill{
+    margin-inline:auto!important;
+    text-align:center!important;
+  }
+}
+
+/* 3. Press page: dedicated Contact & Press card under Press */
+body[data-page="press"] .pr-contact-card{
+  margin:2.2rem auto 2.8rem!important;
+  padding:1.85rem 1.5rem!important;
+  max-width:560px!important;
+  text-align:center!important;
+  background:
+    radial-gradient(ellipse 80% 65% at 50% 0%,rgba(145,20,26,.22),transparent 70%),
+    linear-gradient(180deg,rgba(15,9,11,.94),rgba(9,5,7,.97))!important;
+  border:1px solid rgba(176,138,78,.36)!important;
+  border-top:2px solid rgba(185,30,38,.78)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,183,119,.16)!important;
+}
+body[data-page="press"] .pr-contact-kicker{
+  margin:0 0 .35rem!important;
+  font-family:var(--sc)!important;
+  font-size:.72rem!important;
+  letter-spacing:.26em!important;
+  text-transform:uppercase!important;
+  color:var(--bz2)!important;
+}
+body[data-page="press"] .pr-contact-h{
+  margin:0 0 .65rem!important;
+  text-align:center!important;
+}
+body[data-page="press"] .pr-contact-note{
+  margin:0 0 .55rem!important;
+  font:italic 1.08rem/1.55 var(--tx)!important;
+  color:var(--bone2)!important;
+}
+body[data-page="press"] .pr-contact-mail{
+  margin:0!important;
+  font:400 1.08rem/1.5 var(--tx)!important;
+}
+body[data-page="press"] .pr-contact-mail a{
+  color:#f4dfc0!important;
+  text-decoration:none!important;
+  border-bottom:1px solid rgba(185,30,38,.75)!important;
+  padding-bottom:2px!important;
+}
+
+/* 4. About page ("The one behind it"): rich full-bleed atmospheric backdrop & tightened scroll distance (text untouched) */
+body[data-page="about"] .library{
+  height:210vh!important;
+  background:#070406!important;
+}
+@media (max-width:900px){
+  body[data-page="about"] .library{
+    height:195vh!important;
+  }
+}
+body[data-page="about"] .library .lib-hall-frame{
+  inset:0!important;
+  left:0!important;
+  top:0!important;
+  width:100%!important;
+  height:100%!important;
+  transform:none!important;
+}
+body[data-page="about"] .library .lib-hall{
+  background-size:cover!important;
+  background-position:center 44%!important;
+  filter:contrast(1.1) saturate(1.12) brightness(.95);
+}
+body[data-page="about"] .library .lib-stage::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:2!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 22%,rgba(8,4,6,.55) 0%,transparent 72%),
+    radial-gradient(ellipse 70% 45% at 50% 62%,rgba(148,22,28,.22) 0%,transparent 65%),
+    linear-gradient(180deg,rgba(7,4,6,.72) 0%,rgba(7,4,6,.12) 26%,rgba(7,4,6,.08) 72%,rgba(7,4,6,.82) 100%)!important;
+}
+body[data-page="about"] .library .lib-title{
+  top:clamp(7.5rem,15vh,10.5rem)!important;
+  padding-inline:1.25rem!important;
+  z-index:4!important;
+  text-shadow:0 4px 24px rgba(0,0,0,.95)!important;
+}
+body[data-page="about"] .library .lib-hint{
+  bottom:clamp(1.6rem,5vh,3rem)!important;
+  z-index:5!important;
+}
