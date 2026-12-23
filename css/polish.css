@@ -695,3 +695,246 @@ body[data-page="about"] .library .lib-dark{opacity:0!important}
 body[data-page="about"] .library .lib-stage::after{background:radial-gradient(ellipse at 50% 55%,transparent 62%,rgba(0,0,0,.45) 100%)!important}
 body[data-page="about"] .library .lib-stage::before{background:linear-gradient(180deg,rgba(5,3,4,.6) 0%,rgba(5,3,4,.15) 22%,transparent 34%)!important}
 
+
+
+/* === SOL-245: STREAMING BAR, PARCHMENT INK CONTRAST & PRESS DOSSIER === */
+/* 1. Streaming Platforms Bar inside Official Streaming album pages */
+.pb-stream-bar{
+  margin-top:1.15rem;
+  padding:.9rem 1rem 1rem;
+  border:1px solid rgba(168,48,52,.42);
+  border-radius:3px;
+  background:linear-gradient(180deg,rgba(24,10,12,.92),rgba(10,5,6,.96));
+  box-shadow:inset 0 1px 0 rgba(236,214,176,.08),0 12px 26px rgba(0,0,0,.55);
+}
+.pb-stream-k{
+  margin:0 0 .6rem!important;
+  font:600 .72rem/1.2 var(--sc,"Fell SC",serif)!important;
+  letter-spacing:.22em!important;
+  text-transform:uppercase!important;
+  color:#d99a74!important;
+}
+.pb-plat-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+}
+.pb-plat{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:.32rem .78rem;
+  border:1px solid rgba(203,182,141,.32);
+  border-radius:2px;
+  background:linear-gradient(180deg,rgba(32,20,22,.92),rgba(14,8,10,.96));
+  color:#efe6d6!important;
+  font:600 .74rem/1 var(--sc,"Fell SC",serif)!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+  text-decoration:none!important;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.pb-plat:hover,.pb-plat:focus-visible{
+  border-color:rgba(226,90,94,.85);
+  background:linear-gradient(180deg,#5a1014,#2a0608);
+  color:#fff8ee!important;
+  transform:translateY(-1px);
+}
+.pb-plat-sp{
+  border-color:rgba(186,44,48,.75);
+  background:linear-gradient(180deg,#6e1116,#350709);
+  color:#fff4e6!important;
+}
+.pb-plat-all{
+  border-color:rgba(212,175,112,.45);
+  color:#e8d3ab!important;
+}
+
+/* 2. Consistent Streaming vs Suno Vault tags on Home cards */
+.sh-card{position:relative}
+.sh-c-tier{
+  display:inline-block;
+  align-self:flex-start;
+  margin:.45rem 0 .1rem;
+  padding:.18rem .46rem;
+  border-radius:2px;
+  font:600 .62rem/1.15 var(--sc,"Fell SC",serif)!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.sh-c-stream{
+  background:rgba(128,18,24,.9);
+  border:1px solid rgba(218,86,90,.55);
+  color:#f9ece0!important;
+}
+.sh-c-vault{
+  background:rgba(26,20,18,.92);
+  border:1px solid rgba(196,174,132,.36);
+  color:#d9ccb4!important;
+}
+
+/* 3. High-contrast dark ink on ALL light parchment cards (.rl-doc, .fd-doc, .oracle-sheet, .seal-lock, .grimoire, letters) */
+html:root body .rl-doc,
+html:root body .fd-doc,
+html:root body .oracle-sheet,
+html:root body .seal-lock{
+  color:#1c120d!important;
+}
+html:root body .rl-doc .rl-title,
+html:root body .rl-doc h2,
+html:root body .rl-doc h3,
+html:root body .fd-doc .rl-title,
+html:root body .oracle-sheet h2,
+html:root body .oracle-sheet h3,
+html:root body .seal-lock h2,
+html:root body .seal-lock h3{
+  color:#180d0a!important;
+  text-shadow:none!important;
+}
+html:root body .rl-doc .rl-k,
+html:root body .rl-doc .rl-when,
+html:root body .rl-doc .rl-when span,
+html:root body .rl-doc .rl-ln,
+html:root body .fd-doc .rl-k,
+html:root body .oracle-sheet .oracle-k{
+  color:#6b1212!important;
+  text-shadow:none!important;
+}
+html:root body .rl-doc time,
+html:root body .rl-doc .rl-when time,
+html:root body .rl-doc p,
+html:root body .rl-doc .rl-opened,
+html:root body .rl-doc .rl-note,
+html:root body .rl-doc small,
+html:root body .rl-doc b,
+html:root body .fd-doc .rl-opened,
+html:root body .fd-doc .rl-note,
+html:root body .fd-doc time,
+html:root body .oracle-sheet p,
+html:root body .oracle-sheet .oracle-hint,
+html:root body .seal-lock p{
+  color:#231510!important;
+  text-shadow:none!important;
+}
+html:root body .rl-doc .rl-live,
+html:root body .fd-doc .rl-live{
+  background:#7c1115!important;
+  color:#f9f1e6!important;
+  text-shadow:none!important;
+}
+html:root body .rl-doc .rl-suno{
+  background:#1c110e!important;
+  border-color:#5a3d2b!important;
+  color:#f5ece0!important;
+  text-shadow:none!important;
+}
+html:root body .rl-doc .btn,
+html:root body .rl-doc .btn-solid{
+  background:linear-gradient(180deg,#6e1115,#320608)!important;
+  border:1px solid rgba(188,136,88,.55)!important;
+  color:#f9f1e6!important;
+  text-shadow:none!important;
+}
+html:root body .grimoire,
+html:root body .grimoire p,
+html:root body .grimoire li,
+html:root body .pa-warning,
+html:root body .pa-warning p,
+html:root body .ms-letter,
+html:root body .ms-letter p,
+html:root body .wd-card,
+html:root body .wd-card p,
+html:root body .jr-ledger p{
+  color:#1c120d!important;
+  text-shadow:none!important;
+}
+html:root body .grimoire h2,
+html:root body .grimoire h3,
+html:root body .pa-warning h2,
+html:root body .pa-warning h3,
+html:root body .ms-letter h2,
+html:root body .ms-letter h3{
+  color:#5b0e0e!important;
+  text-shadow:none!important;
+}
+/* Keep dark-overlay home cards light-inked if .release.upcoming appears on home */
+html:root body[data-page="home"] .release.upcoming .rl-doc .rl-title{color:#f3eadc!important}
+html:root body[data-page="home"] .release.upcoming .rl-doc :is(p,time,.rl-opened,.rl-note,.rl-when,small,b){color:#e2d6c2!important}
+html:root body[data-page="home"] .release.upcoming .rl-doc .rl-k,
+html:root body[data-page="home"] .release.upcoming .rl-doc .rl-when span{color:#f07872!important}
+
+/* 4. Press Quick Facts dark gothic dossier ledger */
+body[data-page="press"] .pr-h3{
+  margin:2rem 0 .85rem!important;
+  font-family:var(--gt,"UnifrakturMaguntia",serif)!important;
+  font-size:clamp(1.6rem,3vw,2.1rem)!important;
+  color:#f0e5d3!important;
+  letter-spacing:.02em!important;
+}
+body[data-page="press"] .pr-dossier{
+  margin:0 0 1.6rem!important;
+  padding:.25rem 1.25rem!important;
+  border:1px solid rgba(168,48,52,.42)!important;
+  border-radius:3px!important;
+  background:linear-gradient(180deg,rgba(22,10,12,.92),rgba(10,5,6,.96))!important;
+  box-shadow:inset 0 1px 0 rgba(236,214,176,.08),0 18px 36px rgba(0,0,0,.55)!important;
+  text-align:left!important;
+}
+body[data-page="press"] .pr-row{
+  display:grid;
+  grid-template-columns:155px minmax(0,1fr);
+  gap:.35rem 1.25rem;
+  align-items:baseline;
+  padding:.82rem 0;
+  border-bottom:1px solid rgba(203,182,141,.16);
+}
+body[data-page="press"] .pr-row:last-child{border-bottom:0}
+body[data-page="press"] .pr-row dt{
+  margin:0;
+  font:600 .74rem/1.35 var(--sc,"Fell SC",serif)!important;
+  letter-spacing:.2em!important;
+  text-transform:uppercase!important;
+  color:#d28775!important;
+}
+body[data-page="press"] .pr-row dd{
+  margin:0;
+  font:400 1.05rem/1.5 var(--tx,"EB Garamond",Georgia,serif)!important;
+  color:#efe6d6!important;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body[data-page="press"] .pr-row dd a{
+  color:#f4dfc0!important;
+  text-decoration:underline;
+  text-decoration-color:rgba(218,96,96,.55);
+  text-underline-offset:3px;
+}
+body[data-page="press"] .pr-row dd a:hover,
+body[data-page="press"] .pr-row dd a:focus-visible{
+  color:#fff!important;
+  text-decoration-color:#e25858;
+}
+body[data-page="press"] .pr-row dd .pr-mail{
+  display:inline!important;
+  min-height:0!important;
+  padding:0!important;
+  font:inherit!important;
+  font-size:1.02rem!important;
+  overflow-wrap:anywhere;
+}
+body[data-page="press"] .pr-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.2rem .5rem;
+  align-items:center;
+}
+@media (max-width:640px){
+  body[data-page="press"] .pr-dossier{padding:.2rem 1rem!important}
+  body[data-page="press"] .pr-row{
+    grid-template-columns:1fr;
+    gap:.22rem;
+    padding:.78rem 0;
+  }
+  body[data-page="press"] .pr-row dd .pr-mail{font-size:.96rem!important}
+}
