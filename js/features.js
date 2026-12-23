@@ -80,7 +80,7 @@ try { localStorage.removeItem('pb-lang'); } catch (e) {}
 
 // ---------- daily oracle ----------
 let ORACLE = null;
-const loadOracle = () => ORACLE || (ORACLE = fetch(new URL('oracle.json?v=' + (document.querySelector('link[href*="style.css"]')?.getAttribute('href').split('?v=')[1] || ''), ROOT)).then((r) => r.json()));
+const loadOracle = () => ORACLE || (ORACLE = fetch(new URL('oracle.json?v=' + (document.querySelector('link[href*="polish.css"],link[href*="core.css"],link[href*="style.css"]')?.getAttribute('href')?.split('?v=')[1] || 'p20261223g'), ROOT)).then((r) => { if (!r.ok) throw new Error('oracle ' + r.status); return r.json(); }));
 const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 function oracle(root) {
@@ -321,36 +321,45 @@ const MIRROR_OPEN = ['You were not meant to find this place.', 'The candles were
 function mirror(root) {
   const st = $('[data-mirror]', root); if (!st || st.dataset.bound) return; st.dataset.bound = '1';
   const q = new URLSearchParams(location.search); const fromSong = (q.get('song') || '').trim(), fromAlbum = (q.get('album') || '').trim();
-  const g = $('.mr-greeting', st); let lines = [];
+  const g = $('.mr-greeting', st); let lines = []; let lastEn = ''; let mrTimers = [];
+  const clearMr = () => { mrTimers.forEach((t) => clearTimeout(t)); mrTimers = []; };
   const pick = () => {
     const bySong = lines.filter((o) => o.song === fromSong && (!fromAlbum || o.album === fromAlbum));
     const byAlbum = lines.filter((o) => o.album === fromAlbum);
-    const pool = bySong.length ? bySong : byAlbum.length ? byAlbum : lines; return pool[Math.floor(Math.random() * pool.length)];
+    const pool = bySong.length ? bySong : byAlbum.length ? byAlbum : lines;
+    if (!pool.length) return null;
+    if (pool.length === 1) return pool[0];
+    let o, tries = 0;
+    do { o = pool[Math.floor(Math.random() * pool.length)]; tries++; } while (o.en === lastEn && tries < 8);
+    return o;
   };
   const show = (again) => {
-    const o = pick(); if (!o) return;
+    const o = pick(); if (!o) { st.classList.add('is-clear'); return; }
+    lastEn = o.en;
+    clearMr();
     $('.mr-open', g).textContent = MIRROR_OPEN[Math.floor(Math.random() * MIRROR_OPEN.length)];
     $('.mr-line', g).textContent = '\u201c' + o.en + '\u201d';
-    const src = $('.mr-src', g); src.innerHTML = ''; const a = document.createElement('a'); a.href = new URL(o.url, ROOT).href; a.textContent = `${o.song} \u00b7 ${o.album}`; src.appendChild(a);
+    const src = $('.mr-src', g); src.innerHTML = ''; const a = document.createElement('a'); a.href = new URL(o.url, ROOT).href; a.textContent = o.song + ' \u00b7 ' + o.album; src.appendChild(a);
     st.classList.remove('is-clear', 'is-spoken'); void st.offsetWidth;
     st.classList.add('is-gazing');
     const box = $('[data-mr-cards]', root);
     if (box) { const cards = $$('.mr-card', box); cards.forEach((c) => { c.hidden = true; c.querySelector('.alb-card')?.classList.remove('is-turned'); });
       const c = cards.find((x) => x.dataset.acAlbum === o.album);
       if (c) { st.classList.add('has-card'); const ln = $('.ac-line p', c); if (ln) ln.textContent = '\u201c' + o.en + '\u201d'; let sr = $('.ac-src', c); if (!sr) { sr = document.createElement('p'); sr.className = 'ac-src'; ($('.ac-line', c) || $('.ac-title', c)).after(sr); } sr.innerHTML = ''; sr.append('from '); const i = document.createElement('a'); i.href = new URL(o.url, ROOT).href; i.textContent = o.song; sr.appendChild(i);
-        timers.push(setTimeout(() => { c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.querySelector('.alb-card')?.classList.add('is-turned'))); }, RM() ? 0 : (again ? 1600 : 3000))); }
+        const ct = setTimeout(() => { c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.querySelector('.alb-card')?.classList.add('is-turned'))); }, RM() ? 0 : (again ? 1200 : 1900));
+        mrTimers.push(ct); timers.push(ct); }
       else st.classList.remove('has-card'); }
-    const t1 = RM() ? 0 : (again ? 1400 : 2600), t2 = RM() ? 0 : (again ? 2600 : 4400);
-    timers.push(setTimeout(() => st.classList.add('is-clear'), t1));
-    timers.push(setTimeout(() => st.classList.add('is-spoken'), t2));
+    const t1 = RM() ? 0 : (again ? 450 : 800), t2 = RM() ? 0 : (again ? 1000 : 1550);
+    const id1 = setTimeout(() => st.classList.add('is-clear'), t1);
+    const id2 = setTimeout(() => st.classList.add('is-spoken'), t2);
+    mrTimers.push(id1, id2); timers.push(id1, id2);
   };
-  const back = $('.mr-return', st);
+  const back = $('.mr-return', root);
   if (back && (fromSong || fromAlbum)) {
-    const hit = (o) => o.song === fromSong;
     back.hidden = false; back.dataset.label = fromSong ? 'Return to the song' : 'Return to the album';
   }
   loadOracle().then((L) => {
-    lines = L || []; show(false);
+    lines = Array.isArray(L) ? L : []; show(false);
     if (back && !back.hidden) {
       const o = lines.find((x) => x.song === fromSong && (!fromAlbum || x.album === fromAlbum)) || lines.find((x) => x.album === fromAlbum);
       if (o && fromSong) { back.href = new URL(o.url, ROOT).href; back.textContent = 'Return to the song'; }
@@ -358,7 +367,8 @@ function mirror(root) {
       else back.hidden = true;
     }
   }).catch(() => { st.classList.add('is-clear'); });
-  $('[data-mirror-again]', st)?.addEventListener('click', () => show(true));
+  $('[data-mirror-again]', root)?.addEventListener('click', () => show(true));
+  $('.mr-glass', st)?.addEventListener('click', (ev) => { if (ev.target.closest('a')) return; show(true); });
 }
 
 // ---------- installable app: the service worker always follows the newest build ----------

@@ -1231,3 +1231,11 @@ body[data-page="press"] .pr-contact-card {
   border-color: rgba(132, 196, 152, 0.48) !important;
   color: #cbead5 !important;
 }
+
+/* SOL-250 mirror glass fix */
+[data-mirror].has-card .mr-greeting .mr-line,[data-mirror].has-card .mr-greeting .mr-src{display:block!important}
+[data-mirror].has-card.is-spoken .mr-greeting .mr-open::after{display:none!important;content:none!important}
+[data-mirror] .mr-glass{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[data-mirror] .mr-greeting{padding:0 .45rem}
+[data-mirror] .mr-line{margin:.35rem 0 .45rem}
+[data-mirror] .mr-src{margin-bottom:.35rem}
