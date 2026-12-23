@@ -697,7 +697,7 @@ body[data-page="about"] .library .lib-stage::before{background:linear-gradient(1
 
 
 
-/* === SOL-245: STREAMING BAR, PARCHMENT INK CONTRAST & PRESS DOSSIER === */
+/* === STREAMING BAR, PARCHMENT INK CONTRAST (.rl-doc ONLY) & PRESS DOSSIER === */
 /* 1. Streaming Platforms Bar inside Official Streaming album pages */
 .pb-stream-bar{
   margin-top:1.15rem;
@@ -751,53 +751,20 @@ body[data-page="about"] .library .lib-stage::before{background:linear-gradient(1
   color:#e8d3ab!important;
 }
 
-/* 2. Consistent Streaming vs Suno Vault tags on Home cards */
-.sh-card{position:relative}
-.sh-c-tier{
-  display:inline-block;
-  align-self:flex-start;
-  margin:.45rem 0 .1rem;
-  padding:.18rem .46rem;
-  border-radius:2px;
-  font:600 .62rem/1.15 var(--sc,"Fell SC",serif)!important;
-  letter-spacing:.16em!important;
-  text-transform:uppercase!important;
-}
-.sh-c-stream{
-  background:rgba(128,18,24,.9);
-  border:1px solid rgba(218,86,90,.55);
-  color:#f9ece0!important;
-}
-.sh-c-vault{
-  background:rgba(26,20,18,.92);
-  border:1px solid rgba(196,174,132,.36);
-  color:#d9ccb4!important;
-}
-
-/* 3. High-contrast dark ink on ALL light parchment cards (.rl-doc, .fd-doc, .oracle-sheet, .seal-lock, .grimoire, letters) */
-html:root body .rl-doc,
-html:root body .fd-doc,
-html:root body .oracle-sheet,
-html:root body .seal-lock{
+/* 2. High-contrast dark ink ONLY on light aged-parchment release cards (.rl-doc) */
+html:root body .rl-doc{
   color:#1c120d!important;
 }
 html:root body .rl-doc .rl-title,
 html:root body .rl-doc h2,
-html:root body .rl-doc h3,
-html:root body .fd-doc .rl-title,
-html:root body .oracle-sheet h2,
-html:root body .oracle-sheet h3,
-html:root body .seal-lock h2,
-html:root body .seal-lock h3{
+html:root body .rl-doc h3{
   color:#180d0a!important;
   text-shadow:none!important;
 }
 html:root body .rl-doc .rl-k,
 html:root body .rl-doc .rl-when,
 html:root body .rl-doc .rl-when span,
-html:root body .rl-doc .rl-ln,
-html:root body .fd-doc .rl-k,
-html:root body .oracle-sheet .oracle-k{
+html:root body .rl-doc .rl-ln{
   color:#6b1212!important;
   text-shadow:none!important;
 }
@@ -807,18 +774,11 @@ html:root body .rl-doc p,
 html:root body .rl-doc .rl-opened,
 html:root body .rl-doc .rl-note,
 html:root body .rl-doc small,
-html:root body .rl-doc b,
-html:root body .fd-doc .rl-opened,
-html:root body .fd-doc .rl-note,
-html:root body .fd-doc time,
-html:root body .oracle-sheet p,
-html:root body .oracle-sheet .oracle-hint,
-html:root body .seal-lock p{
+html:root body .rl-doc b{
   color:#231510!important;
   text-shadow:none!important;
 }
-html:root body .rl-doc .rl-live,
-html:root body .fd-doc .rl-live{
+html:root body .rl-doc .rl-live{
   background:#7c1115!important;
   color:#f9f1e6!important;
   text-shadow:none!important;
@@ -836,35 +796,8 @@ html:root body .rl-doc .btn-solid{
   color:#f9f1e6!important;
   text-shadow:none!important;
 }
-html:root body .grimoire,
-html:root body .grimoire p,
-html:root body .grimoire li,
-html:root body .pa-warning,
-html:root body .pa-warning p,
-html:root body .ms-letter,
-html:root body .ms-letter p,
-html:root body .wd-card,
-html:root body .wd-card p,
-html:root body .jr-ledger p{
-  color:#1c120d!important;
-  text-shadow:none!important;
-}
-html:root body .grimoire h2,
-html:root body .grimoire h3,
-html:root body .pa-warning h2,
-html:root body .pa-warning h3,
-html:root body .ms-letter h2,
-html:root body .ms-letter h3{
-  color:#5b0e0e!important;
-  text-shadow:none!important;
-}
-/* Keep dark-overlay home cards light-inked if .release.upcoming appears on home */
-html:root body[data-page="home"] .release.upcoming .rl-doc .rl-title{color:#f3eadc!important}
-html:root body[data-page="home"] .release.upcoming .rl-doc :is(p,time,.rl-opened,.rl-note,.rl-when,small,b){color:#e2d6c2!important}
-html:root body[data-page="home"] .release.upcoming .rl-doc .rl-k,
-html:root body[data-page="home"] .release.upcoming .rl-doc .rl-when span{color:#f07872!important}
 
-/* 4. Press Quick Facts dark gothic dossier ledger */
+/* 3. Press Quick Facts dark gothic dossier ledger */
 body[data-page="press"] .pr-h3{
   margin:2rem 0 .85rem!important;
   font-family:var(--gt,"UnifrakturMaguntia",serif)!important;
