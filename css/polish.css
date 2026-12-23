@@ -1239,3 +1239,6 @@ body[data-page="press"] .pr-contact-card {
 [data-mirror] .mr-greeting{padding:0 .45rem}
 [data-mirror] .mr-line{margin:.35rem 0 .45rem}
 [data-mirror] .mr-src{margin-bottom:.35rem}
+
+.mr-act{display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem}
+.mr-act [hidden]{display:none!important}
