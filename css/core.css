@@ -2638,15 +2638,15 @@ body[data-page=greeting] .ritual-path{display:none!important}
 @media(prefers-reduced-motion:reduce){.greeting-stage *{animation:none!important;transition:none!important}}
 .up-more{text-align:center;margin:1.5rem 0 .4rem}
 .upcoming .rl-doc[hidden],.al-rel[hidden]{display:none!important}
-.rl-suno-live .rl-cover{width:140px;height:140px;aspect-ratio:1;object-fit:cover;object-position:center}
+.rl-live-doc .rl-cover{width:140px;height:140px;aspect-ratio:1;object-fit:cover;object-position:center}
 .rl-marks{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;margin:.4rem 0 1rem}
 .rl-suno,.al-spot{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:36px;padding:.35rem .65rem;border:1px solid #888379;background:#160b0c;color:#d6d4d1;font:600 .84rem/1.35 var(--f-sc);letter-spacing:.08em;text-decoration:none}
 .rl-suno i{width:6px;height:6px;border-radius:50%;background:#b0ada6;box-shadow:0 0 4px #b0ada6}
 .rl-suno:hover,.al-spot:hover{background:#3a1418;border-color:#c4c2bd}
 .rl-spot-live{color:#e8e7e5;text-decoration:none;text-align:center;white-space:nowrap}
-.rl-suno-live .rl-live{position:static;display:table;translate:none;margin:0 auto .9rem}
-.rl-suno-live .rl-live[hidden]{display:none!important}
-.rl-suno-live .rl-seal{display:none}
+.rl-live-doc .rl-live{position:static;display:table;translate:none;margin:0 auto .9rem}
+.rl-live-doc .rl-live[hidden]{display:none!important}
+.rl-live-doc .rl-seal{display:none}
 .rl-k.rl-when{color:#d0ceca!important;line-height:1.6;letter-spacing:.04em;text-transform:none;font-size:1rem}
 .rl-k.rl-when span{font-family:var(--f-sc);font-weight:700;letter-spacing:.12em}
 .rl-k.rl-when time{white-space:normal}
@@ -2670,7 +2670,7 @@ body[data-page="upcoming"] .rl-doc{width:100%;max-width:none;box-sizing:border-b
 .al-rel .rl-count{gap:.3rem}
 .al-rel .rl-count b{font-size:1.45rem}
 .rl-k.rl-when{font-size:.95rem}
-.rl-suno-live .rl-cover{width:120px;height:120px}}
+.rl-live-doc .rl-cover{width:120px;height:120px}}
 .rl-doc .rl-k.rl-when{color:#5a1208!important;text-shadow:none}
 .rl-doc .rl-k.rl-when span{color:#7a1010}
 .al-rel .rl-k.rl-when{color:#d0ceca!important}

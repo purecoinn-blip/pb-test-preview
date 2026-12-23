@@ -733,7 +733,7 @@ initThresholdNote();
       tplBasic = buildTemplate(false, false);
     }
     // 1. Large container panels
-    document.querySelectorAll('.pb-stream-bar, .alb-lyrics-cta, .sh-canon, .tn-card-inline, dl.pr-dossier, .pr-contact-card, .sh-inline-player, .au-file-in').forEach(el => frameEl(el, 'gf-lg', tplFull));
+    document.querySelectorAll('.pbp, .pb-stream-bar, .pk-box, .alb-lyrics-cta, .sh-canon, .tn-card-inline, dl.pr-dossier, .pr-contact-card, .sh-inline-player, .au-file-in').forEach(el => frameEl(el, 'gf-lg', tplFull));
     // 2. Album & release grid cards
     document.querySelectorAll('.cat-card').forEach(el => frameEl(el, 'gf-card', tplMid));
     document.querySelectorAll('.sh-card').forEach(el => frameEl(el, 'gf-card', tplBasic));

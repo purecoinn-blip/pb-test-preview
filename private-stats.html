@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plays</title>
+<link rel="icon" href="images/polish/favicon-32.png">
+<link rel="stylesheet" href="css/core.css?v=p20261222">
+<link rel="stylesheet" href="css/polish.css?v=p20261223i">
+<style>
+body.ps{margin:0;padding:28px 16px 60px;background:radial-gradient(90% 420px at 50% 0,#2a080c,transparent),#070508!important;color:#efe3cd;font:400 1.08rem/1.5 var(--tx);cursor:auto}
+.ps main{max-width:860px;margin:auto}
+.ps h1{margin:.2rem 0 .5rem;font:600 clamp(2.5rem,7vw,3.8rem)/1 var(--gt);color:#efe3cd}
+.ps h2{margin:0 0 .5rem;font:600 1.7rem/1.1 var(--gt);color:#efe3cd}
+.ps p{margin:0 0 .9rem;color:#d9ccb4}
+.ps .k{margin:0;font:400 .92rem/1.2 var(--sc);letter-spacing:.12em;color:#de6a6f}
+.ps .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.2rem 0 .6rem}
+.ps .sum div{padding:12px 8px;border:1px solid rgba(176,138,78,.55);background:#120b0d;text-align:center}
+.ps .sum b{display:block;font:600 2rem/1.1 var(--gt);color:#f0d596}
+.ps .sum span{font-size:.95rem;line-height:1.2;display:block;color:#cbbb9d}
+.ps section{margin-top:22px;padding:16px 14px;border:1px solid rgba(176,138,78,.55);box-shadow:inset 0 0 0 4px #070508,inset 0 0 0 5px rgba(163,22,29,.55);background:#0e090b}
+.ps table{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+.ps th,.ps td{padding:8px 4px;border-bottom:1px solid rgba(176,138,78,.22);text-align:right;font-weight:400}
+.ps :is(th,td):first-child{text-align:left}
+.ps thead th{font:400 .86rem/1.2 var(--sc);color:#dcc08a;vertical-align:bottom}
+.ps td.l{color:#f6e2b0;font-size:1.2rem}.ps td.x{color:#94897a;font-style:italic}
+.ps thead th.x{color:#94897a}
+.ps button{min-height:44px;margin-top:22px;padding:0 1.2rem;border:1px solid rgba(214,166,92,.7);background:linear-gradient(180deg,#7e1118,#44060b);color:#fff5e6;font:400 .95rem/1 var(--sc);cursor:pointer}
+</style>
+</head>
+<body class="ps">
+<main>
+<p class="k">Porcelain Ballerina, test site</p>
+<h1>Plays</h1>
+<p>A play counts when the sound starts. A full play counts when someone hears it to the end. Nothing about the listener is kept.</p>
+<div class="sum"><div><b id="s">0</b><span>test plays</span></div><div><b id="c">0</b><span>full plays</span></div><div><b id="r">0%</b><span>heard to the end</span></div></div>
+<p>Test counts come from this browser only. The grey example figures are made up to show the layout. They are not visitors.</p>
+<div id="out"></div>
+<button type="button" id="z">Reset my test counts</button>
+</main>
+<script>
+(function () {
+  // [slug, name, example plays, example full plays]
+  var S = [['Coming soon teaser', [['next-record', 'The Next Record', 40, 30]]],
+    ['Official releases', [['the-keepers-fall', 'The Keepers Fall', 90, 60], ['sixteen-ways-to-fall', 'Sixteen Ways to Fall', 80, 50], ['atramentum-custodit', 'Atramentum Custodit', 70, 40], ['chair-cuts', 'Chair Cuts', 60, 40], ['she-dances-the-sun-down', 'She Dances the Sun Down', 50, 30], ['the-angel-over-the-chair', 'The Angel Over the Chair', 40, 20], ['so-may-he-rest', 'So May He Rest', 30, 20], ['read-by-the-dead', 'Read by the Dead', 20, 10]]],
+    ['The vault', [['thank-me-for-the-hunger', 'Thank Me for the Hunger', 70, 50], ['every-wound-a-mouth', 'Every Wound a Mouth', 60, 40], ['second-sun', 'Second Sun', 50, 30], ['the-hand-strikes-first', 'The Hand Strikes First', 40, 20], ['none-of-your-grip', 'None of Your Grip', 30, 20], ['nobody-tells-you', 'Nobody Tells You', 20, 10], ['ink-and-porcelain', 'Ink and Porcelain', 10, 5]]]];
+  var $ = function (i) { return document.getElementById(i); };
+  function draw() {
+    var o = {}, a = 0, b = 0; try { o = JSON.parse(localStorage.getItem('pb_test_plays') || '{}'); } catch (_) {}
+    $('out').innerHTML = S.map(function (g) {
+      return '<section><h2>' + g[0] + '</h2><table><thead><tr><th scope="col">Record</th><th scope="col">Test plays</th><th scope="col">Full plays</th><th scope="col" class="x">Example plays</th><th scope="col" class="x">Example full</th></tr></thead><tbody>' + g[1].map(function (r) {
+        var v = Array.isArray(o[r[0]]) ? o[r[0]].map(function (n) { return Math.floor(Number(n)) || 0; }) : [0, 0]; a += v[0]; b += v[1];
+        return '<tr><td>' + r[1] + '</td><td class="l">' + v[0] + '</td><td class="l">' + v[1] + '</td><td class="x">' + r[2] + '</td><td class="x">' + r[3] + '</td></tr>';
+      }).join('') + '</tbody></table></section>';
+    }).join('');
+    $('s').textContent = a; $('c').textContent = b; $('r').textContent = (a ? Math.round(b / a * 100) : 0) + '%';
+  }
+  $('z').onclick = function () { try { localStorage.removeItem('pb_test_plays'); } catch (_) {} draw(); };
+  addEventListener('storage', draw); addEventListener('pageshow', draw); draw();
+})();
+</script>
+</body>
+</html>
