@@ -21,11 +21,11 @@ function buildModal() {
       <p class="tn-kicker">House Notice &middot; Porcelain Ballerina</p>
       <h2 class="tn-title" id="tn-title">A Note at the Threshold</h2>
       <div class="tn-rule" aria-hidden="true"></div>
-      <p class="tn-body">This house holds the music, the archive, and the words of Porcelain Ballerina. No cookies are set here and no personal record is kept, only a quiet, anonymous count of visits and plays. Outside services connect only when you choose to play or follow a link. Step inside, listen freely, and leave no trace.</p>
+      <p class="tn-body">No cookies. No names. Visits and plays are counted without a face. Nothing outside this house connects until you open it.</p>
       <div class="tn-actions">
         <button type="button" class="tn-btn" data-tn-close>Enter the house</button>
       </div>
-      <p class="tn-foot">No cookies &middot; Anonymous visit count only &middot; Re-open anytime via House Notice in the footer</p>
+      <p class="tn-foot">Anonymous count only &middot; House Notice, at the foot</p>
     </article>
   `;
   document.body.appendChild(wrap);
@@ -92,7 +92,9 @@ export function initThresholdNote() {
   try { dismissed = localStorage.getItem(STORAGE_KEY) === '1'; } catch (_) {}
   const forceOpen = new URLSearchParams(location.search).get('threshold') === '1';
 
-  if (!dismissed || forceOpen) {
+  // Nothing stands in front of the glass on Home. The notice is already set in that page.
+  const atGlass = !!document.getElementById('threshold');
+  if ((!dismissed && !atGlass) || forceOpen) {
     setTimeout(() => openThresholdNote(), forceOpen ? 60 : 280);
   }
 }

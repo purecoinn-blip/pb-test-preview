@@ -1343,22 +1343,6 @@ section.lane-vault{padding-block:clamp(2.6rem,5vw,4.6rem)!important}
 .pbp.is-solo :is([data-pbp=prev],[data-pbp=next]){visibility:hidden}
 .pbp-la:empty{display:none}
 .album-hero .pbp{margin:1.4rem 0 1.8rem}
-.tz{margin-top:clamp(2.8rem,5vw,4.6rem)}
-.pb-catalog .tz .wrap{padding-inline:0;width:100%;max-width:none}
-.tz-card{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);border:1px solid #8d1b22;background:linear-gradient(180deg,#22080b,#0a0406 70%);box-shadow:inset 0 0 0 5px #080405,inset 0 0 0 6px rgba(201,39,47,.5),0 0 60px -14px rgba(201,39,47,.7)}
-.tz-art{position:relative;min-height:220px;margin:6px;overflow:hidden}
-.tz-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tz-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,4,8,.2),transparent 50%,#160608)}
-.tz-main{position:relative;padding:clamp(1.4rem,3vw,2.6rem)}
-.tz p{margin:0}
-.tz .tz-tag{display:inline-block;padding:.5rem .8rem;border:1px solid rgba(240,200,140,.6);background:linear-gradient(180deg,#8d121a,#4c070c);font:400 .86rem/1.2 var(--sc);letter-spacing:.1em;color:#fff0dc}
-.tz .tz-title{margin:1rem 0 .5rem;font:600 clamp(2.3rem,4.6vw,3.8rem)/1.02 var(--gt);color:var(--bone);text-align:left}
-.tz .tz-p{margin-bottom:1.6rem;font:400 1.14rem/1.55 var(--tx);color:#dccfb8}
-.tz .pbp{margin-bottom:1.5rem}
-.tz .tz-soon{display:flex;align-items:center;gap:.7rem;font:400 1.02rem/1.3 var(--sc);letter-spacing:.05em;color:#f0d596}
-.tz-soon span{flex:none;width:11px;height:11px;border-radius:50%;background:#c9272f;box-shadow:0 0 12px #e0333c}
-.tz-out,.tz[data-state=out] .tz-soon{display:none}.tz[data-state=out] .tz-out{display:block}
-@media (max-width:760px){.tz-card{grid-template-columns:1fr}.tz-art{min-height:150px}.tz-main{padding:1.1rem 1rem 1.5rem}}
 .pk{margin:clamp(2.6rem,5vw,4.4rem) 0;padding-top:clamp(2rem,4vw,3rem);border-top:3px double rgba(176,138,78,.6)}
 .pk :is(#pk-bio,#pk-art,#pk-contact){scroll-margin-top:100px}
 .pk-head{text-align:center;margin-bottom:1.8rem}
@@ -1554,3 +1538,33 @@ body[data-page="press"] .pk-art figcaption{
   }
 }
 /* === SOL-252 PRESS PAGE CLEANUP END === */
+
+/* === The glass at the threshold: first thing on Home === */
+.th{position:relative;z-index:3;isolation:isolate;padding:0 0 clamp(2.6rem,6vw,5rem);background:#050304}
+.th-glass{position:relative;display:block;width:100%;max-width:1000px;margin:0 auto;height:clamp(300px,44svh,560px);padding:0;border:0;border-bottom:1px solid #5a0f14;background:#050203;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.th-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) contrast(1.15) saturate(.9);transition:filter .12s linear}
+.th-glass::before,.th-glass::after{content:"";position:absolute;inset:0;pointer-events:none}
+.th-glass::before{z-index:1;background:linear-gradient(112deg,transparent 28%,rgba(190,40,48,.2) 37%,rgba(240,190,180,.09) 39%,transparent 47%,transparent 66%,rgba(150,20,28,.17) 74%,transparent 81%)}
+.th-glass::after{z-index:3;box-shadow:inset 0 0 90px 30px #050203,inset 0 0 0 1px rgba(0,0,0,.8);background:linear-gradient(180deg,rgba(5,2,3,.55),transparent 30%,transparent 55%,rgba(5,2,3,.88))}
+.th-cut{position:absolute;inset:0;z-index:2;width:100%;height:100%;fill:none;stroke:#e6d6d0;stroke-linecap:round;stroke-linejoin:bevel}
+.th-crk{opacity:.34;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.95))}
+.th-glass.is-broken .th-crk{opacity:.95}
+.th-glass.is-open .th-img{filter:brightness(1.15) contrast(1.25) saturate(1.25)}
+.th-say{position:absolute;z-index:4;left:50%;bottom:1.1rem;transform:translateX(-50%);min-height:44px;display:flex;align-items:center;white-space:nowrap;font:400 1.12rem/1 var(--sc);letter-spacing:.14em;color:#f1e4d3;text-shadow:0 0 10px #000,0 1px 2px #000}
+.th-glass:hover .th-say{color:#fff}
+.th-glass:focus-visible{outline:2px solid #f0d596;outline-offset:-5px}
+.th-under{width:min(100% - 2.2rem,640px);margin:0 auto}
+.th-oath{position:relative;display:grid;place-items:center;min-height:208px;margin-top:.8rem}
+.th-wax{grid-area:1/1;width:208px;height:208px;object-fit:contain;filter:brightness(.62) saturate(1.1)}
+.th .th-line{grid-area:1/1;position:relative;margin:0;font:400 clamp(2.05rem,9.2vw,4rem)/1.05 "Unifraktur",var(--gt);letter-spacing:0;text-transform:none;text-align:center;color:#f7ecdd;text-shadow:0 0 14px #000,0 2px 3px #000,0 0 3px #000}
+.th .th-cold{margin:.3rem 0 1.9rem;text-align:center;font:400 1.22rem/1.3 var(--tx);color:#d8cbbb}
+.th .th-list{list-style:none;margin:0;padding:.5rem 1.1rem .7rem;background:radial-gradient(120% 90% at 100% 100%,rgba(92,8,14,.82),transparent 52%),radial-gradient(90% 70% at 0 0,rgba(40,14,10,.6),transparent 60%),linear-gradient(176deg,#a8987c,#8d7c62);box-shadow:inset 0 0 38px rgba(30,8,6,.75),0 18px 40px -18px #000;clip-path:polygon(0 1%,18% 0,47% 1.2%,79% 0,100% 1.4%,99.2% 37%,100% 71%,98.8% 100%,64% 98.8%,31% 100%,.8% 98.9%,0 60%)}
+.th .th-list li{display:flex;align-items:center;gap:.7rem;min-height:50px;margin:0;padding:0;border-bottom:1px solid rgba(40,14,10,.42)}
+.th .th-list li:last-child{border-bottom:0}
+.th-n{flex:none;width:1.7rem;font:400 1.05rem/1 var(--sc);color:#4a070c}
+.th-list b{font:400 1.12rem/1.2 var(--sc);letter-spacing:.02em;text-transform:uppercase;color:#140507}
+.ink-bar{position:relative;display:block;width:var(--w,70%);max-width:calc(100% - 3rem);height:27px;transform:rotate(var(--r,0deg));background:linear-gradient(178deg,#000 60%,#0b0506);clip-path:polygon(0 14%,3% 3%,22% 8%,48% 0,71% 7%,96% 1%,100% 22%,98.500% 55%,100% 83%,92% 97%,66% 91%,41% 100%,17% 93%,2% 98%,.8% 62%);background-color:#000}
+html:root body .th h2.th-line{font-family:"Unifraktur",var(--gt)!important;font-weight:400!important;font-size:clamp(2.3rem,10.2vw,4.4rem)!important}
+@media (prefers-reduced-motion:reduce){.th-img{transition:none}}
+/* the one line on Press */
+html:root body .pr-bio-box p.pr-dare{margin:1.6rem 0 1.5rem!important;padding:1.3rem 0 0!important;border-top:1px solid #7a1a20!important;font:500 clamp(1.6rem,6.6vw,2.2rem)/1.16 var(--gt)!important;color:#fff3e4!important;text-align:left!important}

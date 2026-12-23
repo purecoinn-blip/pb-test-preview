@@ -38,7 +38,7 @@ const box = () => document.getElementById('site-search');
 function render(raw) {
   const el = document.getElementById('ss-results'), st = document.getElementById('ss-status');
   const q = norm(raw.trim());
-  if (q.length < 2) { el.innerHTML = ''; last = []; st.textContent = 'Type to search albums, songs, tarot cards and pages.'; return; }
+  if (q.length < 2) { el.innerHTML = ''; last = []; st.textContent = 'An album. A song. A card. Name it.'; return; }
   last = search(raw);
   st.textContent = last.length ? `${last.length}${last.length === 40 ? '+' : ''} found` : 'Nothing answers to that. Try another word.';
   el.innerHTML = last.map((r, i) => {

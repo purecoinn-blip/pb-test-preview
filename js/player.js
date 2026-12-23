@@ -9,13 +9,13 @@
   var T = [
     ['the-keepers-fall', 'Saxum Ruit', 'The Keepers Fall', 45, 'official'],
     ['sixteen-ways-to-fall', 'Glacies Frangitur', 'Sixteen Ways to Fall', 45, 'official'],
-    ['atramentum-custodit', 'The Wood Keeps Answering', 'Atramentum Custodit', 30, 'official'],
+    ['atramentum-custodit', 'The Wood Keeps Answering', 'Atramentum Custodit', 33, 'official'], // the file opens on 3 seconds of silence
     ['chair-cuts', 'Ultrafin', 'Chair Cuts', 30, 'official'],
     ['she-dances-the-sun-down', 'She Dances the Sun Down', 'She Dances the Sun Down', 30, 'official'],
     ['the-angel-over-the-chair', 'The Angel Over the Chair', 'The Angel Over the Chair', 45, 'official'],
     ['so-may-he-rest', 'So May He Rest', 'So May He Rest', 30, 'official'],
     ['read-by-the-dead', 'Read by the Dead', 'Read by the Dead', 30, 'official'],
-    ['next-record', 'Teaser slot', 'The Next Record', 20, 'teaser', 1],
+    ['next-record', 'Not sealed yet', 'Speculum non clauditur', 15, 'teaser'],
     ['thank-me-for-the-hunger', 'Preview slot', 'Thank Me for the Hunger', 20, 'vault', 1],
     ['every-wound-a-mouth', 'Preview slot', 'Every Wound a Mouth', 20, 'vault', 1],
     ['second-sun', 'Preview slot', 'Second Sun', 20, 'vault', 1],
@@ -49,7 +49,7 @@
   function setOf(b) { return b.closest('.pbp').getAttribute('data-set') || 'official'; }
   function mates(set) { var r = []; T.forEach(function (t, i) { if (t.set === set) r.push(i); }); return r; }
   function step(set, d) { var m = mates(set); return m[(m.indexOf(sel[set]) + d + m.length) % m.length]; }
-  function art(t) { return ROOT + (t.set === 'teaser' ? 'images/polish/vault-locked.webp' : 'images/albums/' + t.slug + '-phone.webp'); }
+  function art(t) { return ROOT + (t.set === 'teaser' ? 'images/threshold/glass.webp' : 'images/albums/' + t.slug + '-phone.webp'); }
 
   // Anonymous play counts: a start and a full play, per record. No cookie, no id, nothing about the listener.
   var TEST = /^(purecoinn-blip\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -108,7 +108,7 @@
       '<button type="button" class="pbp-b" data-pbp="next" aria-label="Next song">' + I.next + '</button>' +
       '<span class="pbp-vol"><button type="button" class="pbp-b pbp-m" data-pbp="mute" aria-label="Mute">' + I.vol + '</button>' +
       (canVol ? '<input class="pbp-v" type="range" min="0" max="100" value="100" aria-label="Volume">' : '') + '</span></div>' +
-      '<p class="pbp-err" role="status" hidden>This song would not load. Try another one.</p>' +
+      '<p class="pbp-err" role="status" hidden>It would not open. Take another.</p>' +
       (solo ? '' : '<details class="pbp-list"' + (open ? ' open' : '') + '><summary>' + (set === 'vault' ? 'Choose a record' : 'Choose a song') + '</summary><ol>' + m.map(function (i, n) {
         var t = T[i];
         return '<li><button type="button" data-pbp-pick="' + i + '"><span class="pbp-n">' + (n + 1) + '</span><span class="pbp-lt">' + (t.demo ? t.album : t.title) + '</span><span class="pbp-la">' + (t.demo ? '' : t.album === t.title ? 'Title song' : t.album) + '</span></button></li>';
@@ -151,13 +151,20 @@
       x.textContent = on ? 'Pause' : 'Play';
       x.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + T[i].title + ' from ' + T[i].album);
     });
+    all('[data-pb-glass]', function (x) { // the glass on Home: no play button, the pane itself is the trigger
+      var i = find(x.getAttribute('data-pb-glass')), s = x.querySelector('.th-say'); if (i < 0 || !s) return;
+      var on = live && i === cur;
+      x.classList.toggle('is-open', on);
+      if (on) x.classList.add('is-broken');
+      s.textContent = s.getAttribute(on ? 'data-open' : failed && i === cur ? 'data-dead' : 'data-shut');
+    });
     paintTime();
   }
 
   document.addEventListener('click', function (e) {
     var t = e.target, b; if (!t || !t.closest) return;
-    if ((b = t.closest('[data-pb-play]'))) {
-      var i = find(b.getAttribute('data-pb-play')); if (i < 0) return;
+    if ((b = t.closest('[data-pb-play],[data-pb-glass]'))) {
+      var i = find(b.getAttribute('data-pb-play') || b.getAttribute('data-pb-glass')); if (i < 0) return;
       if (i === cur && !au.paused) au.pause(); else pick(i, true);
     } else if ((b = t.closest('[data-pbp-pick]'))) pick(+b.getAttribute('data-pbp-pick'), true);
     else if ((b = t.closest('[data-pbp]'))) {

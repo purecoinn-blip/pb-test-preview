@@ -5,7 +5,7 @@ import { isSealCode } from './seal-code.js';
 import { startSmoke } from './smoke.js?v=m20261221b';
 import { startEmbers } from './embers.js?v=m20261221b';
 import { drawSigils, inkSigil } from './sigil.js';
-import { initThresholdNote } from './threshold-note.js?v=m20261221b';
+import { initThresholdNote } from './threshold-note.js?v=p20261223k';
 
 const CONTROLLERS = { home: './home.js', albums: './albums.js', gallery: './gallery.js', images: './gallery.js', about: './library.js', volumes: './volumes.js?v=p20261222', lyrics: './lyrics.js' };
 const doc = document.documentElement;
