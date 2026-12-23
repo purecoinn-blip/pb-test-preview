@@ -617,3 +617,140 @@ seatBack(); noteTrail(); setTimeout(seatBack, 400);
 
 // First-visit sealed micro-letter (no cookies, localStorage dismissal, footer re-open)
 initThresholdNote();
+
+
+// === PB_OPTION_B_GOTHIC_FRAMES_START ===
+(() => {
+  const ensureDefs = () => {
+    if (document.getElementById('pb-gf-svg-defs')) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.id = 'pb-gf-svg-defs';
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+    svg.innerHTML = `<defs>
+      <linearGradient id="pb-gf-gold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#e8c47e"/>
+        <stop offset="38%" stop-color="#b5843c"/>
+        <stop offset="75%" stop-color="#664319"/>
+        <stop offset="100%" stop-color="#2b1908"/>
+      </linearGradient>
+      <linearGradient id="pb-gf-crim" x1="4" y1="4" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#b81824"/>
+        <stop offset="100%" stop-color="#5e0810"/>
+      </linearGradient>
+      <linearGradient id="pb-gf-mg" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5c3b15"/>
+        <stop offset="28%" stop-color="#b38239"/>
+        <stop offset="50%" stop-color="#e8c47e"/>
+        <stop offset="72%" stop-color="#b38239"/>
+        <stop offset="100%" stop-color="#5c3b15"/>
+      </linearGradient>
+    </defs>`;
+    document.body.appendChild(svg);
+  };
+
+  const CORNER_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M5 5 C16 4, 28 7, 36 13 C26 14, 19 18, 17 24 C15 30, 14 38, 13 44 C7 35, 4 22, 5 5 Z" fill="url(#pb-gf-crim)" opacity="0.92"/>
+    <path d="M12 12 C20 11, 27 14, 28 19 C22 20, 19 23, 18 29 C13 27, 11 20, 12 12 Z" fill="#220306" opacity="0.85"/>
+    <path d="M3 61 L3 10 Q3 3 10 3 L61 3" stroke="url(#pb-gf-gold)" stroke-width="1.65" stroke-linecap="round"/>
+    <path d="M7.5 58 L7.5 13 Q7.5 7.5 13 7.5 L58 7.5" stroke="url(#pb-gf-gold)" stroke-width="0.85" opacity="0.78"/>
+    <path d="M11 7 C19 2, 29 2, 37 7 C43 11, 49 10, 54 6 C57 4, 59 7, 56 10 C52 14, 44 15, 37 11 C31 8, 25 9, 22 14" stroke="url(#pb-gf-gold)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M24 5.5 C29 1.5, 37 2, 41 6.5 C36 7.5, 31 7.5, 27 9.5" fill="url(#pb-gf-gold)" opacity="0.82"/>
+    <path d="M39 10.5 C44 13.5, 50 13, 53 9.5 C49 10.5, 44 10, 41 8.5 Z" fill="url(#pb-gf-gold)" opacity="0.72"/>
+    <path d="M48 4.5 C51 1.5, 57 1.5, 60 4.5" stroke="url(#pb-gf-gold)" stroke-width="1" stroke-linecap="round" opacity="0.85"/>
+    <path d="M7 11 C2 19, 2 29, 7 37 C11 43, 10 49, 6 54 C4 57, 7 59, 10 56 C14 52, 15 44, 11 37 C8 31, 9 25, 14 22" stroke="url(#pb-gf-gold)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M5.5 24 C1.5 29, 2 37, 6.5 41 C7.5 36, 7.5 31, 9.5 27" fill="url(#pb-gf-gold)" opacity="0.82"/>
+    <path d="M10.5 39 C13.5 44, 13 50, 9.5 53 C10.5 49, 10 44, 8.5 41 Z" fill="url(#pb-gf-gold)" opacity="0.72"/>
+    <path d="M4.5 48 C1.5 51, 1.5 57, 4.5 60" stroke="url(#pb-gf-gold)" stroke-width="1" stroke-linecap="round" opacity="0.85"/>
+    <path d="M14 25 C14 17, 17 14, 25 14" stroke="url(#pb-gf-gold)" stroke-width="1.35" stroke-linecap="round"/>
+    <path d="M19 29 C17 22, 22 17, 29 19 C25 22, 22 25, 19 29 Z" fill="url(#pb-gf-crim)" stroke="url(#pb-gf-gold)" stroke-width="0.9"/>
+    <path d="M11 11 L17 9 L19 15 L15 19 L9 17 Z" fill="url(#pb-gf-crim)" stroke="url(#pb-gf-gold)" stroke-width="1.05"/>
+    <circle cx="13.5" cy="13.5" r="2.2" fill="url(#pb-gf-gold)"/>
+    <circle cx="13.5" cy="13.5" r="0.9" fill="#4a060b"/>
+    <path d="M27 21 L31 27 L27 33 L21 27 Z" fill="url(#pb-gf-gold)" opacity="0.95"/>
+    <circle cx="27" cy="27" r="1.45" fill="#3a0509"/>
+    <circle cx="33.5" cy="33.5" r="1.25" fill="url(#pb-gf-gold)" opacity="0.9"/>
+    <path d="M1.5 1.5 L8.5 3.5 L3.5 8.5 Z" fill="url(#pb-gf-gold)"/>
+    <circle cx="4.2" cy="4.2" r="1.1" fill="#fff2cc"/>
+  </svg>`;
+
+  const BANNER_SVG = `<svg viewBox="0 0 160 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M12 15 L22 9 H58 L70 3 L80 1 L90 3 L102 9 H138 L148 15 L138 21 H102 L80 26 L58 21 H22 Z" fill="#220508" stroke="url(#pb-gf-mg)" stroke-width="1.25"/>
+    <path d="M26 15 H58 L80 6 L102 15 H134" stroke="#b31723" stroke-width="2.2" opacity="0.8"/>
+    <path d="M28 11 C36 6, 46 6, 54 11 C48 14, 38 14, 32 18" stroke="url(#pb-gf-mg)" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="M132 11 C124 6, 114 6, 106 11 C112 14, 122 14, 128 18" stroke="url(#pb-gf-mg)" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="M68 15 L80 5.5 L92 15 L80 23.5 Z" fill="#b31723" stroke="url(#pb-gf-mg)" stroke-width="1.35"/>
+    <path d="M74 15 L80 10 L86 15 L80 19.5 Z" fill="url(#pb-gf-mg)"/>
+    <circle cx="80" cy="15" r="2.1" fill="#46050b"/>
+    <circle cx="60" cy="15" r="1.6" fill="#e8c47e"/>
+    <circle cx="100" cy="15" r="1.6" fill="#e8c47e"/>
+    <circle cx="18" cy="15" r="1.3" fill="#b38239"/>
+    <circle cx="142" cy="15" r="1.3" fill="#b38239"/>
+  </svg>`;
+
+  const SIDE_SVG = `<svg viewBox="0 0 18 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M10 2 C7 9, 4 14, 2 22 C4 30, 7 35, 10 42" stroke="#a87933" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M13 6 C10 13, 8 17, 6 22 C8 27, 10 31, 13 38" stroke="#e8c47e" stroke-width="0.9" opacity="0.8"/>
+    <path d="M10 16 L15 22 L10 28 L5 22 Z" fill="#b31723" stroke="#e8c47e" stroke-width="1"/>
+    <circle cx="10" cy="22" r="1.4" fill="#e8c47e"/>
+  </svg>`;
+
+  const buildTemplate = (withMid, withSides) => {
+    const t = document.createElement('template');
+    t.innerHTML =
+      '<span class="gf-rail gf-rail-t" aria-hidden="true"></span>' +
+      '<span class="gf-rail gf-rail-b" aria-hidden="true"></span>' +
+      '<span class="gf-rail gf-rail-l" aria-hidden="true"></span>' +
+      '<span class="gf-rail gf-rail-r" aria-hidden="true"></span>' +
+      '<span class="gf-c gf-tl" aria-hidden="true">' + CORNER_SVG + '</span>' +
+      '<span class="gf-c gf-tr" aria-hidden="true">' + CORNER_SVG + '</span>' +
+      '<span class="gf-c gf-bl" aria-hidden="true">' + CORNER_SVG + '</span>' +
+      '<span class="gf-c gf-br" aria-hidden="true">' + CORNER_SVG + '</span>' +
+      (withMid ? '<span class="gf-mid gf-mid-t" aria-hidden="true">' + BANNER_SVG + '</span><span class="gf-mid gf-mid-b" aria-hidden="true">' + BANNER_SVG + '</span>' : '') +
+      (withSides ? '<span class="gf-side gf-side-l" aria-hidden="true">' + SIDE_SVG + '</span><span class="gf-side gf-side-r" aria-hidden="true">' + SIDE_SVG + '</span>' : '');
+    return t;
+  };
+
+  let tplFull, tplMid, tplBasic;
+  const EXCLUDE_ANCESTOR = '.rl-doc, .grimoire, .site-header, .site-search, .ss-panel, .nav, .ritual-path';
+
+  const frameEl = (el, sizeClass, tpl) => {
+    if (!el || el.dataset.gfFramed === '1') return;
+    if (el.closest(EXCLUDE_ANCESTOR)) return;
+    el.dataset.gfFramed = '1';
+    el.classList.add('gf-framed', sizeClass);
+    el.appendChild(tpl.content.cloneNode(true));
+  };
+
+  const applyGothicFrames = () => {
+    ensureDefs();
+    if (!tplFull) {
+      tplFull = buildTemplate(true, true);
+      tplMid = buildTemplate(true, false);
+      tplBasic = buildTemplate(false, false);
+    }
+    // 1. Large container panels
+    document.querySelectorAll('.pb-stream-bar, .alb-lyrics-cta, .sh-canon, .tn-card-inline, dl.pr-dossier, .pr-contact-card, .sh-inline-player, .au-file-in').forEach(el => frameEl(el, 'gf-lg', tplFull));
+    // 2. Album & release grid cards
+    document.querySelectorAll('.cat-card').forEach(el => frameEl(el, 'gf-card', tplMid));
+    document.querySelectorAll('.sh-card').forEach(el => frameEl(el, 'gf-card', tplBasic));
+    // 3. Primary & standard action buttons
+    document.querySelectorAll('.btn, .alb-lyrics-btn, .sh-btn-p, .sh-play-btn, .sh-all').forEach(el => frameEl(el, 'gf-md', el.classList.contains('alb-lyrics-btn') ? tplMid : tplFull));
+    // 4. Compact streaming & card action buttons
+    document.querySelectorAll('.pb-plat, .cat-btn').forEach(el => frameEl(el, 'gf-sm', tplBasic));
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyGothicFrames, { once: true });
+  } else {
+    applyGothicFrames();
+  }
+  const swapEl = document.getElementById('swap');
+  if (swapEl) {
+    new MutationObserver(() => applyGothicFrames()).observe(swapEl, { childList: true, subtree: false });
+  }
+})();
+// === PB_OPTION_B_GOTHIC_FRAMES_END ===

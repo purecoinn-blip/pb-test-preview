@@ -871,3 +871,274 @@ body[data-page="press"] .pr-links{
   }
   body[data-page="press"] .pr-row dd .pr-mail{font-size:.96rem!important}
 }
+
+
+/* === PB_OPTION_B_GOTHIC_FRAMES_START === */
+/* Option B: Blood-Iron & Gilded Banner Crests across all dark boxes & action buttons.
+   Light aged-parchment cards (.rl-doc, .grimoire) and header pill buttons are strictly excluded. */
+html, body { overflow-x: clip; }
+
+.gf-framed {
+  position: relative !important;
+  overflow: visible !important;
+  isolation: isolate;
+}
+.gf-framed .gf-rail {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+}
+.gf-framed .gf-rail-t {
+  left: 10px; right: 10px; top: -4px; height: 8px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8' fill='none'><line x1='0' y1='1' x2='48' y2='1' stroke='%23b8883e' stroke-width='0.9' opacity='0.88'/><line x1='0' y1='7' x2='48' y2='7' stroke='%23b8883e' stroke-width='0.75' opacity='0.68'/><path d='M0 4 Q6 1.5 12 4 T24 4 T36 4 T48 4' stroke='%23e6bf78' stroke-width='0.7' opacity='0.68'/><path d='M6 4 L8.5 2.5 L11 4 L8.5 5.5 Z M30 4 L32.5 2.5 L35 4 L32.5 5.5 Z' fill='%23a31520' stroke='%23b8883e' stroke-width='0.5'/><circle cx='20' cy='4' r='0.9' fill='%23e6bf78'/><circle cx='44' cy='4' r='0.9' fill='%23e6bf78'/></svg>") repeat-x center;
+  opacity: 0.98;
+}
+.gf-framed .gf-rail-b {
+  left: 10px; right: 10px; bottom: -4px; height: 8px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8' fill='none'><line x1='0' y1='1' x2='48' y2='1' stroke='%23b8883e' stroke-width='0.9' opacity='0.88'/><line x1='0' y1='7' x2='48' y2='7' stroke='%23b8883e' stroke-width='0.75' opacity='0.68'/><path d='M0 4 Q6 1.5 12 4 T24 4 T36 4 T48 4' stroke='%23e6bf78' stroke-width='0.7' opacity='0.68'/><path d='M6 4 L8.5 2.5 L11 4 L8.5 5.5 Z M30 4 L32.5 2.5 L35 4 L32.5 5.5 Z' fill='%23a31520' stroke='%23b8883e' stroke-width='0.5'/><circle cx='20' cy='4' r='0.9' fill='%23e6bf78'/><circle cx='44' cy='4' r='0.9' fill='%23e6bf78'/></svg>") repeat-x center;
+  transform: scaleY(-1);
+  opacity: 0.98;
+}
+.gf-framed .gf-rail-l {
+  top: 10px; bottom: 10px; left: -4px; width: 8px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='48' viewBox='0 0 8 48' fill='none'><line x1='1' y1='0' x2='1' y2='48' stroke='%23b8883e' stroke-width='0.9' opacity='0.88'/><line x1='7' y1='0' x2='7' y2='48' stroke='%23b8883e' stroke-width='0.75' opacity='0.68'/><path d='M4 0 Q1.5 6 4 12 T4 24 T4 36 T4 48' stroke='%23e6bf78' stroke-width='0.7' opacity='0.68'/><path d='M4 6 L2.5 8.5 L4 11 L5.5 8.5 Z M4 30 L2.5 32.5 L4 35 L5.5 32.5 Z' fill='%23a31520' stroke='%23b8883e' stroke-width='0.5'/><circle cx='4' cy='20' r='0.9' fill='%23e6bf78'/><circle cx='4' cy='44' r='0.9' fill='%23e6bf78'/></svg>") repeat-y center;
+  opacity: 0.95;
+}
+.gf-framed .gf-rail-r {
+  top: 10px; bottom: 10px; right: -4px; width: 8px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='48' viewBox='0 0 8 48' fill='none'><line x1='1' y1='0' x2='1' y2='48' stroke='%23b8883e' stroke-width='0.9' opacity='0.88'/><line x1='7' y1='0' x2='7' y2='48' stroke='%23b8883e' stroke-width='0.75' opacity='0.68'/><path d='M4 0 Q1.5 6 4 12 T4 24 T4 36 T4 48' stroke='%23e6bf78' stroke-width='0.7' opacity='0.68'/><path d='M4 6 L2.5 8.5 L4 11 L5.5 8.5 Z M4 30 L2.5 32.5 L4 35 L5.5 32.5 Z' fill='%23a31520' stroke='%23b8883e' stroke-width='0.5'/><circle cx='4' cy='20' r='0.9' fill='%23e6bf78'/><circle cx='4' cy='44' r='0.9' fill='%23e6bf78'/></svg>") repeat-y center;
+  transform: scaleX(-1);
+  opacity: 0.95;
+}
+.gf-framed .gf-c {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 5px rgba(178, 22, 32, 0.48));
+}
+.gf-framed .gf-c svg { display: block; width: 100%; height: 100%; }
+.gf-framed .gf-tr svg { transform: scaleX(-1); }
+.gf-framed .gf-bl svg { transform: scaleY(-1); }
+.gf-framed .gf-br svg { transform: scale(-1, -1); }
+
+.gf-framed .gf-mid {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 7;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 6px rgba(185, 22, 32, 0.5));
+}
+.gf-framed .gf-mid svg { display: block; width: 100%; height: 100%; }
+.gf-framed .gf-mid-b svg { transform: scaleY(-1); }
+
+.gf-framed .gf-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 7;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.95));
+}
+.gf-framed .gf-side svg { display: block; width: 100%; height: 100%; }
+.gf-framed .gf-side-r svg { transform: scaleX(-1); }
+
+/* --- SIZE: LG (Container panels: .pb-stream-bar, .alb-lyrics-cta, .sh-canon, .tn-card-inline, dl.pr-dossier, .pr-contact-card, .cat-card, .sh-inline-player) --- */
+.gf-lg {
+  border: 1.5px solid rgba(198, 38, 46, 0.92) !important;
+  border-radius: 3px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 179, 114, 0.25),
+    inset 0 0 0 5px rgba(8, 3, 4, 0.82),
+    inset 0 0 0 6px rgba(178, 136, 70, 0.26),
+    0 0 0 2.5px #070203,
+    0 0 0 4px rgba(188, 144, 74, 0.55),
+    0 16px 34px rgba(0, 0, 0, 0.82),
+    0 0 28px rgba(150, 18, 26, 0.26) !important;
+}
+.gf-lg > .gf-c { width: 44px; height: 44px; }
+.gf-lg > .gf-tl { top: -8px; left: -8px; }
+.gf-lg > .gf-tr { top: -8px; right: -8px; }
+.gf-lg > .gf-bl { bottom: -8px; left: -8px; }
+.gf-lg > .gf-br { bottom: -8px; right: -8px; }
+.gf-lg > .gf-mid { width: 152px; height: 26px; }
+.gf-lg > .gf-mid-t { top: -14px; }
+.gf-lg > .gf-mid-b { bottom: -14px; }
+.gf-lg > .gf-side { width: 15px; height: 40px; }
+.gf-lg > .gf-side-l { left: -9px; }
+.gf-lg > .gf-side-r { right: -9px; }
+
+/* --- SIZE: CARD (Grid cards: .sh-card, .cat-card) --- */
+.gf-card {
+  border: 1.5px solid rgba(192, 40, 48, 0.88) !important;
+  border-radius: 3px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 179, 114, 0.22),
+    0 0 0 2px #070203,
+    0 0 0 3.2px rgba(182, 138, 70, 0.52),
+    0 12px 26px rgba(0, 0, 0, 0.8) !important;
+}
+.gf-card > .gf-c { width: 32px; height: 32px; }
+.gf-card > .gf-tl { top: -6px; left: -6px; }
+.gf-card > .gf-tr { top: -6px; right: -6px; }
+.gf-card > .gf-bl { bottom: -6px; left: -6px; }
+.gf-card > .gf-br { bottom: -6px; right: -6px; }
+.gf-card > .gf-mid { width: 108px; height: 19px; }
+.gf-card > .gf-mid-t { top: -10px; }
+.gf-card > .gf-mid-b { bottom: -10px; }
+
+/* --- SIZE: MD (Primary & standard action buttons: .btn, .btn-solid, .alb-lyrics-btn, .sh-btn-p, .sh-play-btn, .sh-all) --- */
+.gf-md {
+  border: 1.5px solid rgba(196, 44, 50, 0.92) !important;
+  border-radius: 2px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 200, 138, 0.26),
+    0 0 0 2px #080304,
+    0 0 0 3px rgba(178, 134, 68, 0.56),
+    0 7px 18px rgba(0, 0, 0, 0.78) !important;
+}
+.gf-md.btn-solid,
+.gf-md.alb-lyrics-btn,
+.gf-md.sh-btn-p {
+  background: linear-gradient(180deg, #8f121a 0%, #5a090f 55%, #340407 100%) !important;
+  border-color: rgba(214, 52, 58, 0.95) !important;
+  color: #fff5e4 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 218, 156, 0.3),
+    inset 0 1px 10px rgba(255, 130, 120, 0.16),
+    0 0 0 2px #080304,
+    0 0 0 3.2px rgba(196, 152, 82, 0.62),
+    0 8px 20px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(168, 20, 28, 0.38) !important;
+}
+.gf-md > .gf-c { width: 26px; height: 26px; }
+.gf-md > .gf-tl { top: -6px; left: -6px; }
+.gf-md > .gf-tr { top: -6px; right: -6px; }
+.gf-md > .gf-bl { bottom: -6px; left: -6px; }
+.gf-md > .gf-br { bottom: -6px; right: -6px; }
+.gf-md > .gf-mid { width: 88px; height: 16px; }
+.gf-md > .gf-mid-t { top: -8.5px; }
+.gf-md > .gf-mid-b { bottom: -8.5px; }
+.gf-md > .gf-side { width: 12px; height: 28px; }
+.gf-md > .gf-side-l { left: -7px; }
+.gf-md > .gf-side-r { right: -7px; }
+
+/* --- SIZE: SM (Compact buttons: .pb-plat, .cat-btn) --- */
+.gf-sm {
+  border: 1.25px solid rgba(182, 42, 48, 0.86) !important;
+  border-radius: 2px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 179, 114, 0.22),
+    0 0 0 1.8px #080304,
+    0 0 0 2.7px rgba(176, 134, 68, 0.5),
+    0 5px 12px rgba(0, 0, 0, 0.74) !important;
+}
+.gf-sm.pb-plat-sp,
+.gf-sm.cat-btn-sp {
+  background: linear-gradient(180deg, #7d1118 0%, #42060b 100%) !important;
+  border-color: rgba(214, 56, 62, 0.95) !important;
+  color: #fff6e8 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 220, 160, 0.3),
+    0 0 0 1.8px #080304,
+    0 0 0 2.8px rgba(196, 152, 82, 0.62),
+    0 5px 14px rgba(0, 0, 0, 0.76),
+    0 0 12px rgba(175, 22, 32, 0.36) !important;
+}
+.gf-sm > .gf-c { width: 20px; height: 20px; }
+.gf-sm > .gf-tl { top: -5px; left: -5px; }
+.gf-sm > .gf-tr { top: -5px; right: -5px; }
+.gf-sm > .gf-bl { bottom: -5px; left: -5px; }
+.gf-sm > .gf-br { bottom: -5px; right: -5px; }
+.gf-sm > .gf-rail-t { top: -3.5px; left: 7px; right: 7px; height: 6px; background-size: 36px 6px; }
+.gf-sm > .gf-rail-b { bottom: -3.5px; left: 7px; right: 7px; height: 6px; background-size: 36px 6px; }
+.gf-sm > .gf-rail-l { left: -3.5px; top: 7px; bottom: 7px; width: 6px; background-size: 6px 36px; }
+.gf-sm > .gf-rail-r { right: -3.5px; top: 7px; bottom: 7px; width: 6px; background-size: 6px 36px; }
+
+/* --- LAYOUT BREATHING ROOM SO PROTRUDING FRAMES NEVER COLLIDE --- */
+.btn-row.listen-row {
+  gap: 20px 18px !important;
+  margin-top: 1.1rem !important;
+  margin-bottom: 1.85rem !important;
+}
+.pb-stream-bar {
+  margin-top: 1.65rem !important;
+  margin-bottom: 1.85rem !important;
+  padding: 1.5rem 1.05rem 1.35rem !important;
+  background: radial-gradient(ellipse 85% 65% at 50% 0%, rgba(112, 14, 22, 0.42), transparent 68%), linear-gradient(180deg, rgba(26, 8, 10, 0.97), rgba(10, 4, 5, 0.99)) !important;
+}
+.pb-stream-bar .pb-stream-k {
+  text-align: center !important;
+  margin-bottom: 0.95rem !important;
+  color: #e4b97a !important;
+}
+.pb-plat-links {
+  gap: 15px 14px !important;
+}
+.alb-lyrics-cta {
+  margin-top: 1.75rem !important;
+  margin-bottom: 1.85rem !important;
+  padding: 1.55rem 1.15rem 1.45rem !important;
+  background: radial-gradient(ellipse 85% 65% at 50% 0%, rgba(112, 14, 22, 0.42), transparent 68%), linear-gradient(180deg, rgba(26, 8, 10, 0.97), rgba(10, 4, 5, 0.99)) !important;
+  gap: 1.1rem !important;
+}
+.alb-lyrics-cta .alb-lyrics-btn {
+  margin-top: 0.35rem !important;
+}
+.cat-card .cat-cover-link {
+  overflow: hidden !important;
+  border-radius: 2px 2px 0 0 !important;
+}
+.cat-card-actions {
+  gap: 13px 12px !important;
+  padding-top: 4px !important;
+}
+.cat-grid {
+  gap: 26px 20px !important;
+}
+.sh-grid {
+  gap: 22px 16px !important;
+}
+.sh-canon {
+  margin-bottom: 2rem !important;
+}
+.sh-canon-btns {
+  margin-top: 1rem !important;
+  margin-bottom: 1.25rem !important;
+  gap: 16px !important;
+}
+.sh-inline-player {
+  margin-top: 1.25rem !important;
+  padding: 1.2rem 1rem !important;
+}
+.sh-play-btn {
+  margin-top: 0.5rem !important;
+}
+.sh-all {
+  margin-top: 1.65rem !important;
+}
+body[data-page="press"] dl.pr-dossier,
+body[data-page="press"] .pr-contact-card {
+  margin-top: 1.6rem !important;
+  margin-bottom: 2rem !important;
+  background: radial-gradient(ellipse 85% 65% at 50% 0%, rgba(112, 14, 22, 0.38), transparent 68%), linear-gradient(180deg, rgba(24, 8, 10, 0.97), rgba(10, 4, 5, 0.99)) !important;
+}
+@media (max-width: 520px) {
+  .gf-lg > .gf-c { width: 38px; height: 38px; }
+  .gf-lg > .gf-tl { top: -7px; left: -7px; }
+  .gf-lg > .gf-tr { top: -7px; right: -7px; }
+  .gf-lg > .gf-bl { bottom: -7px; left: -7px; }
+  .gf-lg > .gf-br { bottom: -7px; right: -7px; }
+  .gf-lg > .gf-mid { width: 132px; height: 23px; }
+  .gf-lg > .gf-mid-t { top: -12px; }
+  .gf-lg > .gf-mid-b { bottom: -12px; }
+  .gf-lg > .gf-side { width: 13px; height: 34px; }
+  .gf-lg > .gf-side-l { left: -7px; }
+  .gf-lg > .gf-side-r { right: -7px; }
+  .sh-card.gf-card > .gf-c { width: 24px; height: 24px; }
+  .sh-card.gf-card > .gf-tl { top: -5px; left: -5px; }
+  .sh-card.gf-card > .gf-tr { top: -5px; right: -5px; }
+  .sh-card.gf-card > .gf-bl { bottom: -5px; left: -5px; }
+  .sh-card.gf-card > .gf-br { bottom: -5px; right: -5px; }
+}
+/* === PB_OPTION_B_GOTHIC_FRAMES_END === */
