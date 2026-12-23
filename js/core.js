@@ -737,10 +737,12 @@ initThresholdNote();
     // 2. Album & release grid cards
     document.querySelectorAll('.cat-card').forEach(el => frameEl(el, 'gf-card', tplMid));
     document.querySelectorAll('.sh-card').forEach(el => frameEl(el, 'gf-card', tplBasic));
-    // 3. Primary & standard action buttons
-    document.querySelectorAll('.btn, .alb-lyrics-btn, .sh-btn-p, .sh-play-btn, .sh-all').forEach(el => frameEl(el, 'gf-md', el.classList.contains('alb-lyrics-btn') ? tplMid : tplFull));
-    // 4. Compact streaming & card action buttons
-    document.querySelectorAll('.pb-plat, .cat-btn').forEach(el => frameEl(el, 'gf-sm', tplBasic));
+    // 3. Standalone primary & standard action buttons ONLY (never frame buttons nested inside ornate cards/boxes)
+    const NESTED_BOX = '.pb-stream-bar, .alb-lyrics-cta, .sh-canon, .sh-inline-player, .cat-card, .tn-card-inline, .pr-contact-card, dl.pr-dossier, .au-file-in';
+    document.querySelectorAll('.btn, .sh-all').forEach(el => {
+      if (el.closest(NESTED_BOX)) return;
+      frameEl(el, 'gf-md', tplFull);
+    });
   };
 
   if (document.readyState === 'loading') {

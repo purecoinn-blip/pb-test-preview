@@ -778,16 +778,23 @@ html:root body .rl-doc b{
   color:#231510!important;
   text-shadow:none!important;
 }
-html:root body .rl-doc .rl-live{
+html:root body .rl-doc .rl-live,
+html:root body .rl-doc a.rl-live{
   background:#7c1115!important;
   color:#f9f1e6!important;
   text-shadow:none!important;
+  text-decoration:none!important;
 }
-html:root body .rl-doc .rl-suno{
+html:root body .rl-doc .rl-suno,
+html:root body .rl-doc a.rl-suno{
   background:#1c110e!important;
   border-color:#5a3d2b!important;
   color:#f5ece0!important;
   text-shadow:none!important;
+  text-decoration:none!important;
+}
+html:root body .rl-doc .rl-open{
+  margin-top:.55rem!important;
 }
 html:root body .rl-doc .btn,
 html:root body .rl-doc .btn-solid{
@@ -795,6 +802,7 @@ html:root body .rl-doc .btn-solid{
   border:1px solid rgba(188,136,88,.55)!important;
   color:#f9f1e6!important;
   text-shadow:none!important;
+  text-decoration:none!important;
 }
 
 /* 3. Press Quick Facts dark gothic dossier ledger */
@@ -1142,3 +1150,84 @@ body[data-page="press"] .pr-contact-card {
   .sh-card.gf-card > .gf-br { bottom: -5px; right: -5px; }
 }
 /* === PB_OPTION_B_GOTHIC_FRAMES_END === */
+
+
+/* === SOL-248 POLISH: CLEAN NESTED BUTTONS & UNOBSTRUCTED ALBUM COVERS === */
+/* 1. Thin antique-gold hairline borders on small/nested buttons inside ornate cards & boxes */
+.pb-stream-bar .pb-plat,
+.cat-card .cat-btn,
+.alb-lyrics-cta .alb-lyrics-btn,
+.sh-canon .sh-btn-p,
+.sh-canon .btn,
+.sh-inline-player .sh-play-btn {
+  border: 1px solid rgba(196, 152, 82, 0.56) !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, rgba(30, 14, 16, 0.94), rgba(13, 6, 8, 0.98)) !important;
+  color: #f2e6d2 !important;
+  text-decoration: none !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 179, 114, 0.14),
+    0 3px 10px rgba(0, 0, 0, 0.55) !important;
+  transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
+}
+.pb-stream-bar .pb-plat:hover,
+.pb-stream-bar .pb-plat:focus-visible,
+.cat-card .cat-btn:hover,
+.cat-card .cat-btn:focus-visible,
+.sh-canon .btn:hover,
+.sh-canon .btn:focus-visible,
+.sh-inline-player .sh-play-btn:hover,
+.sh-inline-player .sh-play-btn:focus-visible {
+  border-color: rgba(226, 184, 112, 0.88) !important;
+  background: linear-gradient(180deg, rgba(78, 13, 18, 0.94), rgba(34, 6, 9, 0.98)) !important;
+  color: #fff8ee !important;
+}
+.pb-stream-bar .pb-plat-sp,
+.cat-card .cat-btn-sp,
+.alb-lyrics-cta .alb-lyrics-btn,
+.sh-canon .sh-btn-p {
+  border: 1px solid rgba(214, 166, 92, 0.76) !important;
+  background: linear-gradient(180deg, #7e1118 0%, #44060b 100%) !important;
+  color: #fff5e6 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 218, 156, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.62) !important;
+}
+.pb-stream-bar .pb-plat-all {
+  border-color: rgba(212, 175, 112, 0.62) !important;
+  color: #ecd7b0 !important;
+}
+.pb-plat-links {
+  gap: 10px 9px !important;
+  justify-content: center;
+}
+.cat-card-actions {
+  gap: 8px !important;
+  padding-top: .5rem !important;
+}
+.sh-canon-btns {
+  gap: 10px !important;
+}
+
+/* 3. Move Streaming/EP pill badge off album cover art into card body metadata */
+.cat-card-body .cat-pill {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  align-self: flex-start;
+  display: inline-block;
+  margin: 0 0 .22rem !important;
+  padding: .22rem .5rem !important;
+  background: rgba(24, 10, 12, 0.92) !important;
+  border: 1px solid rgba(196, 152, 82, 0.48) !important;
+  border-radius: 2px !important;
+  color: #e4c792 !important;
+  font: 600 .62rem/1.1 "Cinzel", serif !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+.cat-card-body .cat-pill.cat-pill-sp {
+  border-color: rgba(132, 196, 152, 0.48) !important;
+  color: #cbead5 !important;
+}
