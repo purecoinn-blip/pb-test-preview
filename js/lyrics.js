@@ -120,7 +120,7 @@ export function init(arg) {
         <blockquote class="lyr-gate-statement">${esc(BOUNDARY_TEXT)}</blockquote>
         <p class="lyr-gate-reg">&copy; Porcelain Ballerina &middot; Original lyrics, for reading inside this room only.</p>
         <div class="lyr-gate-actions">
-          <button type="button" class="lyr-btn-primary" data-lyr-confirm>I respect the seal &mdash; open the sheet</button>
+          <button type="button" class="lyr-btn-primary" data-lyr-confirm>I respect the seal. Open the sheet</button>
           <button type="button" class="lyr-btn-ghost" data-lyr-close>Return to the wall</button>
         </div>
       </article>
